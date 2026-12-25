@@ -67,7 +67,7 @@ export function ConfirmDialog({
               "rounded-xl px-4 py-2 text-xs font-bold transition-all duration-300 active:scale-95 disabled:opacity-50",
               danger
                 ? "bg-danger/15 text-danger hover:bg-danger/25"
-                : "bg-gradient-to-l from-brand-500 to-brand-600 text-ink-950 shadow-glow hover:shadow-glow-lg",
+                : "rounded-full bg-olive-900 text-ivory shadow-glow hover:shadow-glow-lg",
             )}
           >
             {pending ? "در حال انجام…" : confirmLabel}

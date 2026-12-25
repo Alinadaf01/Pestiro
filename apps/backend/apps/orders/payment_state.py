@@ -52,8 +52,12 @@ def online_limit_toman() -> int:
 
 
 def online_enabled() -> bool:
+    from django.conf import settings
+
     from .balepay.config import load_config
 
+    if getattr(settings, "PAYMENT_DEMO_MODE", False):
+        return True
     return load_config().ready
 
 

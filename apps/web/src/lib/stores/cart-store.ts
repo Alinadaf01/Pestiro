@@ -29,7 +29,7 @@ export interface CartLine {
 }
 
 const MIN_QTY = 1;
-const MAX_QTY = 5;
+const MAX_QTY = 20;
 const LEGACY_LOCAL_CART_KEY = "pestiro:cart:v1";
 
 let serverCart: Cart | null = null;
@@ -190,4 +190,31 @@ export function useCartStore() {
     removeItem,
     clear,
   };
+}
+
+function getCartSnapshot(): Cart | null {
+  return hydrated ? serverCart : null;
+}
+function getCartServerSnapshot(): Cart | null {
+  return null;
+}
+
+/** سبد کامل سرور (قیمت‌ها، جمع، کوپن، ارسال) برای صفحه‌های سبد و تکمیل خرید.
+ * `undefined` یعنی هنوز از سرور خوانده نشده. */
+export function useFullCart(): { cart: Cart | null; ready: boolean } {
+  const cart = useSyncExternalStore(
+    subscribe,
+    getCartSnapshot,
+    getCartServerSnapshot,
+  );
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => hydrated,
+    () => false,
+  );
+  return { cart, ready };
+}
+
+export function applyServerCart(cart: Cart | null) {
+  applyCart(cart);
 }

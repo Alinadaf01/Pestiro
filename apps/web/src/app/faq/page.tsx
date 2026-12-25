@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { FAQPage } from "@/containers/FAQPage";
+
+export const metadata: Metadata = {
+  title: "پرسش‌های متداول",
+  description: "پاسخ پرسش‌های رایج درباره‌ی محصول، خرید، ارسال و همکاری.",
+};
+
+export default function Page() {
+  return <FAQPage />;
+}

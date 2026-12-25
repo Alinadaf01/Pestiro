@@ -35,7 +35,7 @@ class InventoryManagerTests(TestCase):
 
     def test_stock_out_decreases_quantity(self):
         Inventory.objects.stock_in(self.variant, 10)
-        txn = Inventory.objects.stock_out(self.variant, 4, reference="ARB-1")
+        txn = Inventory.objects.stock_out(self.variant, 4, reference="PST-1")
         self.inventory.refresh_from_db()
         self.assertEqual(self.inventory.quantity, 6)
         self.assertEqual(txn.quantity_change, -4)

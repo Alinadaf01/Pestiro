@@ -13,7 +13,8 @@ from .serializers import spec_value_of
 from .variant import build_variant_label
 
 CART_SESSION_HEADER = "X-Cart-Session"
-MAX_ITEM_QUANTITY = 5
+# PESTIRO — طرح صفحه‌ی محصول تا ۲۰ عدد اجازه می‌دهد (Product-*.dc.html).
+MAX_ITEM_QUANTITY = 20
 
 
 def available_quantity_for(variant: ProductVariant) -> int:
@@ -178,7 +179,7 @@ def _get_live_variant(variant_id) -> ProductVariant:
 def _check_quantity_against_stock(variant: ProductVariant, quantity: int) -> None:
     if quantity < 1 or quantity > MAX_ITEM_QUANTITY:
         raise ApiError(
-            "VALIDATION_ERROR", status=400, field_errors={"quantity": "تعداد باید بین ۱ تا ۵ باشد."}
+            "VALIDATION_ERROR", status=400, field_errors={"quantity": "تعداد باید بین ۱ تا ۲۰ باشد."}
         )
     available = available_quantity_for(variant)
     if available <= 0:
@@ -191,6 +192,9 @@ def add_item(cart: Cart, variant_id, quantity: int) -> CartItem:
     variant = _get_live_variant(variant_id)
     existing = CartItem.objects.filter(cart=cart, variant=variant).first()
     new_quantity = (existing.quantity if existing else 0) + quantity
+    # PESTIRO — قیمت صفر یعنی «هنوز از پنل تعیین نشده» (seed_pestiro)؛ قابل خرید نیست.
+    if live_price(variant)[0] <= 0:
+        raise ApiError("VARIANT_UNAVAILABLE", status=409)
     _check_quantity_against_stock(variant, new_quantity)
     if existing:
         # D-05 §۲ — عکس‌فوری قیمت هم روی هر افزودن تازه می‌شود؛ منظور از

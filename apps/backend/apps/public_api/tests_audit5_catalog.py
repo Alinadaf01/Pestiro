@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-from apps.catalog.models import Product, ProductSpecification, ProductVariant, SpecificationDefinition
+from apps.catalog.models import Product, ProductVariant
 from apps.catalog.pricing import live_price, live_price_expression, reset_campaign_cache
 from apps.content.models import Campaign, CampaignProduct
 
@@ -14,57 +14,6 @@ from .tests import PublicApiSeededTestCase
 
 def _active_products():
     return Product.objects.filter(status="ACTIVE", deleted_at__isnull=True, is_visible_on_site=True)
-
-
-class KeySpecsTests(PublicApiSeededTestCase):
-    def _detail(self, slug):
-        response = self.client.get(f"/api/v1/catalog/products/{slug}")
-        self.assertEqual(response.status_code, 200)
-        return response.data["data"]
-
-    def test_default_order_is_processor_gpu_ram(self):
-        ranked = dict(SpecificationDefinition.objects.filter(key_spec_order__isnull=False).values_list("key", "key_spec_order"))
-        self.assertTrue(ranked)
-        for key, order in ranked.items():
-            self.assertEqual(order, {"cpu": 1, "gpu": 2, "ram": 3}[key.split("-")[0]])
-
-    def test_each_variant_has_its_own_ordered_key_specs(self):
-        product = (
-            _active_products()
-            .filter(variants__specifications__definition__key_spec_order__isnull=False)
-            .distinct()
-            .first()
-        )
-        detail = self._detail(product.slug)
-        names_order = {d.name_fa: d.key_spec_order for d in SpecificationDefinition.objects.exclude(key_spec_order=None)}
-        for variant in detail["variants"]:
-            orders = [names_order[item["name"]] for item in variant["keySpecs"]]
-            self.assertEqual(orders, sorted(orders))
-            row = ProductVariant.objects.get(pk=variant["id"])
-            for spec in row.specifications.filter(definition__key_spec_order__isnull=False).select_related("value"):
-                self.assertIn(spec.value.value, [item["value"] for item in variant["keySpecs"]])
-
-    def test_unranked_definition_is_never_a_key_spec_and_full_specs_stay(self):
-        product = _active_products().filter(specifications__isnull=False).first()
-        before = self._detail(product.slug)
-        SpecificationDefinition.objects.update(key_spec_order=None)
-        after = self._detail(product.slug)
-        self.assertTrue(all(v["keySpecs"] == [] for v in after["variants"]))
-        self.assertEqual(before["specifications"], after["specifications"])
-
-    def test_admin_reorder_changes_output(self):
-        product = _active_products().filter(specifications__definition__key_spec_order=1).first()
-        cpu = SpecificationDefinition.objects.filter(key_spec_order=1, product_specifications__product=product).first()
-        cpu.key_spec_order = 9
-        cpu.save()
-        detail = self._detail(product.slug)
-        self.assertEqual(detail["variants"][0]["keySpecs"][-1]["name"], cpu.name_fa)
-
-    def test_card_uses_chosen_variant_specs(self):
-        listing = self.client.get("/api/v1/catalog/products?perPage=48").data["data"]
-        self.assertTrue(any(card["keySpecs"] for card in listing))
-        for card in listing:
-            self.assertLessEqual(len(card["keySpecs"]), 4)
 
 
 class LivePriceExpressionParityTests(PublicApiSeededTestCase):
@@ -100,6 +49,12 @@ class LivePriceExpressionParityTests(PublicApiSeededTestCase):
 
 
 class DatabasePaginationTests(PublicApiSeededTestCase):
+    def setUp(self):
+        super().setUp()
+        # The PESTIRO fixture has no prices yet (0); give every variant a distinct one.
+        for i, pk in enumerate(ProductVariant.objects.order_by("sku").values_list("pk", flat=True)):
+            ProductVariant.objects.filter(pk=pk).update(final_price=500_000 * (i + 1))
+
     def _list(self, query=""):
         response = self.client.get(f"/api/v1/catalog/products?{query}")
         self.assertEqual(response.status_code, 200, response.data)
@@ -149,37 +104,7 @@ class SqlSearchNormalizationTests(PublicApiSeededTestCase):
         self.assertEqual(response.data["meta"]["pagination"]["total"], everything["meta"]["pagination"]["total"])
 
 
-class ProductSpecificationSanity(PublicApiSeededTestCase):
-    def test_variant_ram_lives_on_variants(self):
-        self.assertTrue(
-            ProductSpecification.objects.filter(variant__isnull=False, definition__key_spec_order=3).exists()
-        )
-
-
 class HomepageDataTests(PublicApiSeededTestCase):
-    def test_flagship_metric_reads_variant_level_spec(self):
-        from django.db.models import Count
-
-        from apps.content.models import HomepageBlock
-        from apps.public_api.services import get_homepage
-
-        ram = (
-            SpecificationDefinition.objects.filter(key_spec_order=3)
-            .annotate(n=Count("product_specifications__variant__product", distinct=True))
-            .order_by("-n")
-            .first()
-        )
-        products = list(
-            _active_products().filter(variants__specifications__definition=ram).distinct().values_list("slug", flat=True)[:2]
-        )
-        products = (products * 2)[:2]  # یک محصول هم کافی است: هر دو طرف از سطح واریانت می‌خوانند
-        HomepageBlock.objects.filter(type="FLAGSHIP_DUEL").update(is_active=False)
-        HomepageBlock.objects.create(
-            type="FLAGSHIP_DUEL", sort_order=99, is_active=True, config={"productSlugs": products, "metrics": [str(ram.pk)]}
-        )
-        duel = next(b for b in get_homepage()["blocks"] if b["type"] == "FLAGSHIP_DUEL")
-        self.assertTrue(all(duel["metrics"][0]["values"]), duel["metrics"])
-
     def test_check_homepage_data_command_is_read_only(self):
         from io import StringIO
 

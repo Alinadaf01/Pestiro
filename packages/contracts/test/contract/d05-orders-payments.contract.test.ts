@@ -38,7 +38,7 @@ describeIfServer(
       it("GET /orders/:orderNumber — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000",
+          "/orders/PST-00000000",
         );
         expect(status).toBe(401);
         expect(() => ApiErrorSchema.parse(body)).not.toThrow();
@@ -47,7 +47,7 @@ describeIfServer(
       it("POST /orders/:orderNumber/receipt — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000/receipt",
+          "/orders/PST-00000000/receipt",
           { method: "POST", body: { amount: 1000 } },
         );
         expect(status).toBe(401);
@@ -57,7 +57,7 @@ describeIfServer(
       it("GET /orders/:orderNumber/invoice.pdf — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000/invoice.pdf",
+          "/orders/PST-00000000/invoice.pdf",
         );
         expect(status).toBe(401);
         expect(() => ApiErrorSchema.parse(body)).not.toThrow();
@@ -66,7 +66,7 @@ describeIfServer(
       it("GET /orders/:orderNumber/units/:certificateId/warranty.pdf — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000/units/ARB-W-0000000000/warranty.pdf",
+          "/orders/PST-00000000/units/PST-W-0000000000/warranty.pdf",
         );
         expect(status).toBe(401);
         expect(() => ApiErrorSchema.parse(body)).not.toThrow();
@@ -75,7 +75,7 @@ describeIfServer(
       it("POST /orders/:orderNumber/return — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000/return",
+          "/orders/PST-00000000/return",
           { method: "POST", body: { reason: "test", items: [] } },
         );
         expect(status).toBe(401);
@@ -85,7 +85,7 @@ describeIfServer(
       it("POST /orders/:orderNumber/payment/initiate — بدون توکن → ۴۰۱", async () => {
         const { status, body } = await requestJson(
           baseUrl!,
-          "/orders/ARB-00000000/payment/initiate",
+          "/orders/PST-00000000/payment/initiate",
           { method: "POST" },
         );
         expect(status).toBe(401);
@@ -107,7 +107,7 @@ describeIfServer(
       it("سفارش ناموجود → ۴۰۴، NOT_FOUND", async () => {
         const { status, body } = await requestJson(baseUrl!, "/orders/track", {
           method: "POST",
-          body: { orderNumber: "ARB-99999999", mobile: "09120000000" },
+          body: { orderNumber: "PST-99999999", mobile: "09120000000" },
         });
         expect(status).toBe(404);
         const parsed = ApiErrorSchema.parse(body);
@@ -117,7 +117,7 @@ describeIfServer(
       it("موبایل نامعتبر برای همان سفارش ناموجود → همان ۴۰۴/NOT_FOUND (پاسخ یکسان، شماره‌ی سفارش حدس‌زدنی نیست)", async () => {
         const { status, body } = await requestJson(baseUrl!, "/orders/track", {
           method: "POST",
-          body: { orderNumber: "ARB-99999999", mobile: "09121111111" },
+          body: { orderNumber: "PST-99999999", mobile: "09121111111" },
         });
         expect(status).toBe(404);
         const parsed = ApiErrorSchema.parse(body);

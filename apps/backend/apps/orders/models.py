@@ -64,11 +64,11 @@ class CartItem(models.Model):
 
 
 def generate_order_number() -> str:
-    """D-05 §۲ — `ARB-` + ۸ رقم یکتا (سند تسک). قالب قبلی وایب
-    (`ARB-YYMMDD-<6hex>`) عمداً عوض شد تا دقیقاً با سند مطابق باشد؛ چون سند
+    """D-05 §۲ — `PST-` + ۸ رقم یکتا (سند تسک). قالب قبلی وایب
+    (`PST-YYMMDD-<6hex>`) عمداً عوض شد تا دقیقاً با سند مطابق باشد؛ چون سند
     خودش می‌گوید «قالب شماره را مدیر پروژه تأیید کند»، این تصمیم در
     docs/QUESTIONS.md ثبت شده — رقم‌ها همیشه لاتین (قاعده‌ی ۹)."""
-    return f"ARB-{secrets.randbelow(10**8):08d}"
+    return f"PST-{secrets.randbelow(10**8):08d}"
 
 
 # D-05 §۱ — دقیقاً packages/contracts/src/common/enums.ts's ORDER_STATUS_VALUES
@@ -318,7 +318,7 @@ def _generate_certificate_id() -> str:
 
     alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
     suffix = "".join(secrets.choice(alphabet) for _ in range(10))
-    return f"ARB-W-{suffix}"
+    return f"PST-W-{suffix}"
 
 
 class OrderItemUnit(models.Model):

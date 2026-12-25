@@ -1,14 +1,14 @@
 import "chart.js/auto";
 
 export const CHART_COLORS = {
-  brand: "#8B6BFF",
-  brandFill: "rgba(139, 107, 255, 0.15)",
-  success: "#2FB66B",
-  successFill: "rgba(47, 182, 107, 0.5)",
-  warning: "#F4B400",
-  danger: "#E86A6A",
-  grid: "rgba(255, 255, 255, 0.06)",
-  text: "#94A3B8",
+  brand: "#B99756",
+  brandFill: "rgba(185, 151, 86, 0.18)",
+  success: "#6B7656",
+  successFill: "rgba(168, 185, 138, 0.55)",
+  warning: "#A9791C",
+  danger: "#B0472F",
+  grid: "rgba(43, 49, 34, 0.08)",
+  text: "#6B7656",
 };
 
 // Deliberately untyped (not `ChartOptions<T>`) — Chart.js's per-type option
@@ -27,11 +27,11 @@ export const baseChartOptions = {
     },
     tooltip: {
       rtl: true,
-      backgroundColor: "#161618",
-      borderColor: "rgba(255,255,255,0.08)",
+      backgroundColor: "#2B3122",
+      borderColor: "rgba(185,151,86,0.4)",
       borderWidth: 1,
-      titleColor: "#fff",
-      bodyColor: "#cbd5e1",
+      titleColor: "#F8F7F1",
+      bodyColor: "#DCD8C8",
       padding: 10,
     },
   },

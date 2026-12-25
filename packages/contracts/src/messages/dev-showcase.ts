@@ -19,7 +19,7 @@ export const devShowcase = {
   },
   demo: {
     orderNumberLabel: "کد سفارش",
-    orderNumberValue: "ARB-14042738",
+    orderNumberValue: "PST-14042738",
     mobileLabel: "شماره موبایل",
     mobilePlaceholder: "09123456789",
     errorText: "شماره موبایل واردشده صحیح نیست.",

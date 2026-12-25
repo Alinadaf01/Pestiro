@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { LoginForm } from "./LoginForm";
+import { LoginPage } from "@/containers/LoginPage";
 
 export const metadata: Metadata = {
-  title: "ورود به حساب کاربری | پستیرو",
+  title: "ورود یا ثبت‌نام",
   robots: { index: false, follow: false },
 };
-
-// E-02 §۲ — صفحه‌ی کاملاً شخصی/تعاملی؛ پیش‌رندر ایستا معنا ندارد.
 export const dynamic = "force-dynamic";
 
-export default function LoginPage() {
+export default function Page() {
   return (
     <Suspense>
-      <LoginForm />
+      <LoginPage />
     </Suspense>
   );
 }

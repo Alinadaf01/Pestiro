@@ -2,9 +2,9 @@ import datetime
 
 from django.db.models import QuerySet
 
+from .pdf import pestiro_footer_template, render_pdf
 from .pestiro_context import pestiro_base_context
 from .pestiro_formatting import format_jalali_date_fa
-from .pdf import pestiro_footer_template, render_pdf
 
 
 def build_daily_shipping_list_context(orders: QuerySet, *, target_date: datetime.date) -> dict:

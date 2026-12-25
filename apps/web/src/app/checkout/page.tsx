@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { StorefrontShell } from "@/components/shell/StorefrontShell";
+import { CheckoutPage } from "@/containers/CheckoutPage";
 import { hasAuthCookie } from "@/lib/server/auth-cookies";
-import { CheckoutView } from "./CheckoutView";
 
 export const metadata: Metadata = {
-  title: "تکمیل خرید | پستیرو",
-  robots: { index: false, follow: false },
+  title: "تکمیل خرید",
+  robots: { index: false },
 };
+export const dynamic = "force-dynamic";
 
-export default async function CheckoutPage() {
-  // E-02 §۴ — نیازمند ورود؛ نه → /login?next=/checkout (مهمان اجازه‌ی
-  // تسویه ندارد، §۶ محدودیت‌ها). سبد خالی → /cart سمت کلاینت (CheckoutView)
-  // چون فقط آنجا به کوکی httpOnly (از طریق پراکسی) دسترسی واقعی هست.
-  if (!(await hasAuthCookie())) {
-    redirect("/login?next=/checkout");
-  }
-
-  return (
-    <StorefrontShell navActive="cart">
-      <CheckoutView />
-    </StorefrontShell>
-  );
+/** مهمان اجازه‌ی پرداخت ندارد؛ اول ورود با کد پیامکی. */
+export default async function Page() {
+  if (!(await hasAuthCookie())) redirect("/login?next=/checkout");
+  return <CheckoutPage />;
 }

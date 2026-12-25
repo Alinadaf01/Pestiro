@@ -63,9 +63,9 @@ class GuestCartTests(TestCase):
         self.assertEqual(item["variant"]["price"]["final"], 10_000_000)
         self.assertEqual(item["lineTotal"], 20_000_000)
 
-    def test_quantity_above_five_is_validation_error(self):
+    def test_quantity_above_max_is_validation_error(self):
         response = self.client.post(
-            "/api/v1/cart/items", {"variantId": self.variant.pk, "quantity": 6}, format="json"
+            "/api/v1/cart/items", {"variantId": self.variant.pk, "quantity": 21}, format="json"
         )
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.data["code"], "VALIDATION_ERROR")

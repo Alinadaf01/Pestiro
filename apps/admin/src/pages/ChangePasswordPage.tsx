@@ -123,7 +123,7 @@ export default function ChangePasswordPage() {
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="mt-2 h-12 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 text-sm font-bold text-ink-950 shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 h-12 rounded-full bg-olive-900 text-sm font-bold text-ivory shadow-glow transition-all duration-300 hover:shadow-glow-lg  disabled:cursor-not-allowed disabled:opacity-60"
           >
             {mutation.isPending ? "در حال ذخیره…" : "تغییر رمز و ادامه"}
           </button>

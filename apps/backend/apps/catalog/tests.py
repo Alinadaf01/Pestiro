@@ -184,7 +184,7 @@ class SeedPestiroParityTests(TestCase):
 
     def test_seeded_variant_final_price_matches_fixture(self):
         call_command("seed_pestiro")
-        flagship = next(p for p in self.fixture["products"] if p["slug"] == "msi-titan-18-hx")
+        flagship = next(p for p in self.fixture["products"] if p["slug"] == "akbari")
         default_variant_json = next(v for v in flagship["variants"] if v["isDefault"])
 
         variant = ProductVariant.objects.get(sku=default_variant_json["sku"])

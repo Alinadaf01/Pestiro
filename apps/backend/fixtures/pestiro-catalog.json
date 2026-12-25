@@ -1,0 +1,513 @@
+{
+  "exportedAt": "2026-12-25",
+  "brands": [
+    {
+      "slug": "pestiro",
+      "name": "PESTIRO",
+      "logoUrl": null,
+      "description": "An Amiri Family Brand",
+      "isActive": true
+    }
+  ],
+  "categories": [
+    {
+      "slug": "pistachio-in-shell",
+      "name": "پسته با پوست",
+      "description": "PESTIRO ORIGINAL — پسته با پوست در سه رقم اکبری، احمدآقایی و کله‌قوچی.",
+      "imageMain": null,
+      "imageBanner": null,
+      "imageThumbnail": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "parentSlug": null
+    }
+  ],
+  "specificationDefinitions": [
+    {
+      "key": "weight",
+      "nameFa": "وزن خالص",
+      "type": "SELECT",
+      "unit": null,
+      "categorySlug": null,
+      "isRequired": true,
+      "isFilterable": true,
+      "isSearchable": false,
+      "isVariantAxis": true,
+      "sortOrder": 0,
+      "values": [
+        {
+          "value": "۲۵۰ گرم",
+          "swatchHex": null,
+          "sortOrder": 0
+        },
+        {
+          "value": "۵۰۰ گرم",
+          "swatchHex": null,
+          "sortOrder": 1
+        },
+        {
+          "value": "۱۰۰۰ گرم",
+          "swatchHex": null,
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "key": "variety",
+      "nameFa": "رقم",
+      "type": "TEXT",
+      "unit": null,
+      "categorySlug": null,
+      "isRequired": true,
+      "isFilterable": true,
+      "isSearchable": true,
+      "isVariantAxis": false,
+      "sortOrder": 1,
+      "values": []
+    },
+    {
+      "key": "product-type",
+      "nameFa": "نوع محصول",
+      "type": "TEXT",
+      "unit": null,
+      "categorySlug": null,
+      "isRequired": false,
+      "isFilterable": false,
+      "isSearchable": false,
+      "isVariantAxis": false,
+      "sortOrder": 2,
+      "values": []
+    },
+    {
+      "key": "origin",
+      "nameFa": "منشأ تولید",
+      "type": "TEXT",
+      "unit": null,
+      "categorySlug": null,
+      "isRequired": false,
+      "isFilterable": false,
+      "isSearchable": false,
+      "isVariantAxis": false,
+      "sortOrder": 3,
+      "values": []
+    },
+    {
+      "key": "processing",
+      "nameFa": "فرآوری",
+      "type": "TEXT",
+      "unit": null,
+      "categorySlug": null,
+      "isRequired": false,
+      "isFilterable": false,
+      "isSearchable": false,
+      "isVariantAxis": false,
+      "sortOrder": 4,
+      "values": []
+    }
+  ],
+  "products": [
+    {
+      "slug": "akbari",
+      "name": "پسته اکبری",
+      "nameEn": "Akbari",
+      "brandSlug": "pestiro",
+      "categorySlug": "pistachio-in-shell",
+      "modelNumber": null,
+      "gtin": null,
+      "partNumber": null,
+      "description": "پسته اکبری از ارقام تولیدی باغ خانوادگی PESTIRO در منطقه قم است. این محصول پس از برداشت و تفکیک رقم، در مجموعه همکار فرآوری می‌شود و برای بسته‌بندی و عرضه آماده می‌گردد.",
+      "shortDescription": "Akbari · In-shell Pistachio",
+      "condition": "NEW",
+      "status": "ACTIVE",
+      "isVisibleOnSite": true,
+      "isVisibleInSearch": true,
+      "isVisibleInCategory": true,
+      "returnPolicyNote": null,
+      "shippingNote": null,
+      "priority": 100,
+      "images": [
+        {
+          "url": "/design/variety-akbari.jpg",
+          "altText": "پسته با پوست اکبری",
+          "sortOrder": 0,
+          "isPrimary": true
+        }
+      ],
+      "specifications": [
+        {
+          "definitionKey": "variety",
+          "value": null,
+          "customValue": "اکبری",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "product-type",
+          "value": null,
+          "customValue": "پسته با پوست",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "origin",
+          "value": null,
+          "customValue": "منطقه قم، ایران",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "processing",
+          "value": null,
+          "customValue": "مجموعه همکار",
+          "numericValue": null
+        }
+      ],
+      "variants": [
+        {
+          "sku": "PST-AKB-250",
+          "name": "۲۵۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۲۵۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-AKB-500",
+          "name": "۵۰۰ گرم",
+          "isDefault": true,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۵۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-AKB-1000",
+          "name": "۱۰۰۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۱۰۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ahmad-aghaei",
+      "name": "پسته احمدآقایی",
+      "nameEn": "Ahmad Aghaei",
+      "brandSlug": "pestiro",
+      "categorySlug": "pistachio-in-shell",
+      "modelNumber": null,
+      "gtin": null,
+      "partNumber": null,
+      "description": "پسته احمدآقایی از ارقام تولیدی باغ خانوادگی PESTIRO در منطقه قم است. این محصول پس از برداشت و تفکیک رقم، در مجموعه همکار فرآوری می‌شود و برای بسته‌بندی و عرضه آماده می‌گردد.",
+      "shortDescription": "Ahmad Aghaei · In-shell Pistachio",
+      "condition": "NEW",
+      "status": "ACTIVE",
+      "isVisibleOnSite": true,
+      "isVisibleInSearch": true,
+      "isVisibleInCategory": true,
+      "returnPolicyNote": null,
+      "shippingNote": null,
+      "priority": 90,
+      "images": [
+        {
+          "url": "/design/variety-ahmad-aghaei.jpg",
+          "altText": "پسته با پوست احمدآقایی",
+          "sortOrder": 0,
+          "isPrimary": true
+        }
+      ],
+      "specifications": [
+        {
+          "definitionKey": "variety",
+          "value": null,
+          "customValue": "احمدآقایی",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "product-type",
+          "value": null,
+          "customValue": "پسته با پوست",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "origin",
+          "value": null,
+          "customValue": "منطقه قم، ایران",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "processing",
+          "value": null,
+          "customValue": "مجموعه همکار",
+          "numericValue": null
+        }
+      ],
+      "variants": [
+        {
+          "sku": "PST-AHM-250",
+          "name": "۲۵۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۲۵۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-AHM-500",
+          "name": "۵۰۰ گرم",
+          "isDefault": true,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۵۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-AHM-1000",
+          "name": "۱۰۰۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۱۰۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kalleh-ghouchi",
+      "name": "پسته کله‌قوچی",
+      "nameEn": "Kalleh Ghouchi",
+      "brandSlug": "pestiro",
+      "categorySlug": "pistachio-in-shell",
+      "modelNumber": null,
+      "gtin": null,
+      "partNumber": null,
+      "description": "پسته کله‌قوچی از ارقام تولیدی باغ خانوادگی PESTIRO در منطقه قم است. این محصول پس از برداشت و تفکیک رقم، در مجموعه همکار فرآوری می‌شود و برای بسته‌بندی و عرضه آماده می‌گردد.",
+      "shortDescription": "Kalleh Ghouchi · In-shell Pistachio",
+      "condition": "NEW",
+      "status": "ACTIVE",
+      "isVisibleOnSite": true,
+      "isVisibleInSearch": true,
+      "isVisibleInCategory": true,
+      "returnPolicyNote": null,
+      "shippingNote": null,
+      "priority": 80,
+      "images": [
+        {
+          "url": "/design/variety-kalleh-ghouchi.jpg",
+          "altText": "پسته با پوست کله‌قوچی",
+          "sortOrder": 0,
+          "isPrimary": true
+        }
+      ],
+      "specifications": [
+        {
+          "definitionKey": "variety",
+          "value": null,
+          "customValue": "کله‌قوچی",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "product-type",
+          "value": null,
+          "customValue": "پسته با پوست",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "origin",
+          "value": null,
+          "customValue": "منطقه قم، ایران",
+          "numericValue": null
+        },
+        {
+          "definitionKey": "processing",
+          "value": null,
+          "customValue": "مجموعه همکار",
+          "numericValue": null
+        }
+      ],
+      "variants": [
+        {
+          "sku": "PST-KAL-250",
+          "name": "۲۵۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۲۵۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-KAL-500",
+          "name": "۵۰۰ گرم",
+          "isDefault": true,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۵۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        },
+        {
+          "sku": "PST-KAL-1000",
+          "name": "۱۰۰۰ گرم",
+          "isDefault": false,
+          "priceModel": "FIXED",
+          "supplierPrice": null,
+          "profitType": null,
+          "profitAmountToman": null,
+          "profitPercentBasisPoints": null,
+          "finalPrice": "0",
+          "compareAtPrice": null,
+          "isPreorder": false,
+          "inventory": {
+            "quantity": 100,
+            "reservedQuantity": 0,
+            "lowStockThreshold": null
+          },
+          "specifications": [
+            {
+              "definitionKey": "weight",
+              "value": "۱۰۰۰ گرم",
+              "customValue": null,
+              "numericValue": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homepageBlocks": []
+}

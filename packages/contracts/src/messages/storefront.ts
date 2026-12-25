@@ -167,7 +167,7 @@ export const supportPage = {
     phoneLabel: "شماره موبایل",
     phonePlaceholder: "09120000000",
     orderLabel: "شماره سفارش",
-    orderPlaceholder: "ARB-14042738",
+    orderPlaceholder: "PST-14042738",
     messageLabel: "شرح درخواست",
     submit: "ارسال درخواست",
     submitted: "درخواست ثبت شد ✓",
@@ -998,7 +998,7 @@ export const trackOrderPage = {
   subtitle:
     "شماره سفارش و شماره موبایل ثبت‌شده را وارد کنید. بدون ورود به حساب هم می‌توانید وضعیت را ببینید.",
   orderNumberLabel: "شماره سفارش",
-  orderNumberPlaceholder: "ARB-14042738",
+  orderNumberPlaceholder: "PST-14042738",
   mobileLabel: "شماره موبایل",
   mobilePlaceholder: "۰۹۱۲۰۰۰۰۰۰۰",
   submitCta: "پیگیری",

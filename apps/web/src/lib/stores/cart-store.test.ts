@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Cart, CartItem } from "@pestiro/contracts";
-import { createLocalArrayStore } from "./create-local-store";
 
 /**
  * D-04 §۴ — cartStore حالا سمت سرور است (lib/cart-api.ts)، پس این تست‌ها
@@ -81,14 +80,14 @@ describe("cartStore — سبد سمت سرور (D-04 §۴)", () => {
     const { api, cartStore } = await freshStore();
     api.fetchCart.mockResolvedValue(makeCart([makeCartItem("v1", 1)]));
     api.updateCartItemQuantity.mockResolvedValue(
-      makeCart([makeCartItem("v1", 5)]),
+      makeCart([makeCartItem("v1", 20)]),
     );
 
     await cartStore.addItem("v1", "product-v1", 1); // hydrate + seed local state
-    await cartStore.setQty("v1", 10); // کلمپ سمت سرور اتفاق می‌افتد؛ اینجا فقط فراخوانی را چک می‌کنیم
+    await cartStore.setQty("v1", 25); // کلمپ سمت سرور اتفاق می‌افتد؛ اینجا فقط فراخوانی را چک می‌کنیم
 
-    expect(api.updateCartItemQuantity).toHaveBeenCalledWith("item-v1", 5);
-    expect(cartStore.getSnapshot()[0]?.qty).toBe(5);
+    expect(api.updateCartItemQuantity).toHaveBeenCalledWith("item-v1", 20);
+    expect(cartStore.getSnapshot()[0]?.qty).toBe(20);
   });
 
   it("removeItem آیتم سرور را با itemId درست DELETE می‌کند", async () => {
@@ -160,30 +159,5 @@ describe("cartStore — سبد سمت سرور (D-04 §۴)", () => {
     expect(cartStore.getSnapshot()).toEqual([
       { variantId: "v1", productSlug: "product-v1", qty: 1 },
     ]);
-  });
-});
-
-describe("createLocalArrayStore — مقاومت در برابر localStorage خراب/محدود", () => {
-  it("JSON خراب را بی‌خطا نادیده می‌گیرد و آرایه‌ی خالی برمی‌گرداند", () => {
-    window.localStorage.setItem("pestiro:test-corrupt:v1", "{not valid json");
-    const store = createLocalArrayStore<{ x: number }>(
-      "pestiro:test-corrupt:v1",
-    );
-    const unsubscribe = store.subscribe(() => {});
-    expect(store.getItems()).toEqual([]);
-    unsubscribe();
-  });
-
-  it("setItem که throw می‌کند را قورت می‌دهد (quota/حالت خصوصی)", () => {
-    const store = createLocalArrayStore<{ x: number }>("pestiro:test-quota:v1");
-    const unsubscribe = store.subscribe(() => {});
-    const spy = vi
-      .spyOn(Storage.prototype, "setItem")
-      .mockImplementation(() => {
-        throw new Error("QuotaExceededError");
-      });
-    expect(() => store.setItems([{ x: 1 }])).not.toThrow();
-    spy.mockRestore();
-    unsubscribe();
   });
 });

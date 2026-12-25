@@ -11,7 +11,6 @@ import { EmptyState, ErrorState } from "@/components/ui/Stateviews";
 import { listBrands, listCategories, listProducts } from "@/lib/catalogApi";
 import { formatPrice } from "@/lib/formatters";
 import { useQueryFilters } from "@/lib/useQueryFilters";
-import { CONDITION_LABELS, type ProductCondition } from "@/types/catalog";
 
 const PAGE_SIZE = 20;
 
@@ -23,7 +22,6 @@ export default function ProductsPage() {
     category: "",
     brand: "",
     status: "",
-    condition: "",
     stock: "",
   });
   const page = Number(filters.page) || 1;
@@ -37,7 +35,6 @@ export default function ProductsPage() {
         category: filters.category || undefined,
         brand: filters.brand || undefined,
         status: filters.status || undefined,
-        condition: filters.condition || undefined,
         stock: filters.stock || undefined,
       }),
   });
@@ -112,20 +109,6 @@ export default function ProductsPage() {
           </Select>
           <Select
             className="w-auto"
-            value={filters.condition}
-            onChange={(e) =>
-              setFilters({ condition: e.target.value, page: "1" })
-            }
-          >
-            <option value="">همه‌ی شرایط</option>
-            {Object.entries(CONDITION_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </Select>
-          <Select
-            className="w-auto"
             value={filters.status}
             onChange={(e) => setFilters({ status: e.target.value, page: "1" })}
           >
@@ -162,7 +145,6 @@ export default function ProductsPage() {
                 <thead>
                   <tr className="border-b border-white/[0.06] text-[11px] text-slate-500">
                     <th className="px-6 py-3 font-medium">محصول</th>
-                    <th className="px-4 py-3 font-medium">شرایط</th>
                     <th className="px-4 py-3 font-medium">واریانت</th>
                     <th className="px-4 py-3 font-medium">قیمت</th>
                     <th className="px-4 py-3 font-medium">موجودی</th>
@@ -170,7 +152,7 @@ export default function ProductsPage() {
                   </tr>
                 </thead>
                 {isPending ? (
-                  <TableSkeleton rows={6} cols={6} />
+                  <TableSkeleton rows={6} cols={5} />
                 ) : (
                   <tbody className="divide-y divide-white/[0.04]">
                     {products.map((p) => (
@@ -199,9 +181,6 @@ export default function ProductsPage() {
                               </p>
                             </div>
                           </div>
-                        </td>
-                        <td className="px-4 py-3 text-slate-300">
-                          {CONDITION_LABELS[p.condition as ProductCondition]}
                         </td>
                         <td className="px-4 py-3 text-slate-400">
                           {p.variantsCount.toLocaleString("fa-IR")}

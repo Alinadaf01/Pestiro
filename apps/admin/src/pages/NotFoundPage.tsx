@@ -9,7 +9,7 @@ export default function NotFoundPage() {
       </h1>
       <Link
         to="/"
-        className="mt-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-bold text-ink-950 no-underline shadow-glow"
+        className="mt-2 rounded-full bg-olive-900 px-5 py-2.5 text-sm font-bold text-ivory no-underline shadow-glow"
       >
         بازگشت به داشبورد
       </Link>

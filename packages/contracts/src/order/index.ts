@@ -140,6 +140,8 @@ export const OrderSchema = z.object({
   payments: z.array(OrderPaymentLineSchema).optional(),
   paymentBreakdown: OrderPaymentBreakdownSchema.optional(),
   shipment: OrderShipmentSummarySchema,
+  /** PESTIRO — نام روش ارسال در لحظه‌ی ثبت (snapshot). */
+  shippingMethodName: z.string().optional(),
   createdAt: z.string().datetime(),
 });
 export type Order = z.infer<typeof OrderSchema>;
@@ -240,6 +242,7 @@ export const GuestOrderSchema = z.object({
   paymentStatus: PaymentStatusSchema,
   items: z.array(OrderItemSchema),
   shippingCity: z.string(),
+  shippingMethodName: z.string().optional(),
   subtotal: MoneyAmountSchema,
   discountTotal: MoneyAmountSchema,
   shippingCost: MoneyAmountSchema,

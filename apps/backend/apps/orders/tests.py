@@ -38,7 +38,7 @@ class OrderStatusServiceTests(TestCase):
         )
         self.inventory = Inventory.objects.create(variant=self.variant)
         Inventory.objects.stock_in(self.variant, 10, reference="PO-1")
-        Inventory.objects.reserve(self.variant, 2, reference="ARB-TEST")
+        Inventory.objects.reserve(self.variant, 2, reference="PST-TEST")
         self.order = Order.objects.create(
             user=self.user,
             shipping_recipient_name="علی رضایی",
@@ -235,7 +235,7 @@ class OrderItemUnitSerialGuardTests(TestCase):
         )
         Inventory.objects.create(variant=self.variant)
         Inventory.objects.stock_in(self.variant, 10, reference="PO-2")
-        Inventory.objects.reserve(self.variant, 2, reference="ARB-SERIAL-TEST")
+        Inventory.objects.reserve(self.variant, 2, reference="PST-SERIAL-TEST")
         self.order = Order.objects.create(
             user=self.user,
             shipping_recipient_name="مریم احمدی",
@@ -295,8 +295,8 @@ class OrderItemUnitSerialGuardTests(TestCase):
         from apps.orders.models import OrderItemUnit
 
         unit = OrderItemUnit.objects.create(order_item=self.item, serial_number="SN-0003")
-        self.assertTrue(unit.certificate_id.startswith("ARB-W-"))
-        self.assertEqual(len(unit.certificate_id), len("ARB-W-") + 10)
+        self.assertTrue(unit.certificate_id.startswith("PST-W-"))
+        self.assertEqual(len(unit.certificate_id), len("PST-W-") + 10)
         other = OrderItemUnit.objects.create(order_item=self.item, serial_number="SN-0004")
         self.assertNotEqual(unit.certificate_id, other.certificate_id)
 

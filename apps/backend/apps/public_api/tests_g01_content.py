@@ -105,15 +105,15 @@ class ContactApiTests(APITestCase):
             {
                 "name": "سارا",
                 "phone": "09121234567",
-                "topic": "سفارش و ارسال",
-                "orderNumber": "ARB-1",
+                "topic": "پیگیری سفارش",
+                "orderNumber": "PST-1",
                 "message": "سفارشم هنوز نرسیده است.",
             },
             format="json",
         )
         self.assertEqual(res.status_code, 201)
         msg = ContactMessage.objects.get()
-        self.assertEqual((msg.subject, msg.order_number, msg.is_read), ("سفارش و ارسال", "ARB-1", False))
+        self.assertEqual((msg.subject, msg.order_number, msg.is_read), ("پیگیری سفارش", "PST-1", False))
         self.assertEqual(res.json()["data"]["trackingCode"], msg.tracking_code)
 
     def test_validation_errors(self):

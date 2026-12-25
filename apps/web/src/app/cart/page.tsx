@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { StorefrontShell } from "@/components/shell/StorefrontShell";
-import { CartView } from "./CartView";
+import { CartPage } from "@/containers/CartPage";
+import { getVarieties } from "@/lib/server/varieties";
 
 export const metadata: Metadata = {
-  title: "سبد خرید | پستیرو",
-  robots: { index: false, follow: false },
+  title: "سبد خرید",
+  robots: { index: false },
 };
 
-export default function CartPage() {
-  return (
-    <StorefrontShell navActive="cart">
-      <CartView />
-    </StorefrontShell>
-  );
+export default async function Page() {
+  const meta = (await getVarieties()).map((v) => ({ slug: v.slug, en: v.en }));
+  return <CartPage meta={meta} />;
 }

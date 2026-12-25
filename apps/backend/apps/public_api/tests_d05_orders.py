@@ -394,7 +394,7 @@ class OrderTrackTests(OrderTestBase):
 
     def test_unknown_order_and_wrong_mobile_give_identical_error_shape(self):
         unknown = self.client.post(
-            "/api/v1/orders/track", {"orderNumber": "ARB-00000000", "mobile": "09121110050"}, format="json"
+            "/api/v1/orders/track", {"orderNumber": "PST-00000000", "mobile": "09121110050"}, format="json"
         )
         wrong_mobile = self.client.post(
             "/api/v1/orders/track", {"orderNumber": self.order_number, "mobile": "09129999999"}, format="json"

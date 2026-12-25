@@ -1,28 +1,22 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
-import { StorefrontShell } from "@/components/shell/StorefrontShell";
+import { AccountPage } from "@/containers/AccountPage";
 import { hasAuthCookie } from "@/lib/server/auth-cookies";
-import { AccountView } from "./AccountView";
 
 export const metadata: Metadata = {
-  title: "حساب کاربری | پستیرو",
-  robots: { index: false, follow: false },
+  title: "حساب کاربری",
+  robots: { index: false },
 };
-
-// تب فعال با `?tab=` منعکس می‌شود — پیش‌رندر ایستا معنا ندارد.
 export const dynamic = "force-dynamic";
 
-export default async function AccountPage() {
-  if (!(await hasAuthCookie())) {
-    redirect("/login?next=/account");
-  }
+const TABS = ["dashboard", "orders", "addresses", "profile"];
 
-  return (
-    <StorefrontShell navActive="account">
-      <Suspense>
-        <AccountView />
-      </Suspense>
-    </StorefrontShell>
-  );
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  if (!(await hasAuthCookie())) redirect("/login?next=/account");
+  const { tab } = await searchParams;
+  return <AccountPage initialTab={Math.max(0, TABS.indexOf(tab ?? ""))} />;
 }

@@ -9,8 +9,8 @@ import نمی‌کند و قالب تولید هیچ متن نمونه‌ای ن
 
 from django.template.loader import render_to_string
 
-from .pestiro_context import pestiro_base_context
 from .pdf import brand_logo_uri, render_pdf
+from .pestiro_context import pestiro_base_context
 from .qr_barcode import qr_code_svg
 from .warranty_card import PAGE_MARGIN, TRACK_ORDER_DISPLAY, TRACK_ORDER_URL
 
@@ -66,7 +66,7 @@ def demo_cards() -> list[tuple[str, dict]]:
     """(نام حالت، کارت) — پنج حالت بریف + حالت داده‌ی بلند."""
     return [
         ("۱. فقط مهلت تست (اپن باکس، ارسال‌شده)", _card(
-            "ARB-DEMO0001", "ARB-W-DEMO0001",
+            "PST-DEMO0001", "PST-W-DEMO0001",
             product_name="لپ‌تاپ ایسوس Zenbook 14 OLED (DEMO)",
             product_brand="ASUS", product_model="UX3405MA", product_condition="اپن باکس",
             key_specs=[{"label": "پیکربندی", "value": "16GB / 1TB"}],
@@ -75,7 +75,7 @@ def demo_cards() -> list[tuple[str, dict]]:
             has_shipping=True, carrier_name="پست پیشتاز", tracking_number="DEMO-TRK-0001", shipped_date="۳ مهر ۱۴۰۵",
         )),
         ("۲. گارانتی + مهلت تست (آکبند، تحویل‌شده)", _card(
-            "ARB-DEMO0002", "ARB-W-DEMO0002",
+            "PST-DEMO0002", "PST-W-DEMO0002",
             product_name="لپ‌تاپ گیمینگ MSI Titan 18 HX AI (DEMO)",
             product_brand="MSI", product_model="A2XWJG", product_condition="آکبند",
             key_specs=_LAPTOP_SPECS, serial_number="DEMO-K2410N0012345",
@@ -86,7 +86,7 @@ def demo_cards() -> list[tuple[str, dict]]:
             has_shipping=True, carrier_name="پیک پستیرو (DEMO)", tracking_number="DEMO-TPX-88213", shipped_date="۳ مهر ۱۴۰۵",
         )),
         ("۳. بدون گارانتی، تحویل حضوری (استوک)", _card(
-            "ARB-DEMO0003", "ARB-W-DEMO0003",
+            "PST-DEMO0003", "PST-W-DEMO0003",
             product_name="سرفیس پرو ۹ استوک (DEMO)",
             product_brand="Microsoft", product_model="Surface Pro 9", product_condition="استوک",
             key_specs=[{"label": "پیکربندی", "value": "i7 / 16GB / 256GB"}],
@@ -95,7 +95,7 @@ def demo_cards() -> list[tuple[str, dict]]:
             shipping_method="تحویل حضوری",
         )),
         ("۴. با اطلاعات ارسال، گارانتی قبل از تحویل (در حد نو)", _card(
-            "ARB-DEMO0004", "ARB-W-DEMO0004",
+            "PST-DEMO0004", "PST-W-DEMO0004",
             product_name="کیس گیمینگ پستیرو RTX 5070 Ti (DEMO)",
             product_brand="PESTIRO", product_model="AB-G5070TI", product_condition="در حد نو",
             key_specs=[
@@ -110,7 +110,7 @@ def demo_cards() -> list[tuple[str, dict]]:
             has_shipping=True, carrier_name="باربری نمونه (DEMO)", tracking_number="", shipped_date="۶ مهر ۱۴۰۵",
         )),
         ("۵. در انتظار ارسال (آکبند، گارانتی)", _card(
-            "ARB-DEMO0005", "ARB-W-DEMO0005",
+            "PST-DEMO0005", "PST-W-DEMO0005",
             product_name="لپ‌تاپ لنوو Legion Pro 7 (DEMO)",
             product_brand="Lenovo", product_model="16IAX10H", product_condition="آکبند",
             key_specs=_LAPTOP_SPECS[:3], serial_number="DEMO-PF5XK2A1",
@@ -120,7 +120,7 @@ def demo_cards() -> list[tuple[str, dict]]:
             shipping_method="ارسال فوری تهران",
         )),
         ("۶. داده‌ی بلند (نام ۱۲۰ نویسه، شرایط طولانی)", _card(
-            "ARB-DEMO0006", "ARB-W-DEMO0006",
+            "PST-DEMO0006", "PST-W-DEMO0006",
             customer_name="مشتری نمونه با نام و نام خانوادگی بسیار طولانی برای آزمون شکست خط (DEMO)",
             product_name=(
                 "لپ‌تاپ گیمینگ ایسوس ROG Strix SCAR 18 نسل جدید با پردازنده‌ی Core Ultra 9 "

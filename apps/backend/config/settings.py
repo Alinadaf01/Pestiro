@@ -277,6 +277,13 @@ SIMPLE_JWT = {
 # (apps/notifications/kavenegar_client.py) — نزدیک‌ترین معادل موجود، بهتر
 # از یک متغیر env موازی؛ ر.ک. گزارش D-04.
 OTP_DEV_MODE = config("OTP_DEV_MODE", default=DEBUG, cast=bool)
+
+# PESTIRO — HANDOFF §۸.۴: تا درگاه واقعی (زرین‌پال) پیکربندی نشده، در محیط دمو
+# «پرداخت آنلاین» سفارش را بدون درگاه پرداخت‌شده ثبت می‌کند. فقط با DEBUG=True.
+# Never during the test suite: the payment tests exercise the real gateway rules.
+PAYMENT_DEMO_MODE = config("PAYMENT_DEMO_MODE", default=False, cast=bool) and "test" not in sys.argv
+if not DEBUG and PAYMENT_DEMO_MODE:
+    raise RuntimeError("PAYMENT_DEMO_MODE=True با DEBUG=False مجاز نیست — سفارش بدون پرداخت واقعی تأیید می‌شود.")
 if not DEBUG and OTP_DEV_MODE:
     raise RuntimeError(
         "OTP_DEV_MODE=True با DEBUG=False مجاز نیست — کد OTP در لاگ سرور واقعی نوشته می‌شود."

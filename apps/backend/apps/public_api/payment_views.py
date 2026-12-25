@@ -23,6 +23,11 @@ class PaymentInitiateView(PublicAPIView):
         if not order:
             raise not_found("سفارش پیدا نشد.")
 
+        from django.conf import settings
+
+        if getattr(settings, "PAYMENT_DEMO_MODE", False):
+            return Response(success_response(_demo_pay(order), request.request_id))
+
         provider_code = "BALEPAY"
         try:
             payment, redirect_url = order_services.initiate_payment(order=order, provider_code=provider_code)
@@ -31,6 +36,17 @@ class PaymentInitiateView(PublicAPIView):
 
         data = {"redirectUrl": redirect_url, "providerRef": payment.provider_ref or ""}
         return Response(success_response(data, request.request_id))
+
+
+def _demo_pay(order: Order) -> dict:
+    """PESTIRO — HANDOFF §۸.۴: پرداخت دمو (فقط DEBUG). همه‌ی سهم‌های باز آنلاین
+    همان مسیر «تأیید دستی ادمین» را می‌روند تا وضعیت سفارش واقعی جلو برود."""
+    from apps.orders import payment_state
+
+    if order.status in ("AWAITING_PAYMENT", "PAYMENT_REVIEW"):
+        for payment in [p for p in payment_state.active_payments(order) if p.status != "CONFIRMED"]:
+            payment_state.confirm_payment(payment, provider_ref="demo", note="پرداخت دمو (PAYMENT_DEMO_MODE)")
+    return {"redirectUrl": f"/orders/{order.order_number}?paid=1", "providerRef": "demo"}
 
 
 class PaymentCallbackView(PublicAPIView):

@@ -52,13 +52,13 @@ describe("ecommerce tracking — واحد پول و ساختار dataLayer", () 
 
   it("purchase شامل transaction_id پایدار است", () => {
     trackPurchase({
-      transactionId: "ARB-12345",
+      transactionId: "PST-12345",
       totalToman: 1_000_000,
       items: [{ id: "v1", name: "الف", price: 1_000_000, quantity: 1 }],
     });
     const event = pushes().find((p) => p.event === "purchase");
     const ecommerce = event?.ecommerce as { transaction_id: string };
-    expect(ecommerce.transaction_id).toBe("ARB-12345");
+    expect(ecommerce.transaction_id).toBe("PST-12345");
   });
 
   it("begin_checkout با سبد خالی چیزی فایر نمی‌کند", () => {

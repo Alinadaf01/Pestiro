@@ -20,8 +20,6 @@ import {
 } from "@/lib/catalogApi";
 import { useToast } from "@/lib/ToastContext";
 import {
-  CONDITION_LABELS,
-  GRADE_OPTIONS,
   type AdminProduct,
   type ProductFormValues,
   type ProductSeo,
@@ -63,7 +61,7 @@ function toForm(p: AdminProduct | null): ProductFormValues {
     partNumber: p?.partNumber ?? "",
     warrantyMonths: p?.warrantyMonths ?? null,
     warrantyProvider: p?.warrantyProvider ?? "",
-    requiresSerial: p?.requiresSerial ?? true,
+    requiresSerial: p?.requiresSerial ?? false,
     shippingNote: p?.shippingNote ?? "",
     returnPolicyNote: p?.returnPolicyNote ?? "",
     includedAccessories: p?.includedAccessories ?? "",
@@ -236,43 +234,6 @@ export default function ProductFormPage() {
                 ))}
               </Select>
             </Field>
-            <Field label="وضعیت کالا" htmlFor="p-condition">
-              <Select
-                id="p-condition"
-                value={form.condition}
-                onChange={(e) =>
-                  set(
-                    "condition",
-                    e.target.value as ProductFormValues["condition"],
-                  )
-                }
-              >
-                {Object.entries(CONDITION_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="گرید" htmlFor="p-grade">
-              <Select
-                id="p-grade"
-                value={form.grade ?? ""}
-                onChange={(e) =>
-                  set(
-                    "grade",
-                    (e.target.value || null) as ProductFormValues["grade"],
-                  )
-                }
-              >
-                <option value="">بدون گرید</option>
-                {GRADE_OPTIONS.map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </Select>
-            </Field>
             <Field label="وضعیت" htmlFor="p-status">
               <Select
                 id="p-status"
@@ -338,15 +299,7 @@ export default function ProductFormPage() {
             شناسه‌ها، گارانتی و ارسال
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Field label="مدل" htmlFor="p-model">
-              <Input
-                id="p-model"
-                dir="ltr"
-                value={form.modelNumber ?? ""}
-                onChange={(e) => set("modelNumber", e.target.value)}
-              />
-            </Field>
-            <Field label="GTIN" htmlFor="p-gtin">
+            <Field label="بارکد (GTIN)" htmlFor="p-gtin">
               <Input
                 id="p-gtin"
                 dir="ltr"
@@ -354,53 +307,6 @@ export default function ProductFormPage() {
                 onChange={(e) => set("gtin", e.target.value)}
               />
             </Field>
-            <Field label="پارت‌نامبر" htmlFor="p-part">
-              <Input
-                id="p-part"
-                dir="ltr"
-                value={form.partNumber ?? ""}
-                onChange={(e) => set("partNumber", e.target.value)}
-              />
-            </Field>
-            <Field
-              label="گارانتی (ماه)"
-              htmlFor="p-warranty"
-              hint="خالی = بدون گارانتی جدا"
-            >
-              <Input
-                id="p-warranty"
-                type="number"
-                min={0}
-                value={form.warrantyMonths ?? ""}
-                onChange={(e) =>
-                  set(
-                    "warrantyMonths",
-                    e.target.value ? Number(e.target.value) : null,
-                  )
-                }
-              />
-            </Field>
-            <Field label="ارائه‌دهنده‌ی گارانتی" htmlFor="p-wprov">
-              <Input
-                id="p-wprov"
-                value={form.warrantyProvider ?? ""}
-                onChange={(e) => set("warrantyProvider", e.target.value)}
-              />
-            </Field>
-            <div className="flex items-end pb-2">
-              <Switch
-                checked={form.requiresSerial}
-                onChange={(v) => set("requiresSerial", v)}
-                label="سریال‌دار (ثبت سریال قبل از ارسال)"
-              />
-            </div>
-            <div className="flex items-end pb-2">
-              <Switch
-                checked={form.isPresale}
-                onChange={(v) => set("isPresale", v)}
-                label="پیش‌فروش (تهیه از امارات پس از ثبت سفارش، ۲ تا ۴ هفته)"
-              />
-            </div>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="یادداشت ارسال" htmlFor="p-ship">
@@ -415,16 +321,6 @@ export default function ProductFormPage() {
                 id="p-return"
                 value={form.returnPolicyNote ?? ""}
                 onChange={(e) => set("returnPolicyNote", e.target.value)}
-              />
-            </Field>
-            <Field
-              label="اقلام همراه (یک مورد در هر خط — مثلاً کیف اشانتیون)"
-              htmlFor="p-accessories"
-            >
-              <Textarea
-                id="p-accessories"
-                value={form.includedAccessories ?? ""}
-                onChange={(e) => set("includedAccessories", e.target.value)}
               />
             </Field>
           </div>

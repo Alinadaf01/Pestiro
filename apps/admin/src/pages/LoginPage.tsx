@@ -50,11 +50,7 @@ export default function LoginPage() {
 
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
-          <img
-            src="/brand/logo-full-dark.png"
-            alt="پستیرو"
-            className="h-28 w-auto"
-          />
+          <span className="phx h-28 w-44">لوگوی اصلی PESTIRO</span>
           <div>
             <h1 className="text-xl font-extrabold text-white">
               پنل مدیریت پستیرو
@@ -120,7 +116,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-2 h-12 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 text-sm font-bold text-ink-950 shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 h-12 rounded-full bg-olive-900 text-sm font-bold text-ivory shadow-glow transition-all duration-300 hover:shadow-glow-lg  disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "در حال ورود…" : "ورود"}
           </button>

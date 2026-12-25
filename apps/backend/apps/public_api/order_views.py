@@ -110,6 +110,7 @@ def _order_to_dict(order: Order, *, include_units: bool = False) -> dict:
         "paymentPlan": order.payment_plan,
         "payments": _payments_to_dict(order),
         "paymentBreakdown": payment_state.breakdown(order),
+        "shippingMethodName": order.shipping_method_name,
         "shipment": (
             {
                 "provider": shipment.provider,
@@ -383,6 +384,7 @@ def _order_to_guest_dict(order: Order) -> dict:
         "discountTotal": order.discount_total,
         "shippingCost": order.shipping_cost,
         "finalTotal": order.final_total,
+        "shippingMethodName": order.shipping_method_name,
         "shipment": (
             {
                 "provider": shipment.provider,

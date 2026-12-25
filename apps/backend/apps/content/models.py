@@ -52,7 +52,7 @@ class BlogPost(models.Model):
 
 
 def generate_tracking_code() -> str:
-    return f"ARB-{secrets.token_hex(3).upper()}"
+    return f"PST-{secrets.token_hex(3).upper()}"
 
 
 class ContactMessage(models.Model):

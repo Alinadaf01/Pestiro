@@ -2,33 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Estedad: self-hosted from public/fonts/estedad/ (same files as apps/web). */
+/* Vazirmatn + Montserrat: self-hosted, the same files as apps/web (PESTIRO brandbook type). */
 @font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad/Estedad-400.woff2") format("woff2");
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-400-normal.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad/Estedad-500.woff2") format("woff2");
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-500-normal.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
 }
 @font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad/Estedad-600.woff2") format("woff2");
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-600-normal.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-arabic-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/pestiro/vazirmatn-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/pestiro/montserrat-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad/Estedad-700.woff2") format("woff2");
+  font-family: "Montserrat";
+  src: url("/fonts/pestiro/montserrat-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/pestiro/montserrat-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -38,9 +118,21 @@
   }
   body {
     @apply bg-ink-950 text-slate-200 font-sans antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(
+        60rem 40rem at 100% -10%,
+        rgba(168, 185, 138, 0.28),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 36rem at -10% 110%,
+        rgba(217, 189, 128, 0.22),
+        transparent 60%
+      );
+    background-attachment: fixed;
   }
   ::selection {
-    @apply bg-brand-500/30 text-brand-100;
+    @apply bg-brand-500/30 text-slate-100;
   }
   ::-webkit-scrollbar {
     width: 8px;
@@ -60,10 +152,10 @@
 @layer components {
   /* glass-card — same pattern as admin-template, cyan replacing green on hover */
   .glass-card {
-    @apply relative rounded-2xl border border-white/[0.06] bg-ink-850/70 shadow-card backdrop-blur-xl transition-all duration-500 ease-spring;
+    @apply relative rounded-3xl border border-brand-500/25 bg-ink-850/60 shadow-card backdrop-blur-xl transition-all duration-500 ease-spring;
   }
   .glass-card:hover {
-    @apply border-brand-500/25 shadow-lift -translate-y-1;
+    @apply border-brand-500/40 shadow-lift;
   }
 
   /* nav-item — sidebar link, active/hover accent bar on the sidebar's outer
@@ -73,14 +165,14 @@
   }
   .nav-item::before {
     content: "";
-    @apply absolute start-0 top-1/2 h-0 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-brand-300 to-brand-600 opacity-0 transition-all duration-300 ease-spring;
+    @apply absolute start-0 top-1/2 h-0 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 opacity-0 transition-all duration-300 ease-spring;
   }
   .nav-item:hover::before,
   .nav-item.active::before {
     @apply h-3/5 opacity-100;
   }
   .nav-item.active {
-    @apply bg-gradient-to-l from-brand-500/15 to-transparent text-brand-300;
+    @apply bg-olive-900 text-ivory;
   }
   .nav-item svg {
     @apply transition-transform duration-300 ease-spring;
@@ -123,4 +215,19 @@
   canvas {
     max-width: 100%;
   }
+}
+
+/* PESTIRO: placeholder for content the client still has to supply (logo files, contact
+   details), the same gold dashed box as the storefront's .phx. */
+.phx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #b99756;
+  border-radius: 10px;
+  background: rgba(217, 189, 128, 0.18);
+  color: #5e4a20;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
 }

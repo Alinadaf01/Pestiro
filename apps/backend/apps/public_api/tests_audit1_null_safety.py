@@ -36,7 +36,6 @@ class CatalogNullSafetyTests(PublicApiSeededTestCase):
         self._get(f"/api/v1/catalog/categories/{product.category.slug}")
         self._get("/api/v1/content/homepage")
         self._get("/api/v1/seo/sitemap")
-        self._get("/feeds/torob")
 
     def test_product_without_variants_or_images(self):
         product = self._clone("audit-no-variants", "Audit NoVariant Laptop")

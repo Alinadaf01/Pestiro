@@ -25,12 +25,6 @@ export function NeedsActionZone({ data }: { data: NeedsAction }) {
       to: "/orders?status=PROCESSING",
     },
     {
-      label: "آماده‌ی ارسال بدون سریال",
-      value: data.readyWithoutSerial,
-      to: "/orders?status=PROCESSING&readyWithoutSerial=true",
-      danger: true,
-    },
-    {
       label: "درخواست مرجوعی جدید",
       value: data.newReturnRequests,
       to: "/returns?status=requested",

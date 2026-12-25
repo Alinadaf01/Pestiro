@@ -3,13 +3,13 @@ from django.utils import timezone
 
 from apps.orders.models import Order
 
+from .pdf import pestiro_footer_template, render_pdf
 from .pestiro_context import pestiro_base_context
 from .pestiro_formatting import (
     amount_in_words_fa,
     format_jalali_date_fa,
     format_toman_fa,
 )
-from .pdf import pestiro_footer_template, render_pdf
 
 
 def _payment_method_display(payment) -> str:

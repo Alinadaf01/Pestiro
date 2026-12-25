@@ -1,55 +1,73 @@
 /** @type {import('tailwindcss').Config} */
-// Adapted from admin-template/tailwind.config.js per BACKEND-TASK.md §10 —
-// only this config changed, the template's markup patterns (glass-card,
-// nav-item, chip, stat-icon, notif-item) are re-implemented in React as-is.
-// Palette anchored to design/tokens.json's brand book values, not invented:
-// graphite #0B0B0C, brand swapped to PESTIRO violet (F-01),
-// and the onDark status variants (already tuned for ≥4.5:1 on graphite).
+// PESTIRO admin theme. The panel's markup was written for a dark surface
+// (ink-* backgrounds, slate-* and white text, white/[x] hairlines); rather than
+// touch ~1,000 class names, this config re-points those palette names at the
+// PESTIRO brandbook so the same markup renders light: ink-* are the ivory/beige
+// surfaces, slate-* and "white" are the olive text and hairline tones, brand-*
+// is the gold. "ivory" is the true light colour for text on dark buttons.
+// Brandbook: Pistachio #A8B98A, Ivory #F8F7F1, Olive #6B7656, Beige #DCC9A6, Gold #B99756.
 module.exports = {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Estedad", "Tahoma", "sans-serif"],
+        sans: ["Vazirmatn", "Tahoma", "sans-serif"],
+        latin: ["Montserrat", "sans-serif"],
       },
       colors: {
+        // Surfaces, light to darker (ink-950 is the page background).
         ink: {
-          950: "#0B0B0C",
-          900: "#131315",
-          850: "#18181B",
-          800: "#202023",
-          700: "#2C2C30",
-          600: "#3D3D42",
+          950: "#F8F7F1",
+          900: "#F3F1E8",
+          850: "#FFFFFF",
+          800: "#F1EEE3",
+          700: "#E7E0CE",
+          600: "#DCC9A6",
         },
-        // PESTIRO violet (packages/tokens/index.css --palette-violet-*):
-        // 500 = #6C4DFF brand, 700 = violet-deep, 300/400 = the on-dark
-        // variants the tokens define for text on dark surfaces.
+        // Text and hairlines: "white" and slate-100/200 are the darkest olive.
+        white: "#2B3122",
+        ivory: "#F8F7F1",
+        slate: {
+          100: "#1F2418",
+          200: "#2B3122",
+          300: "#3D4630",
+          400: "#4F5840",
+          500: "#6B7656",
+          600: "#878D74",
+          700: "#B4B6A2",
+          800: "#DCD8C8",
+          900: "#EFEBDF",
+        },
+        olive: { 500: "#6B7656", 700: "#3D4630", 900: "#2B3122" },
+        pistachio: "#A8B98A",
+        beige: "#DCC9A6",
+        // Gold. 300/200 are the readable dark-gold text tones on ivory.
         brand: {
-          50: "#F4F1FD",
-          100: "#EDE9FA",
-          200: "#D6CCF7",
-          300: "#A88CFF",
-          400: "#8B6BFF",
-          500: "#6C4DFF",
-          600: "#5B3EE6",
-          700: "#4B32C3",
+          50: "#FBF7EE",
+          100: "#5E4A20",
+          200: "#7A5F2B",
+          300: "#8A6E35",
+          400: "#C6A867",
+          500: "#B99756",
+          600: "#A3834A",
+          700: "#8A6E35",
         },
-        titanium: "#7A7D82",
-        silver: "#B8BCC2",
-        "fog-white": "#F5F5F3",
-        warning: "#F4B400",
-        danger: "#E86A6A",
-        success: "#2FB66B",
+        titanium: "#6B7656",
+        silver: "#B4B6A2",
+        "fog-white": "#F8F7F1",
+        warning: "#A9791C",
+        danger: "#B0472F",
+        success: "#4E7A3A",
       },
       boxShadow: {
         // Kept only for the admin panel — the storefront's brand book rejects
         // shadows in favor of borders, but this is internal tooling, not a
         // customer-facing surface, and the glow is toned down from the
         // template's green version to match cyan at lower opacity.
-        glow: "0 0 24px -8px rgba(108, 77, 255, 0.35)",
-        "glow-lg": "0 0 60px -14px rgba(108, 77, 255, 0.28)",
-        card: "0 8px 30px -12px rgba(2, 8, 20, 0.7)",
-        lift: "0 20px 45px -15px rgba(2, 8, 20, 0.85)",
+        glow: "0 0 24px -10px rgba(185, 151, 86, 0.45)",
+        "glow-lg": "0 0 60px -16px rgba(185, 151, 86, 0.4)",
+        card: "0 20px 50px -34px rgba(47, 53, 38, 0.45)",
+        lift: "0 30px 70px -40px rgba(47, 53, 38, 0.55)",
       },
       keyframes: {
         "fade-up": {
@@ -69,9 +87,9 @@ module.exports = {
           "100%": { backgroundPosition: "-200% 0" },
         },
         "pulse-ring": {
-          "0%": { boxShadow: "0 0 0 0 rgba(108,77,255,.4)" },
-          "70%": { boxShadow: "0 0 0 10px rgba(108,77,255,0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(108,77,255,0)" },
+          "0%": { boxShadow: "0 0 0 0 rgba(185,151,86,.4)" },
+          "70%": { boxShadow: "0 0 0 10px rgba(185,151,86,0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(185,151,86,0)" },
         },
         // floaty / spin-slow / marquee-x deliberately dropped — an admin
         // panel staff look at for hours shouldn't have floating chrome.

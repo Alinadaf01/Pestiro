@@ -3,7 +3,6 @@ import {
   saveStoredAdminAuth,
   clearStoredAdminAuth,
 } from "@/lib/adminAuthStorage";
-import type { TorobStatus, TorobValidation } from "@/types/torob";
 import type {
   BalePaySession,
   BalePaySettings,
@@ -13,6 +12,7 @@ import type {
 } from "@/types/balepay";
 import type { AdminLoginResponse } from "@/types/adminAuth";
 import type { PaginatedResponse } from "@/types/api";
+import type { AdminWholesaleRequest, WholesaleStatus } from "@/types/wholesale";
 import type { AdminOrder } from "@/types/order";
 import type {
   AdminSiteSettings,
@@ -34,7 +34,6 @@ import type { AdminProductReview, ReviewStatus } from "@/types/review";
 import type { AdminReturn } from "@/types/return";
 import type { AdminActivityLogEntry } from "@/types/activity";
 import type { AdminCoupon, CouponFormValues } from "@/types/coupon";
-import type { AdminBlogPost, BlogPostFormValues } from "@/types/blog";
 import type {
   AbandonedCartsReport,
   ByCategoryRow,
@@ -49,13 +48,6 @@ import type {
   TopProductsBy,
 } from "@/types/report";
 import type { DashboardSummary } from "@/types/dashboard";
-import type {
-  SearchConsoleIndexStatus,
-  SearchConsolePageRow,
-  SearchConsolePerformance,
-  SearchConsoleQueryRow,
-  SearchConsoleSitemapStatus,
-} from "@/types/searchConsole";
 import type {
   AdminRole,
   AdminRoleFormValues,
@@ -73,18 +65,6 @@ import type {
   LegalDocumentContent,
 } from "@/types/contentPages";
 import type { AdminRedirect, RedirectFormValues } from "@/types/redirect";
-import type {
-  AdminDeviceLabel,
-  DeviceLabelFormValues,
-} from "@/types/deviceLabel";
-import type { ProformaInvoice } from "@/types/proforma";
-import type {
-  MonthlyProfitRow,
-  MonthlyUsdProfitRow,
-  UsdWalletBalances,
-  UsdWalletTransaction,
-  WalletBucket,
-} from "@/types/accounting";
 import type {
   MarketingAudienceUser,
   MarketingCampaignResult,
@@ -476,49 +456,6 @@ export async function createManualOrder(
   });
   if (!res.ok)
     throw new Error(await readErrorDetail(res, "ثبت سفارش دستی ناموفق بود."));
-  return res.json();
-}
-
-/** درخواست مدیر — پیش‌فروش دلاری (مثلاً لپ‌تاپ آکبند با قیمت دلاری با
- * مشتری توافق‌شده). قسط اول همین‌جا ثبت می‌شود؛ قسط‌های بعدی از
- * addUsdPayment روی همین سفارش. */
-export interface UsdPresaleOrderInput {
-  mobile: string;
-  recipientName: string;
-  shippingProvince: string;
-  shippingCity: string;
-  shippingAddressLine: string;
-  shippingPostalCode?: string;
-  variantId: string;
-  priceUsd: string;
-  initialPaymentUsd: string;
-  initialFxRateToman: number;
-}
-
-export async function createUsdPresaleOrder(
-  data: UsdPresaleOrderInput,
-): Promise<AdminOrder> {
-  const res = await authorizedFetch("/orders/usd-presale/", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
-  if (!res.ok)
-    throw new Error(
-      await readErrorDetail(res, "ثبت سفارش پیش‌فروش دلاری ناموفق بود."),
-    );
-  return res.json();
-}
-
-export async function addUsdPayment(
-  orderId: string,
-  body: { amountUsd: string; fxRateToman: number; note?: string },
-): Promise<AdminOrder> {
-  const res = await authorizedFetch(`/orders/${orderId}/usd-payments/`, {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
-  if (!res.ok)
-    throw new Error(await readErrorDetail(res, "ثبت قسط دلاری ناموفق بود."));
   return res.json();
 }
 
@@ -946,62 +883,6 @@ export async function deleteCoupon(id: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Blog (bonus §)
-// ---------------------------------------------------------------------------
-
-export async function listBlogPosts(params: {
-  page?: number;
-  pageSize?: number;
-}): Promise<PaginatedResponse<AdminBlogPost>> {
-  const res = await authorizedFetch(`/blog/${buildQuery(params)}`);
-  return parseOrThrow(res, "دریافت مطالب بلاگ ناموفق بود.");
-}
-
-function buildBlogPayload(data: BlogPostFormValues) {
-  return {
-    ...data,
-    tags: data.tags
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean),
-  };
-}
-
-export async function createBlogPost(
-  data: BlogPostFormValues,
-  coverImage?: File | null,
-): Promise<AdminBlogPost> {
-  const init: RequestInit = coverImage
-    ? {
-        method: "POST",
-        body: buildFormData(buildBlogPayload(data), coverImage, "coverImage"),
-      }
-    : { method: "POST", body: JSON.stringify(buildBlogPayload(data)) };
-  const res = await authorizedFetch("/blog/", init);
-  return parseOrThrow(res, "ایجاد مطلب بلاگ ناموفق بود.");
-}
-
-export async function updateBlogPost(
-  id: string,
-  data: BlogPostFormValues,
-  coverImage?: File | null,
-): Promise<AdminBlogPost> {
-  const init: RequestInit = coverImage
-    ? {
-        method: "PATCH",
-        body: buildFormData(buildBlogPayload(data), coverImage, "coverImage"),
-      }
-    : { method: "PATCH", body: JSON.stringify(buildBlogPayload(data)) };
-  const res = await authorizedFetch(`/blog/${id}/`, init);
-  return parseOrThrow(res, "ویرایش مطلب بلاگ ناموفق بود.");
-}
-
-export async function deleteBlogPost(id: string): Promise<void> {
-  const res = await authorizedFetch(`/blog/${id}/`, { method: "DELETE" });
-  await throwIfError(res, "حذف مطلب بلاگ ناموفق بود.");
-}
-
-// ---------------------------------------------------------------------------
 // Sales reports (§11)
 // ---------------------------------------------------------------------------
 
@@ -1122,64 +1003,6 @@ export async function markDashboardSeen(): Promise<{
     method: "POST",
   });
   return parseOrThrow(res, "ثبت بازدید ناموفق بود.");
-}
-
-// ---------------------------------------------------------------------------
-// Search Console (§4 bonus)
-// ---------------------------------------------------------------------------
-
-/** Every search-console endpoint returns 503 until the client sets up Google
- * Search Console credentials and the nightly sync runs at least once — that
- * is a normal "not connected" state, not an error, so it resolves to null
- * instead of throwing. Any other non-2xx status still throws normally. */
-async function fetchSearchConsole<T>(
-  path: string,
-  fallback: string,
-): Promise<T | null> {
-  const res = await authorizedFetch(path);
-  if (res.status === 503) return null;
-  return parseOrThrow<T>(res, fallback);
-}
-
-export async function getSearchConsolePerformance(
-  params: ReportDateRange,
-): Promise<SearchConsolePerformance | null> {
-  return fetchSearchConsole(
-    `/search-console/performance/${buildQuery(params)}`,
-    "دریافت عملکرد سرچ کنسول ناموفق بود.",
-  );
-}
-
-export async function getSearchConsoleQueries(
-  params: ReportDateRange,
-): Promise<SearchConsoleQueryRow[] | null> {
-  return fetchSearchConsole(
-    `/search-console/queries/${buildQuery(params)}`,
-    "دریافت عبارت‌های جستجو ناموفق بود.",
-  );
-}
-
-export async function getSearchConsolePages(
-  params: ReportDateRange,
-): Promise<SearchConsolePageRow[] | null> {
-  return fetchSearchConsole(
-    `/search-console/pages/${buildQuery(params)}`,
-    "دریافت صفحات ناموفق بود.",
-  );
-}
-
-export async function getSearchConsoleIndexStatus(): Promise<SearchConsoleIndexStatus | null> {
-  return fetchSearchConsole(
-    "/search-console/index-status/",
-    "دریافت وضعیت ایندکس ناموفق بود.",
-  );
-}
-
-export async function getSearchConsoleSitemapStatus(): Promise<SearchConsoleSitemapStatus | null> {
-  return fetchSearchConsole(
-    "/search-console/sitemap-status/",
-    "دریافت وضعیت سایت‌مپ ناموفق بود.",
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -1379,21 +1202,6 @@ export async function listLoginAttempts(params: {
   );
 }
 
-// AUDIT-6 — ترب (Torob API v3)
-export async function getTorobStatus(): Promise<TorobStatus> {
-  return parseOrThrow(
-    await authorizedFetch("/torob/status/"),
-    "دریافت وضعیت ترب ناموفق بود.",
-  );
-}
-
-export async function validateTorobFeed(): Promise<TorobValidation> {
-  return parseOrThrow(
-    await authorizedFetch("/torob/validate/", { method: "POST" }),
-    "اعتبارسنجی فید ترب ناموفق بود.",
-  );
-}
-
 // AUDIT-3 — بله پی
 export async function getBalePaySettings(): Promise<BalePaySettings> {
   return parseOrThrow(
@@ -1431,238 +1239,6 @@ export async function getBalePayWebhook(): Promise<BalePayWebhookStatus> {
 export async function registerBalePayWebhook(): Promise<BalePayWebhookStatus> {
   const res = await authorizedFetch("/balepay/webhook/", { method: "POST" });
   return (await res.json()) as BalePayWebhookStatus;
-}
-
-// ---------------------------------------------------------------------------
-// لیبل دستگاه (محموله‌های استوک — فقط بک‌اند)
-// ---------------------------------------------------------------------------
-
-export async function listDeviceLabels(params: {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-}): Promise<PaginatedResponse<AdminDeviceLabel>> {
-  return parseOrThrow(
-    await authorizedFetch(`/device-labels/${buildQuery(params)}`),
-    "دریافت لیبل‌ها ناموفق بود.",
-  );
-}
-
-export async function createDeviceLabel(
-  data: DeviceLabelFormValues,
-): Promise<AdminDeviceLabel> {
-  const res = await authorizedFetch("/device-labels/", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
-  return parseOrThrow(res, "ثبت لیبل ناموفق بود.");
-}
-
-export async function updateDeviceLabel(
-  id: string,
-  data: Partial<DeviceLabelFormValues>,
-): Promise<AdminDeviceLabel> {
-  const res = await authorizedFetch(`/device-labels/${id}/`, {
-    method: "PATCH",
-    body: JSON.stringify(data),
-  });
-  return parseOrThrow(res, "ویرایش لیبل ناموفق بود.");
-}
-
-export async function deleteDeviceLabel(id: string): Promise<void> {
-  const res = await authorizedFetch(`/device-labels/${id}/`, {
-    method: "DELETE",
-  });
-  await throwIfError(res, "حذف لیبل ناموفق بود.");
-}
-
-// ---------------------------------------------------------------------------
-// پیش‌فاکتور (مشتری شرکتی — فقط PDF، سفارش واقعی نمی‌سازد)
-// ---------------------------------------------------------------------------
-
-export interface ProformaItemInput {
-  variantId?: string;
-  productName?: string;
-  sku?: string;
-  unitPrice: number;
-  quantity: number;
-}
-
-export interface ProformaInput {
-  companyName: string;
-  companyNationalId?: string;
-  companyEconomicCode?: string;
-  companyRegistrationNumber?: string;
-  contactName?: string;
-  contactPhone?: string;
-  contactAddress?: string;
-  note?: string;
-  validUntil?: string;
-  items: ProformaItemInput[];
-}
-
-export async function listProforma(params: {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-}): Promise<PaginatedResponse<ProformaInvoice>> {
-  return parseOrThrow(
-    await authorizedFetch(`/proforma/${buildQuery(params)}`),
-    "دریافت پیش‌فاکتورها ناموفق بود.",
-  );
-}
-
-export async function createProforma(
-  data: ProformaInput,
-): Promise<ProformaInvoice> {
-  const res = await authorizedFetch("/proforma/", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
-  return parseOrThrow(res, "ثبت پیش‌فاکتور ناموفق بود.");
-}
-
-export async function updateProforma(
-  id: string,
-  data: Partial<ProformaInput>,
-): Promise<ProformaInvoice> {
-  const res = await authorizedFetch(`/proforma/${id}/`, {
-    method: "PATCH",
-    body: JSON.stringify(data),
-  });
-  return parseOrThrow(res, "ویرایش پیش‌فاکتور ناموفق بود.");
-}
-
-export async function deleteProforma(id: string): Promise<void> {
-  const res = await authorizedFetch(`/proforma/${id}/`, { method: "DELETE" });
-  await throwIfError(res, "حذف پیش‌فاکتور ناموفق بود.");
-}
-
-export const downloadProformaPdf = (id: string, number: string) =>
-  downloadPdf(`/proforma/${id}/pdf/`, `proforma-${number}.pdf`);
-
-export async function convertProformaToOrder(
-  id: string,
-  body: {
-    mobile: string;
-    recipientName: string;
-    shippingProvince: string;
-    shippingCity: string;
-    shippingAddressLine: string;
-    shippingPostalCode?: string;
-  },
-): Promise<{ orderId: string; orderNumber: string }> {
-  const res = await authorizedFetch(`/proforma/${id}/convert/`, {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
-  return parseOrThrow(res, "تبدیل پیش‌فاکتور به سفارش ناموفق بود.");
-}
-
-// ---------------------------------------------------------------------------
-// حسابداری — بهای تمام‌شده‌ی قلم، کیف دلاری، گزارش ماهانه‌ی سود
-// ---------------------------------------------------------------------------
-
-export async function setOrderItemCost(
-  orderId: string,
-  itemId: number,
-  body: {
-    currency: "USD" | "TOMAN";
-    costUsd?: string;
-    shippingCostUsd?: string;
-    fxRateToman?: number;
-    costToman?: number;
-    supplierNote?: string;
-  },
-): Promise<AdminOrder> {
-  const res = await authorizedFetch(
-    `/orders/${orderId}/items/${itemId}/cost/`,
-    {
-      method: "POST",
-      body: JSON.stringify(body),
-    },
-  );
-  return parseOrThrow(res, "ثبت بهای تمام‌شده ناموفق بود.");
-}
-
-export async function setOrderItemUsdSettlement(
-  orderId: string,
-  itemId: number,
-  body: {
-    purchasePriceUsd: string;
-    salePriceUsd: string;
-    exchangerTotalUsd: string;
-    exchangerRateToman: number;
-    note?: string;
-  },
-): Promise<AdminOrder> {
-  const res = await authorizedFetch(
-    `/orders/${orderId}/items/${itemId}/usd-settlement/`,
-    {
-      method: "POST",
-      body: JSON.stringify(body),
-    },
-  );
-  return parseOrThrow(res, "ثبت تسویه‌ی دلاری ناموفق بود.");
-}
-
-export async function getUsdWallet(): Promise<{
-  balancesUsd: UsdWalletBalances;
-  totalUsd: string;
-  transactions: UsdWalletTransaction[];
-}> {
-  return parseOrThrow(
-    await authorizedFetch("/accounting/wallet/"),
-    "دریافت کیف دلاری ناموفق بود.",
-  );
-}
-
-export async function addWalletTransaction(body: {
-  action: "buy" | "spend" | "adjust";
-  bucket: WalletBucket;
-  amountUsd?: string;
-  amountToman?: number;
-  deltaUsd?: string;
-  note?: string;
-}): Promise<{
-  balancesUsd: UsdWalletBalances;
-  totalUsd: string;
-  transactions: UsdWalletTransaction[];
-}> {
-  const res = await authorizedFetch("/accounting/wallet/", {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
-  return parseOrThrow(res, "ثبت تراکنش دلاری ناموفق بود.");
-}
-
-export async function getMonthlyProfitReport(): Promise<{
-  months: MonthlyProfitRow[];
-  usdMonths: MonthlyUsdProfitRow[];
-  walletBalanceUsd: string;
-  walletBalancesUsd: UsdWalletBalances;
-}> {
-  return parseOrThrow(
-    await authorizedFetch("/accounting/monthly-report/"),
-    "دریافت گزارش ماهانه ناموفق بود.",
-  );
-}
-
-export async function downloadDeviceLabelPdf(
-  id: string,
-  code: string,
-): Promise<void> {
-  const res = await authorizedFetch(`/device-labels/${id}/pdf/`);
-  if (!res.ok)
-    throw new Error(await readErrorDetail(res, "دانلود لیبل ناموفق بود."));
-  const url = URL.createObjectURL(await res.blob());
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `label-${code}.pdf`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
 }
 
 // ---------------------------------------------------------------------------
@@ -1757,4 +1333,33 @@ export async function listBalePaySessions(params: {
     ),
     "دریافت پرداخت‌های بله ناموفق بود.",
   );
+}
+
+// ---------------------------------------------------------------------------
+// Wholesale requests (PESTIRO — the storefront's «همکاری عمده» form)
+// ---------------------------------------------------------------------------
+
+export interface WholesaleListParams {
+  page?: number;
+  pageSize?: number;
+  status?: string;
+  search?: string;
+}
+
+export async function listWholesaleRequests(
+  params: WholesaleListParams,
+): Promise<PaginatedResponse<AdminWholesaleRequest>> {
+  const res = await authorizedFetch(`/wholesale/${buildQuery(params)}`);
+  return parseOrThrow(res, "دریافت درخواست‌های همکاری ناموفق بود.");
+}
+
+export async function updateWholesaleRequest(
+  id: string,
+  data: Partial<{ status: WholesaleStatus; adminNote: string }>,
+): Promise<AdminWholesaleRequest> {
+  const res = await authorizedFetch(`/wholesale/${id}/`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+  return parseOrThrow(res, "ذخیره‌ی درخواست ناموفق بود.");
 }

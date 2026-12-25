@@ -1,48 +1,51 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { siteFooter } from "@pestiro/contracts";
 import "./globals.css";
 import { ImpersonationBanner } from "@/components/shell/ImpersonationBanner";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
+import { SiteInfoProvider } from "@/components/shell/SiteInfoProvider";
+import { getSiteInfo } from "@/lib/content";
+import { hasAuthCookie } from "@/lib/server/auth-cookies";
 import { absoluteUrl, jsonLd } from "@/lib/json-ld";
 import { appBaseUrl } from "@/lib/urls";
-import { SITE_OPEN_GRAPH } from "@/lib/seo";
+
+const TITLE = "PESTIRO | پسته با پوست از باغ خانوادگی امیری";
+const DESCRIPTION =
+  "طعم اصالت، در هر دانه پسته. پسته با پوست در سه رقم اکبری، احمدآقایی و کله‌قوچی، از باغ‌های خانوادگی امیری در منطقه قم.";
 
 export const metadata: Metadata = {
-  // بند ۱۰.۷۱ — پایه‌ی canonical/OG مطلق، نه نسبی؛ از env عمومی همان چیزی
-  // که T-200 برای همین منظور گذاشته بود (ر.ک. apps/web/.env.example).
   metadataBase: new URL(appBaseUrl()),
-  title: "پستیرو | فروشگاه لپ‌تاپ و سخت‌افزار",
-  description: siteFooter.tagline,
-  applicationName: "پستیرو",
-  // favicon.ico/apple-icon.png/icon.png/opengraph-image.png/manifest.ts —
-  // همه با قرارداد نام‌گذاری فایل Next خودکار پیوند می‌شوند (E-01 §۱)؛
-  // اینجا فقط چیزی که آن قرارداد نمی‌سازد (زبان/عنوان/توضیح OG).
-  // AUDIT-1 B — پیش‌نمایش لینک (تلگرام، واتس‌اپ، X) باید از همین‌جا بیاید.
-  // تصویر ۱۲۰۰×۶۳۰ از `opengraph-image.png` (+ alt) با قرارداد فایل Next.
+  title: { default: TITLE, template: "%s | PESTIRO" },
+  description: DESCRIPTION,
+  applicationName: "PESTIRO",
   openGraph: {
-    ...SITE_OPEN_GRAPH,
-    title: "پستیرو | فروشگاه لپ‌تاپ و سخت‌افزار",
-    description: siteFooter.tagline,
+    type: "website",
+    locale: "fa_IR",
+    siteName: "PESTIRO",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "پستیرو | فروشگاه لپ‌تاپ و سخت‌افزار",
-    description: siteFooter.tagline,
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
-/** G-02 — بند ۱۰.۷۲ برندبوک: Organization با لوگو در همه‌ی صفحه‌ها. */
+// Brandbook ivory; a meta tag cannot read the CSS token.
+// eslint-disable-next-line @pestiro/no-hardcoding/no-hex-colors
+export const viewport: Viewport = { themeColor: "#F8F7F1" };
+
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "پستیرو",
-  alternateName: "PESTIRO",
+  name: "PESTIRO",
+  alternateName: "پستیرو",
   url: absoluteUrl("/"),
-  logo: absoluteUrl("/icon.png"),
+  slogan: "Rooted in Heritage, Nurtured by Nature.",
 };
 
 export default async function RootLayout({
@@ -50,29 +53,26 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  // PESTIRO-SEO-IMPLEMENTATION.md §1 — فقط GTM را این‌جا بار می‌کنیم؛ تگ/
-  // تنظیمات GA4 داخل خودِ workspace گوگل‌تگ‌منیجر ساخته می‌شود (یک‌بار نصب،
-  // نه دو نصب مجزای GA4). بدون GTM_ID ردیابی بی‌صدا غیرفعال می‌ماند.
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  // nonce همان چیزی است که middleware برای CSP ساخته — بدون این، اسکریپت
-  // GTM توسط script-src (strict-dynamic فقط اسکریپت‌های nonce‌دار را
-  // مرجع اعتماد اولیه می‌داند) مسدود می‌شود.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const [siteInfo, isAuthenticated] = await Promise.all([
+    getSiteInfo(),
+    hasAuthCookie(),
+  ]);
 
   return (
     <html lang="fa" dir="rtl">
       <head>
-        {/* preload انتخابی فقط ۴۰۰ و ۷۰۰ — بند ۴.۲۹ برند بوک */}
         <link
           rel="preload"
-          href="/fonts/estedad/Estedad-400.woff2"
+          href="/fonts/pestiro/vazirmatn-arabic-400-normal.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href="/fonts/estedad/Estedad-700.woff2"
+          href="/fonts/pestiro/vazirmatn-arabic-900-normal.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -86,7 +86,9 @@ export default async function RootLayout({
         />
         <PageViewTracker />
         <ImpersonationBanner />
-        {children}
+        <SiteInfoProvider info={siteInfo} isAuthenticated={isAuthenticated}>
+          {children}
+        </SiteInfoProvider>
       </body>
     </html>
   );

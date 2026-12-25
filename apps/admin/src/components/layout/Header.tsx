@@ -56,7 +56,7 @@ export function Header({ onMenuOpen }: { onMenuOpen: () => void }) {
             aria-haspopup="true"
             aria-expanded={profileOpen}
           >
-            <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 text-sm font-extrabold text-white">
+            <span className="grid size-9 place-items-center rounded-lg bg-olive-900 text-sm font-extrabold text-brand-400">
               {initials}
             </span>
             <span className="hidden text-end md:block">
@@ -94,7 +94,7 @@ export function Header({ onMenuOpen }: { onMenuOpen: () => void }) {
               />
               <div className="glass-card absolute end-0 top-14 z-20 w-64 overflow-hidden !bg-ink-850/95 p-0">
                 <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-base font-extrabold text-white">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-olive-900 text-base font-extrabold text-brand-400">
                     {initials}
                   </span>
                   <div className="min-w-0">

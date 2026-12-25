@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PESTIRO — صفحه اصلی لوکس</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8F7F1}
+a{color:inherit;text-decoration:none}a:hover{color:#B99756}
+.tin{position:relative;width:var(--tw,190px);aspect-ratio:190/330;display:flex;flex-direction:column;filter:drop-shadow(0 40px 50px rgba(47,53,38,.35))}
+.tin .lid{height:13%;border-radius:10px 10px 4px 4px;background:linear-gradient(90deg,#8E7036,#D9BD80 30%,#F1DDA8 42%,#B99756 62%,#7E6230)}
+.tin .bd{flex:1;margin-top:2%;border-radius:4px 4px 12px 12px;background:linear-gradient(90deg,#7C8D62,#A8B98A 28%,#C3D0AC 40%,#A8B98A 60%,#6F7F57);display:flex;align-items:center}
+.tin .lb{width:100%;height:46%;background:linear-gradient(90deg,#E4DFCF,#FBFAF4 40%,#F3EFE3 65%,#D9D3C1);border-block:2px solid #B99756;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.float{animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-14px)}}
+.spin{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop 1.1s cubic-bezier(.22,1,.36,1) both}@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.up{animation:up .9s cubic-bezier(.22,1,.36,1) both}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.mq{animation:mq 38s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.gbtn{position:relative;overflow:hidden;transition:transform .35s}.gbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,236,190,.55) 50%,transparent 70%);transform:translateX(120%);transition:transform .9s}.gbtn:hover::after{transform:translateX(-120%)}.gbtn:hover{transform:translateY(-2px)}
+.lift{transition:transform .45s,background .45s}.lift:hover{transform:translateY(-8px);background:rgba(255,255,255,.16) !important}
+.hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.2fr)}.hv{height:620px}@media (max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}.hg-t{order:1}.hv{order:2;height:480px}.hg-i{order:3}}@media (max-width:560px){.hv{height:380px}}
+.kb{animation:kb 28s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateX(-2%)}}
+.zc .zi{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}.zc:hover .zi{transform:scale(1.07)}
+.rail{scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth}.rail::-webkit-scrollbar{display:none}
+.pcard{transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s,border-color .6s}.pcard:hover{transform:translateY(-10px);box-shadow:0 40px 70px -30px rgba(47,53,38,.55);border-color:rgba(185,151,86,.8) !important}
+.pcard .go{transition:gap .4s}.pcard:hover .go{gap:14px}
+.addb{transition:transform .35s,background .35s}.addb:hover{transform:rotate(90deg);background:#B99756 !important}
+.orb{animation:orb 16s ease-in-out infinite alternate}@keyframes orb{to{transform:translate(60px,-40px) scale(1.15)}}
+.chip{transition:all .35s}
+.mk{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.06em}.mi{display:inline-block;animation:mi linear both;animation-timeline:view();animation-range:entry 20% cover 40%}@keyframes mi{from{transform:translateY(105%)}}
+.wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 0% cover 35%}@keyframes wipe{from{clip-path:inset(0 0 0 100%);opacity:.2}}
+.draw{stroke-dasharray:1;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.shine{background:linear-gradient(100deg,#6B7656 20%,#D9BD80 40%,#F1DDA8 50%,#B99756 60%,#6B7656 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.step{transition:transform .5s cubic-bezier(.22,1,.36,1),background .5s}.step:hover{transform:translateY(-8px);background:rgba(255,255,255,.12) !important}.step:hover .sn{background:#D9BD80;color:#1F2418}
+.sn{transition:background .4s,color .4s}
+.faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}.faq .chev{transition:transform .45s cubic-bezier(.22,1,.36,1)}.faq[open] .chev{transform:rotate(45deg)}.faq[open] .ans{animation:up .6s cubic-bezier(.22,1,.36,1) both}.faq{transition:background .4s}.faq[open]{background:rgba(255,255,255,.7) !important}
+.strip{animation:strip 60s linear infinite}.strip.rev{animation-direction:reverse}.stripwrap:hover .strip{animation-play-state:paused}@keyframes strip{to{transform:translateX(50%)}}
+.ph{transition:transform .6s cubic-bezier(.22,1,.36,1)}.ph:hover{transform:scale(1.04) rotate(-1deg)}
+.hmenu{display:none}.mlink{display:block;padding:14px 18px;border-radius:16px}.mlink:hover{background:rgba(168,185,138,.25)}
+@media (max-width:900px){.hnav{display:none !important}.hmenu{display:flex}}@media (max-width:520px){.hic{display:none !important}.hlogo{width:110px !important}}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.sline{display:none}}@media (max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
+.g3v{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.g3v{grid-template-columns:minmax(0,1fr);row-gap:32px}.g3v>div{border-inline-start:0 !important;border-top:1px solid #DCC9A6;padding-top:32px !important}.g3v>div:first-child{border-top:0;padding-top:8px !important}}
+.bleed{margin-left:min(-32px,calc((100% - 100vw) / 2)) !important;-webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent)}@media (max-width:900px){.bleed{-webkit-mask-image:none;mask-image:none}}
+.hfix{animation:hfix linear both;animation-timeline:scroll(root);animation-range:0 240px}@keyframes hfix{to{padding-top:10px}}.hpill{animation:hpill linear both;animation-timeline:scroll(root);animation-range:0 240px}@keyframes hpill{to{background:rgba(255,255,255,.84);box-shadow:0 18px 50px -24px rgba(47,53,38,.55)}}section[id],footer[id]{scroll-margin-top:110px}
+.vfade{animation:vf .9s ease both}@keyframes vf{from{opacity:0;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.hfix,.hpill{animation:none}.float,.spin,.pop,.up,.mq,.rv,.kb,.vfade,.orb,.mi,.wipe,.draw,.shine,.strip{animation:none}.step,.ph{transition:none}.faq[open] .ans{animation:none}.rail{scroll-behavior:auto}.pcard,.pcard .go,.addb{transition:none}.zc .zi{transition:none}.gbtn::after{display:none}}
+.phx{display:inline-block;padding:0 .45em;border-radius:.45em;border:1px dashed rgba(185,151,86,.75);background:rgba(217,189,128,.18);line-height:1.5;font-weight:inherit;white-space:nowrap}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Vazirmatn, Tahoma, sans-serif; color: #2B3122; background: #F8F7F1; overflow-x: clip">
+
+<section style="position: relative; min-height: 900px; display: flex; flex-direction: column; overflow: hidden; background: #F8F7F1">
+<div aria-hidden="true" style="height: 88px"></div>
+<header class="hfix" style="position: fixed; top: 0; right: 0; left: 0; z-index: 40; padding: 24px 32px 0">
+<div class="hpill" style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap; padding: 10px 14px 10px 22px; border-radius: 999px; background: rgba(255,255,255,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(185,151,86,.35); box-shadow: 0 10px 40px -20px rgba(47,53,38,.35)">
+<div class="hlogo" data-picture-slot="contain" style="width: 140px; height: 40px; flex: 0 0 auto; border-radius: 10px; background: rgba(168,185,138,.25); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4F5840">لوگوی افقی</div>
+<nav class="hnav" aria-label="منوی اصلی" style="display: flex; gap: 30px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: #4F5840">
+<a href="#" style="color: #2B3122; font-weight: 700">صفحه اصلی</a><a href="Shop.dc.html">محصولات</a><a href="About.dc.html">داستان ما</a><a href="Wholesale.dc.html">همکاری عمده</a><a href="Contact.dc.html">تماس با ما</a>
+</nav>
+<div style="display: flex; gap: 4px; align-items: center">
+<button class="hmenu" aria-label="منو" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B3122" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+<a href="Shop.dc.html" class="hic" aria-label="جست‌وجو" style="display: flex; align-items: center; justify-content: center; text-decoration: none; width: 44px; height: 44px; border-radius: 50%; background: transparent; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5840" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<a href="Account.dc.html" class="hic" aria-label="حساب کاربری" style="display: flex; align-items: center; justify-content: center; text-decoration: none; width: 44px; height: 44px; border-radius: 50%; background: transparent; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4F5840" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+<a href="Cart.dc.html" aria-label="سبد خرید" style="display: flex; align-items: center; gap: 8px; white-space: nowrap; height: 44px; padding: 0 16px; border-radius: 999px; background: #2B3122; color: #F8F7F1; font: 600 13px Vazirmatn, sans-serif; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D9BD80" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>سبد · {{cartFa}}</a>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><nav class="mpanel" aria-label="منوی موبایل" style="max-width: 1280px; margin: 10px auto 0; padding: 10px; border-radius: 26px; background: rgba(255,255,255,.75); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(185,151,86,.35); box-shadow: 0 20px 40px -24px rgba(47,53,38,.45); display: flex; flex-direction: column; font-size: 16px; font-weight: 600"><a class="mlink" href="#" style="color: #2B3122; font-weight: 700">صفحه اصلی</a><a class="mlink" href="Shop.dc.html">محصولات</a><a class="mlink" href="About.dc.html">داستان ما</a><a class="mlink" href="Wholesale.dc.html">همکاری عمده</a><a class="mlink" href="Contact.dc.html">تماس با ما</a></nav></sc-if>
+</header>
+
+<div style="position: relative; flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px 32px; box-sizing: border-box; display: grid; align-items: center; gap: 24px 48px" class="hgrid">
+<div class="up hg-i" style="position: relative; z-index: 2; animation-delay: 1s; display: flex; flex-direction: column; gap: 18px; max-width: 320px">
+<div dir="ltr" style="font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .3em; color: #8A6E35; text-align: right">AN AMIRI FAMILY BRAND</div>
+<p style="margin: 0; font-size: 16px; line-height: 2; color: #4F5840">پسته با پوست از باغ‌های خانوادگی امیری در منطقه قم؛ سه رقم، هر کدام جداگانه برداشت و تفکیک‌شده.</p>
+<a href="#shop" style="align-self: flex-start; font-weight: 700; font-size: 15px; border-bottom: 1px solid #B99756; padding-bottom: 4px">مشاهده محصولات</a>
+</div>
+<div class="hv" style="position: relative; display: flex; align-items: center; justify-content: center">
+<div class="pop" style="position: absolute; width: min(440px, calc(100% - 80px)); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #141410; box-shadow: 0 50px 90px -30px rgba(31,36,24,.7), 0 0 0 10px rgba(255,255,255,.5), 0 0 0 11px rgba(185,151,86,.6); animation-delay: .2s"><img src="assets/nut-macro.jpg" alt="یک دانه پسته خندان روی زمینه تیره" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform: scale(1.02)"></div>
+<div class="spin" aria-hidden="true" style="position: absolute; width: min(540px, calc(100% + 16px)); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(185,151,86,.7)"></div>
+<div class="spin" aria-hidden="true" style="position: absolute; width: min(540px, calc(100% + 16px)); aspect-ratio: 1"><span style="position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #B99756"></span></div>
+<div class="up" style="position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); animation-delay: 1.4s"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.6); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(185,151,86,.45); box-shadow: 0 20px 40px -20px rgba(31,36,24,.45); white-space: nowrap"><span dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: #8A6E35">Original</span><span style="width: 1px; height: 18px; background: #B99756"></span><span style="font-size: 13px; font-weight: 700; color: #2B3122">پسته با پوست · منطقه قم</span></div></div>
+<svg class="float" aria-hidden="true" width="54" height="54" viewBox="0 0 54 54" style="position: absolute; top: 12%; right: 10%; animation-delay: -2s"><ellipse cx="27" cy="27" rx="16" ry="22" transform="rotate(30 27 27)" fill="#E8DDC4" stroke="#B99756"/><path d="M20 15c6 6 8 16 6 26" stroke="#B99756" fill="none"/></svg>
+<svg class="float" aria-hidden="true" width="40" height="40" viewBox="0 0 54 54" style="position: absolute; bottom: 14%; left: 8%; animation-delay: -4s"><ellipse cx="27" cy="27" rx="16" ry="22" transform="rotate(-25 27 27)" fill="#C9D4B3" stroke="#6B7656"/><path d="M30 12c-5 7-6 17-3 28" stroke="#6B7656" fill="none"/></svg>
+</div>
+<div class="up hg-t" style="position: relative; z-index: 2; animation-delay: 1.2s">
+<h1 style="margin: 0; font-size: clamp(38px, 3.9vw, 58px); line-height: 1.22; font-weight: 900; color: #2B3122; letter-spacing: -.01em">طعم اصالت،<br><span style="color: #6B7656">در هر دانه پسته.</span></h1>
+<p dir="ltr" style="margin: 18px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #8A6E35; text-align: right">Rooted in Heritage, Nurtured by Nature.</p>
+</div>
+</div>
+
+<div class="up" style="animation-delay: 1.3s; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 32px 32px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #4F5840">
+<div style="display: flex; gap: 8px">
+<a href="#" aria-label="اینستاگرام" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DCC9A6; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+<a href="#" aria-label="تلگرام" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DCC9A6; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></a>
+<a href="#" aria-label="تماس" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DCC9A6; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 1px; background: #B99756"></span>منطقه قم، ایران</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #2B3122; color: #D9BD80; overflow: hidden; padding: 18px 0; border-block: 1px solid #B99756">
+<div class="mq" style="display: flex; width: max-content; gap: 48px; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; white-space: nowrap">
+<span>PESTIRO</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">اکبری</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">احمدآقایی</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">کله‌قوچی</span><span>✦</span><span>Rooted in Heritage, Nurtured by Nature.</span><span>✦</span>
+<span>PESTIRO</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">اکبری</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">احمدآقایی</span><span>✦</span><span style="font-family: Vazirmatn; font-style: normal; font-size: 18px">کله‌قوچی</span><span>✦</span><span>Rooted in Heritage, Nurtured by Nature.</span><span>✦</span>
+</div>
+</div>
+
+<section style="position: relative; overflow: hidden; background: #4F5840; color: #F8F7F1">
+<img class="kb" src="assets/orchard-rows.jpg" alt="ردیف درختان باغ پسته زیر آفتاب" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31,36,24,.88), rgba(31,36,24,.45) 60%, rgba(31,36,24,.35))"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 150px 32px 90px; display: flex; flex-direction: column; gap: 56px">
+<p class="rv" style="margin: 0; max-width: 760px; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.8; font-weight: 500">PESTIRO حاصل تلاش خانواده امیری در منطقه قم است؛ مسیری که با پیوند خانوادگی با زمین آغاز شد و با سال‌ها تجربه در پرورش پسته ادامه پیدا کرد.</p>
+<div class="g4" style="display: grid; gap: 16px">
+<div class="lift rv" style="padding: 28px; border-radius: 24px; background: rgba(255,255,255,.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.2)"><div style="font-size: 60px; font-weight: 800; line-height: 1; color: #E9D7A8"><span class="mk"><span class="mi">۵۰</span></span></div><div style="margin-top: 10px; font-size: 15px">سال پیوند خانواده با زمین</div></div>
+<div class="lift rv" style="padding: 28px; border-radius: 24px; background: rgba(255,255,255,.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.2)"><div style="font-size: 60px; font-weight: 800; line-height: 1; color: #E9D7A8"><span class="mk"><span class="mi">۱۵</span></span></div><div style="margin-top: 10px; font-size: 15px">سال باغداری پسته</div></div>
+<div class="lift rv" style="padding: 28px; border-radius: 24px; background: rgba(255,255,255,.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.2)"><div style="font-size: 60px; font-weight: 800; line-height: 1; color: #E9D7A8"><span class="mk"><span class="mi">۱۰۰</span></span></div><div style="margin-top: 10px; font-size: 15px">هکتار زیر کشت پسته</div></div>
+<div class="lift rv" style="padding: 28px; border-radius: 24px; background: rgba(255,255,255,.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.2)"><div style="font-size: 60px; font-weight: 800; line-height: 1; color: #E9D7A8"><span class="mk"><span class="mi">۳</span></span></div><div style="margin-top: 10px; font-size: 15px">رقم، تفکیک‌شده هنگام برداشت</div></div>
+</div>
+</div>
+</section>
+
+<section id="collection" style="position: relative; overflow: hidden; background: #1F2418; color: #F8F7F1">
+<div aria-hidden="true" style="position: absolute; width: 900px; aspect-ratio: 1; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(168,185,138,.32), rgba(168,185,138,0) 62%)"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 120px 32px">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: .4em; color: #D9BD80">PESTIRO ORIGINAL</div>
+<h2 style="margin: 0; font-size: clamp(34px, 4vw, 54px); font-weight: 800">پسته با پوست، در سه رقم</h2>
+</div>
+<div role="tablist" aria-label="انتخاب رقم" style="margin: 40px auto 0; display: flex; justify-content: center; gap: 4px; flex-wrap: nowrap; max-width: 100%; box-sizing: border-box; padding: 6px; width: fit-content; border-radius: 999px; background: rgba(255,255,255,.06); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.14)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.fa}}</button></sc-for>
+</div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 64px; line-height: 1; color: #D9BD80; text-align: right">{{cur.en}}</div>
+<h3 style="margin: 0; font-size: 34px; font-weight: 800">پسته {{cur.fa}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 2; color: #D3D8C6">پسته {{cur.fa}} از ارقام تولیدی باغ خانوادگی PESTIRO در منطقه قم است. این محصول پس از برداشت و تفکیک رقم، در مجموعه همکار فرآوری می‌شود و برای بسته‌بندی و عرضه آماده می‌گردد.</p>
+</div>
+<div style="position: relative; height: 520px; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; width: 360px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid rgba(217,189,128,.6); box-shadow: 0 0 80px -10px rgba(217,189,128,.35); background: #141410"><img src="assets/variety-akbari.jpg" alt="پسته با پوست اکبری" style="{{vImg0}}"><img src="assets/variety-ahmad-aghaei.jpg" alt="پسته با پوست احمدآقایی" style="{{vImg1}}"><img src="assets/variety-kalleh-ghouchi.jpg" alt="پسته با پوست کله‌قوچی" style="{{vImg2}}"><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, rgba(31,36,24,.15), rgba(31,36,24,.7) 75%)"></div></div>
+<div aria-hidden="true" class="spin" style="position: absolute; width: 440px; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(217,189,128,.25)"></div>
+<div aria-hidden="true" style="position: absolute; bottom: 50px; width: 260px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(14px)"></div>
+<div class="float"><div class="tin" style="--tw: {{tinW}}"><div class="lid"></div><div class="bd"><div class="lb"><div data-picture-slot="contain" style="width: 110px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #6B7656">لوگو</div><div style="font-size: 12px; font-weight: 700; color: #4F5840">{{cur.fa}}</div><div dir="ltr" style="font-family: Montserrat, sans-serif; font-size: 9px; letter-spacing: .25em; color: #6B7656">{{wLatin}}</div></div></div></div></div>
+</div>
+<div style="padding: 28px; border-radius: 28px; background: rgba(255,255,255,.06); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,.16); display: flex; flex-direction: column; gap: 22px">
+<div>
+<div style="font-size: 13px; color: #B9C0A9; margin-bottom: 10px">وزن خالص</div>
+<div role="radiogroup" aria-label="وزن" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{weights}}" as="w" hint-placeholder-count="3"><button role="radio" aria-checked="{{w.sel}}" onClick="{{w.pick}}" style="{{w.style}}">{{w.fa}}</button></sc-for></div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; font-size: 14px">
+<dt style="color: #B9C0A9">رقم</dt><dd style="margin: 0">{{cur.fa}}</dd>
+<dt style="color: #B9C0A9">نوع محصول</dt><dd style="margin: 0">پسته با پوست</dd>
+<dt style="color: #B9C0A9">منشأ تولید</dt><dd style="margin: 0">منطقه قم، ایران</dd>
+</dl>
+<div style="border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<div><div style="font-size: 12px; color: #B9C0A9">قیمت</div><div style="font-size: 24px; font-weight: 800; color: #E9D7A8"><span class="phx">قیمت</span> تومان</div></div>
+<button class="gbtn" onClick="{{add}}" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #B99756; color: #1F2418; font: 800 15px Vazirmatn, sans-serif; cursor: pointer">{{addLabel}}</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="shop" aria-label="فروشگاه" style="position: relative; overflow: hidden; background: #F1F0E6">
+<div aria-hidden="true" class="orb" style="position: absolute; width: 620px; aspect-ratio: 1; right: -160px; top: 60px; border-radius: 50%; background: radial-gradient(circle, rgba(168,185,138,.75), rgba(168,185,138,0) 68%)"></div>
+<div aria-hidden="true" class="orb" style="position: absolute; width: 520px; aspect-ratio: 1; left: -120px; bottom: -80px; border-radius: 50%; background: radial-gradient(circle, rgba(217,189,128,.55), rgba(217,189,128,0) 68%); animation-delay: -8s"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 120px 32px 110px">
+<div class="rv" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 620px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 1px; background: #B99756"></span><span dir="ltr" style="font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .3em; color: #8A6E35">THE PESTIRO SHOP</span></div>
+<h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 60px); font-weight: 900; line-height: 1.2; color: #2B3122">فروشگاه <span class="shine" dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; padding-inline: 6px">Original</span></h2>
+<p style="margin: 0; font-size: 16px; line-height: 2; color: #4F5840">پسته با پوست در سه رقم و سه وزن. روی هر محصول بزنید تا جزئیات، مشخصات و انتخاب وزن را ببینید.</p>
+</div>
+<div style="display: flex; gap: 10px">
+<button aria-label="محصولات قبلی" onClick="{{prev}}" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(185,151,86,.6); background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B3122" stroke-width="1.6" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<button aria-label="محصولات بعدی" onClick="{{next}}" style="width: 56px; height: 56px; border-radius: 50%; border: 0; background: #2B3122; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9D7A8" stroke-width="1.6" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+</div>
+</div>
+<div role="group" aria-label="فیلتر رقم" style="margin-top: 40px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="chip" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.fa}}<span style="{{c.cStyle}}">{{c.n}}</span></button></sc-for>
+<span style="margin-inline-start: auto; font-size: 13px; color: #6B7656">{{countFa}} محصول</span>
+</div>
+<div class="rv bleed" style="margin: 28px -32px 0">
+<div class="rail" ref="{{railRef}}" style="display: flex; gap: 22px; overflow-x: auto; padding: 18px 32px 40px; scroll-padding-inline: 32px">
+<sc-for list="{{prods}}" as="p" hint-placeholder-count="4">
+<div class="pcard" style="flex: 0 0 auto; width: min(320px, 78vw); scroll-snap-align: start; border-radius: 30px; padding: 10px; background: rgba(255,255,255,.5); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(185,151,86,.32); box-shadow: 0 24px 50px -34px rgba(47,53,38,.45); display: flex; flex-direction: column">
+<a href="{{p.href}}" style="display: block; color: #2B3122">
+<div class="zc" style="position: relative; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #141410">
+<img class="zi" src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,20,16,.62), rgba(20,20,16,0) 55%)"></div>
+<span style="position: absolute; top: 14px; right: 14px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.4); color: #FFFFFF; font-size: 12px; font-weight: 700">{{p.wfa}}</span>
+<div aria-hidden="true" style="position: absolute; left: 18px; bottom: 16px"><div class="tin" style="--tw: {{p.tw}}; filter: drop-shadow(0 16px 18px rgba(0,0,0,.5))"><div class="lid"></div><div class="bd"><div class="lb"><div style="font-family: 'Cormorant Garamond', serif; font-size: 8px; font-weight: 700; letter-spacing: .12em; color: #4F5840">PESTIRO</div></div></div></div></div>
+<div dir="ltr" style="position: absolute; right: 18px; bottom: 14px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: #F1DDA8">{{p.en}}</div>
+</div>
+<div style="padding: 18px 12px 4px; display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">پسته {{p.fa}}</h3>
+<div style="font-size: 13px; color: #6B7656">پسته با پوست · {{p.wfa}}</div>
+</div>
+</a>
+<div style="padding: 14px 12px 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="font-size: 17px; font-weight: 800; color: #2B3122"><span class="phx">قیمت</span> <span style="font-size: 12px; font-weight: 500; color: #6B7656">تومان</span></div>
+<div style="display: flex; align-items: center; gap: 6px">
+<a class="go" href="{{p.href}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-size: 13px; font-weight: 700; color: #6B7656">مشاهده<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+<button class="addb" aria-label="{{p.addAria}}" onClick="{{p.add}}" style="{{p.addStyle}}"><sc-if value="{{p.added}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F2418" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></sc-if><sc-if value="{{p.notAdded}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9D7A8" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></sc-if></button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="rv" style="display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: 13px; color: #4F5840">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #B99756"></span>از باغ خانوادگی امیری، منطقه قم</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #B99756"></span>هر رقم هنگام برداشت جداگانه تفکیک می‌شود</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #B99756"></span>انتخاب وزن در صفحه هر محصول</span>
+</div>
+</div>
+</section>
+
+<section aria-label="مسیر خرید" style="position: relative; overflow: hidden; background: #2B3122; color: #F8F7F1">
+<div aria-hidden="true" class="orb" style="position: absolute; width: 640px; aspect-ratio: 1; left: 50%; top: -260px; margin-left: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(185,151,86,.35), rgba(185,151,86,0) 65%)"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div dir="ltr" style="font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .3em; color: #D9BD80; text-align: right">HOW TO ORDER</div>
+<h2 class="wipe" style="margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 900; line-height: 1.25">خرید ساده، <span style="color: #D9BD80">در چهار گام</span></h2>
+</div>
+<a class="gbtn" href="#shop" style="padding: 15px 30px; border-radius: 999px; background: #D9BD80; color: #1F2418; font-weight: 800">شروع خرید</a>
+</div>
+<div style="position: relative; margin-top: 56px">
+<svg class="sline" aria-hidden="true" viewBox="0 0 1000 40" preserveAspectRatio="none" style="position: absolute; top: 46px; left: 4%; width: 92%; height: 40px; overflow: visible"><path class="draw" pathLength="1" d="M1000 20 C 875 -10, 750 50, 625 20 S 375 -10, 250 20 S 60 50, 0 20" fill="none" stroke="#D9BD80" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".7"></path></svg>
+<div class="g4" style="position: relative; display: grid; gap: 16px">
+<div class="step rv" style="position: relative; padding: 30px 26px; border-radius: 26px; background: rgba(255,255,255,.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(217,189,128,.25); display: flex; flex-direction: column; gap: 14px">
+<div class="sn" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #D9BD80; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #E9D7A8; background: #1F2418">۱</div>
+<div style="font-size: 20px; font-weight: 800; color: #F8F7F1">انتخاب رقم و وزن</div>
+<div style="font-size: 14px; line-height: 1.9; color: #C9CFBB">یکی از سه رقم اکبری، احمدآقایی یا کله‌قوچی را در وزن ۲۵۰، ۵۰۰ یا ۱۰۰۰ گرم انتخاب کنید.</div>
+</div>
+<div class="step rv" style="position: relative; padding: 30px 26px; border-radius: 26px; background: rgba(255,255,255,.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(217,189,128,.25); display: flex; flex-direction: column; gap: 14px">
+<div class="sn" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #D9BD80; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #E9D7A8; background: #1F2418">۲</div>
+<div style="font-size: 20px; font-weight: 800; color: #F8F7F1">پرداخت آنلاین</div>
+<div style="font-size: 14px; line-height: 1.9; color: #C9CFBB">سبد خرید را بررسی کنید و هزینه سفارش را به‌صورت آنلاین بپردازید.</div>
+</div>
+<div class="step rv" style="position: relative; padding: 30px 26px; border-radius: 26px; background: rgba(255,255,255,.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(217,189,128,.25); display: flex; flex-direction: column; gap: 14px">
+<div class="sn" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #D9BD80; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #E9D7A8; background: #1F2418">۳</div>
+<div style="font-size: 20px; font-weight: 800; color: #F8F7F1">ارسال سفارش</div>
+<div style="font-size: 14px; line-height: 1.9; color: #C9CFBB">سفارش شما پس از آماده‌سازی و بسته‌بندی، برای ارسال تحویل داده می‌شود.</div>
+</div>
+<div class="step rv" style="position: relative; padding: 30px 26px; border-radius: 26px; background: rgba(255,255,255,.06); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(217,189,128,.25); display: flex; flex-direction: column; gap: 14px">
+<div class="sn" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #D9BD80; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #E9D7A8; background: #1F2418">۴</div>
+<div style="font-size: 20px; font-weight: 800; color: #F8F7F1">پیگیری سفارش</div>
+<div style="font-size: 14px; line-height: 1.9; color: #C9CFBB">وضعیت سفارش را از بخش پیگیری سفارش در حساب کاربری دنبال کنید.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="story" style="background: #F8F7F1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 130px 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<h2 class="wipe" style="margin: 0; font-size: clamp(36px, 4.4vw, 60px); font-weight: 900; line-height: 1.2">از باغ<br><span style="color: #6B7656">تا انتخاب شما</span></h2>
+<p class="rv" style="margin: 0; max-width: 480px; font-size: 16px; line-height: 2; color: #4F5840">پس از برداشت، محصول برای شست‌وشو، جداسازی و فرآوری به مجموعه همکار منتقل می‌شود تا برای بسته‌بندی و عرضه آماده شود.</p>
+</div>
+<div class="g4" style="margin-top: 64px; display: grid; gap: 16px">
+<div class="rv zc" style="border-radius: 24px; overflow: hidden; background: #EFEBDF; display: flex; flex-direction: column"><div style="width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #DDE4CC"><img class="zi" src="assets/orchard-hill.jpg" alt="باغ پسته در دامنه‌ی تپه‌های سنگی" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="padding: 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #8A6E35">I</div><div style="font-weight: 800; font-size: 19px">زمین</div><div style="font-size: 14px; color: #4F5840; line-height: 1.8">نزدیک به نیم قرن در خانواده امیری</div></div></div>
+<div class="rv zc" style="border-radius: 24px; overflow: hidden; background: #EFEBDF; display: flex; flex-direction: column"><div style="width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #D5DEC2"><img class="zi" src="assets/pistachio-cluster.jpg" alt="خوشه‌های پسته‌ی رسیده روی درخت" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="padding: 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #8A6E35">II</div><div style="font-weight: 800; font-size: 19px">پرورش</div><div style="font-size: 14px; color: #4F5840; line-height: 1.8">حدود ۱۰۰ هکتار باغ پسته</div></div></div>
+<div class="rv zc" style="border-radius: 24px; overflow: hidden; background: #EFEBDF; display: flex; flex-direction: column"><div style="width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #E5DCC7"><img class="zi" src="assets/pistachio-pour.jpg" alt="ریختن پسته‌ی تازه روی تل محصول" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="padding: 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #8A6E35">III</div><div style="font-weight: 800; font-size: 19px">برداشت و تفکیک</div><div style="font-size: 14px; color: #4F5840; line-height: 1.8">هر رقم جداگانه، هنگام برداشت</div></div></div>
+<div class="rv" style="border-radius: 24px; overflow: hidden; background: #2B3122; color: #F8F7F1; display: flex; flex-direction: column"><div style="width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; background: #39412D"><div class="tin" style="--tw: 92px"><div class="lid"></div><div class="bd"><div class="lb"><div style="font-size: 7px; letter-spacing: .2em; color: #6B7656" dir="ltr">PESTIRO</div></div></div></div></div><div style="padding: 20px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #D9BD80">IV</div><div style="font-weight: 800; font-size: 19px">فرآوری و بسته‌بندی</div><div style="font-size: 14px; color: #D3D8C6; line-height: 1.8">در مجموعه همکار</div></div></div>
+</div>
+</div>
+</section>
+
+<section aria-label="ارزش‌های برند" style="background: #EFEBDF; border-block: 1px solid #DCC9A6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 100px 32px; display: grid" class="g3v">
+<div class="rv" style="padding: 8px 32px; display: flex; flex-direction: column; gap: 12px"><div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; line-height: 1; text-align: right">Family Heritage</div><div style="width: 48px; height: 1px; background: #B99756"></div><div style="font-size: 16px; line-height: 2; color: #4F5840">اصالت و پیشینه‌ی خانوادگی؛ زمین‌هایی که نسل‌ها با آن زندگی کرده‌اند.</div></div>
+<div class="rv" style="padding: 8px 32px; display: flex; flex-direction: column; gap: 12px; border-inline-start: 1px solid #DCC9A6"><div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; line-height: 1; text-align: right">Nature</div><div style="width: 48px; height: 1px; background: #B99756"></div><div style="font-size: 16px; line-height: 2; color: #4F5840">ارتباط با طبیعت و باغ؛ طبق روش تولید اعلام‌شده، بدون کود و سم شیمیایی.</div></div>
+<div class="rv" style="padding: 8px 32px; display: flex; flex-direction: column; gap: 12px; border-inline-start: 1px solid #DCC9A6"><div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 44px; line-height: 1; text-align: right">Quality</div><div style="width: 48px; height: 1px; background: #B99756"></div><div style="font-size: 16px; line-height: 2; color: #4F5840">توجه به کیفیت در هر مرحله، از باغ تا بسته‌ای که به دست شما می‌رسد.</div></div>
+</div>
+</section>
+
+<section id="faq" aria-label="پرسش‌های متداول" style="background: #F8F7F1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div dir="ltr" style="font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .3em; color: #8A6E35; text-align: right">FAQ</div>
+<h2 class="wipe" style="margin: 0; font-size: clamp(34px, 4vw, 54px); font-weight: 900; line-height: 1.25">پرسش‌های<br><span style="color: #6B7656">متداول</span></h2>
+<p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 2; color: #4F5840">پاسخ کوتاه به پرسش‌هایی که پیش از خرید مطرح می‌شود. پاسخ پرسش دیگری را می‌خواهید؟ با ما در تماس باشید.</p>
+<a href="FAQ.dc.html" style="align-self: flex-start; font-weight: 700; font-size: 15px; border-bottom: 1px solid #B99756; padding-bottom: 4px">همه پرسش‌ها</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details class="faq rv" open style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">پسته‌های PESTIRO از کجا می‌آیند؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">از باغ‌های خانوادگی امیری در منطقه قم. زمین‌ها حدود ۵۰ سال در خانواده بوده‌اند و امروز حدود ۱۰۰ هکتار از آن‌ها زیر کشت پسته است.</div>
+</details>
+<details class="faq rv" style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">چه رقم‌ها و وزن‌هایی عرضه می‌شود؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">در حال حاضر پسته با پوست در سه رقم اکبری، احمدآقایی و کله‌قوچی، در وزن‌های ۲۵۰، ۵۰۰ و ۱۰۰۰ گرم عرضه می‌شود.</div>
+</details>
+<details class="faq rv" style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">فرآوری محصول کجا انجام می‌شود؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">پس از برداشت و تفکیک رقم در باغ، شست‌وشو، جداسازی و فرآوری محصول در مجموعه همکار انجام می‌شود.</div>
+</details>
+<details class="faq rv" style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">آیا محصول گواهی ارگانیک دارد؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">ادعای گواهی ارگانیک نداریم. طبق روش تولید اعلام‌شده، در باغ از کود و سم شیمیایی استفاده نمی‌شود.</div>
+</details>
+<details class="faq rv" style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">سفارشم را چطور پیگیری کنم؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">پس از ثبت سفارش، وضعیت آن را از بخش پیگیری سفارش در حساب کاربری خود ببینید.</div>
+</details>
+<details class="faq rv" style="border-radius: 22px; background: rgba(255,255,255,.4); border: 1px solid #DCC9A6">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 26px; font-size: 17px; font-weight: 700; min-height: 44px">برای خرید عمده چه کنم؟<span class="chev" aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #B99756; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A6E35" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+<div class="ans" style="padding: 0 26px 24px; font-size: 15px; line-height: 2; color: #4F5840">فرم درخواست همکاری را پر کنید تا تیم فروش شرایط را بررسی کند و با شما تماس بگیرد. قیمت عمده در سایت به‌صورت عمومی نمایش داده نمی‌شود.</div>
+</details>
+</div>
+</div>
+</section>
+
+<section id="b2b" style="background: #F8F7F1; padding: 110px 32px">
+<div class="rv" style="position: relative; overflow: hidden; max-width: 1280px; margin: 0 auto; border-radius: 36px; background: #A8B98A">
+<div aria-hidden="true" class="spin" style="position: absolute; width: 520px; aspect-ratio: 1; left: -120px; top: -160px; border-radius: 50%; border: 1px dashed rgba(43,49,34,.3)"></div>
+<div aria-hidden="true" style="position: absolute; width: 360px; aspect-ratio: 1; left: -40px; bottom: -200px; border-radius: 50%; background: rgba(248,247,241,.35)"></div>
+<div style="position: relative; padding: 72px clamp(24px, 6vw, 80px); display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap">
+<div style="max-width: 620px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; font-weight: 700; color: #3F4733">همکاری عمده</div>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); font-weight: 900; line-height: 1.25; color: #1F2418">همراهی برای همکاری‌های ماندگار</h2>
+<p style="margin: 0; font-size: 16px; line-height: 2; color: #2B3122">از فروشگاه‌ها، مجموعه‌های پخش و کسب‌وکارهای فعال در حوزه مواد غذایی دعوت می‌کنیم برای بررسی فرصت همکاری با PESTIRO در ارتباط باشند.</p>
+</div>
+<div style="padding: 24px; border-radius: 28px; background: rgba(248,247,241,.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.6); display: flex; flex-direction: column; gap: 14px; min-width: min(100%, 280px)">
+<div style="font-size: 14px; color: #2B3122; line-height: 1.9">فروشگاه‌ها · مجموعه‌های پخش<br>خرده‌فروشان · کسب‌وکارهای غذایی</div>
+<a class="gbtn" href="Wholesale.dc.html" style="text-align: center; padding: 16px 32px; border-radius: 999px; background: #1F2418; color: #F8F7F1; font-weight: 800">درخواست همکاری</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="از باغ ما" style="background: #F8F7F1; padding: 0 0 110px; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<h2 class="wipe" style="margin: 0; font-size: clamp(30px, 3.6vw, 46px); font-weight: 900">از باغ ما <span dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; color: #6B7656">Journal</span></h2>
+<a href="#" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #DCC9A6; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span dir="ltr"><span class="phx">@pestiro</span></span></a>
+</div>
+<div class="stripwrap" style="display: flex; flex-direction: column; gap: 16px">
+<div class="strip" style="display: flex; width: max-content; gap: 16px"><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-hill.jpg" alt="باغ پسته در دامنه‌ی تپه‌های سنگی" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-akbari.jpg" alt="پسته با پوست اکبری" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-cluster.jpg" alt="خوشه‌های پسته‌ی رسیده روی درخت" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-ahmad-aghaei.jpg" alt="پسته با پوست احمدآقایی" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-rows.jpg" alt="ردیف درختان باغ پسته زیر آفتاب" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-kalleh-ghouchi.jpg" alt="پسته با پوست کله‌قوچی" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-pour.jpg" alt="ریختن پسته‌ی تازه روی تل محصول" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/nut-macro.jpg" alt="یک دانه پسته خندان روی زمینه تیره" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div aria-hidden="true" style="display: contents"><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-hill.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-akbari.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-cluster.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-ahmad-aghaei.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-rows.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-kalleh-ghouchi.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-pour.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/nut-macro.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div></div>
+<div class="strip rev" style="display: flex; width: max-content; gap: 16px"><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-rows.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-kalleh-ghouchi.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-pour.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/nut-macro.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-hill.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-akbari.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-cluster.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-ahmad-aghaei.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div aria-hidden="true" style="display: contents"><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-rows.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-kalleh-ghouchi.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-pour.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/nut-macro.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 300px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/orchard-hill.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 220px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-akbari.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 340px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/pistachio-cluster.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div><div class="ph" style="flex: 0 0 auto; width: 260px; height: 240px; border-radius: 26px; overflow: hidden; background: #DDE4CC"><img src="assets/variety-ahmad-aghaei.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div></div></div>
+</div>
+</section>
+
+<footer id="contact" style="background: #1F2418; color: #D3D8C6; position: relative; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 90px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 56px; border-bottom: 1px solid rgba(217,189,128,.25)">
+<div dir="ltr" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(38px, 5vw, 72px); line-height: 1.05; color: #F8F7F1; text-align: right; max-width: 760px">Rooted in Heritage,<br><span style="color: #D9BD80">Nurtured by Nature.</span></div>
+<a class="gbtn" href="#shop" style="padding: 16px 34px; border-radius: 999px; border: 1px solid #D9BD80; color: #E9D7A8; font-weight: 700">مشاهده محصولات</a>
+</div>
+<div style="padding: 56px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 40px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><div data-picture-slot="contain" style="width: 170px; height: 100px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 12px">لوگوی اصلی (نسخه تیره)</div><div style="line-height: 1.9">برند خانوادگی امیری<br>AMIRI PRODUCT</div></div>
+<nav aria-label="فروشگاه" style="display: flex; flex-direction: column; gap: 12px"><div style="font-weight: 700; color: #D9BD80">فروشگاه</div><a href="Shop.dc.html">محصولات</a><a href="About.dc.html">داستان ما</a><a href="Wholesale.dc.html">همکاری عمده</a><a href="Contact.dc.html">تماس با ما</a></nav>
+<nav aria-label="راهنمای خرید" style="display: flex; flex-direction: column; gap: 12px"><div style="font-weight: 700; color: #D9BD80">راهنمای خرید</div><a href="TrackOrder.dc.html">پیگیری سفارش</a><a href="FAQ.dc.html">پرسش‌های متداول</a><a href="Legal.dc.html">شرایط ارسال و بازگشت کالا</a><a href="Legal.dc.html">قوانین و مقررات</a><a href="Legal.dc.html">حریم خصوصی</a></nav>
+<div style="display: flex; flex-direction: column; gap: 12px"><div style="font-weight: 700; color: #D9BD80">ارتباط با ما</div><div>منطقه قم، ایران</div><div dir="ltr" style="text-align: right">pestiro.ir</div><div data-picture-slot="contain" style="margin-top: 6px; width: 96px; height: 96px; border-radius: 14px; border: 1px dashed rgba(217,189,128,.5); display: flex; align-items: center; justify-content: center; font-size: 11px">اینماد</div></div>
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,.08)"><div style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9EA58F"><span>© PESTIRO — An Amiri Family Brand</span><span>تمام حقوق محفوظ است.</span></div></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8510}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { menu: false, v: 0, w: 1, cart: 0, added: false, f: -1, last: null }; this.rail = null; }
+  slide(dir) {
+    if (!this.rail) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.rail.scrollBy({ left: dir * 342, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  renderVals() {
+    const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const s = this.state;
+    const vs = [{ fa: 'اکبری', en: 'Akbari', img: 'assets/variety-akbari.jpg' }, { fa: 'احمدآقایی', en: 'Ahmad Aghaei', img: 'assets/variety-ahmad-aghaei.jpg' }, { fa: 'کله‌قوچی', en: 'Kalleh Ghouchi', img: 'assets/variety-kalleh-ghouchi.jpg' }];
+    const ws = [{ fa: '۲۵۰ گرم', en: '250g', tw: '170px' }, { fa: '۵۰۰ گرم', en: '500g', tw: '200px' }, { fa: '۱۰۰۰ گرم', en: '1000g', tw: '230px' }];
+    const tab = on => 'min-height:44px;padding:0 clamp(14px,3vw,26px);white-space:nowrap;border:0;border-radius:999px;cursor:pointer;font:700 15px Vazirmatn,sans-serif;transition:all .35s;' + (on ? 'background:#F8F7F1;color:#1F2418' : 'background:transparent;color:#D3D8C6');
+    const wb = on => 'min-height:48px;border-radius:14px;cursor:pointer;font:600 14px Vazirmatn,sans-serif;transition:all .3s;' + (on ? 'background:#D9BD80;color:#1F2418;border:1px solid #D9BD80' : 'background:transparent;color:#F8F7F1;border:1px solid rgba(255,255,255,.22)');
+    const pages = ['Product-Akbari.dc.html', 'Product-AhmadAghaei.dc.html', 'Product-KallehGhouchi.dc.html'];
+    const chip = on => 'display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 20px;border-radius:999px;cursor:pointer;font:700 14px Vazirmatn,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);' + (on ? 'background:#2B3122;color:#F8F7F1;border:1px solid #2B3122' : 'background:rgba(255,255,255,.55);color:#2B3122;border:1px solid rgba(185,151,86,.4)');
+    const cnt = on => 'min-width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;' + (on ? 'background:#B99756;color:#1F2418' : 'background:rgba(168,185,138,.35);color:#4F5840');
+    const prods = [];
+    ws.forEach((w, wi) => vs.forEach((x, vi) => {
+      if (s.f !== -1 && s.f !== vi) return;
+      const key = vi + '-' + wi, on = s.last === key;
+      prods.push({ fa: x.fa, en: x.en, img: x.img, alt: 'پسته با پوست ' + x.fa, wfa: w.fa, tw: ['44px', '52px', '60px'][wi], href: pages[vi],
+        addAria: 'افزودن پسته ' + x.fa + ' ' + w.fa + ' به سبد', added: on, notAdded: !on,
+        addStyle: 'width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#D9BD80' : 'background:#2B3122'),
+        add: () => this.setState({ cart: s.cart + 1, last: key }) });
+    }));
+    const im = on => 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease,transform 1.4s cubic-bezier(.22,1,.36,1);' + (on ? 'opacity:1;transform:scale(1)' : 'opacity:0;transform:scale(1.08)');
+    return {
+      cartFa: fa(s.cart),
+      menuOpen: !!s.menu, toggleMenu: () => this.setState({ menu: !s.menu }),
+      cur: vs[s.v],
+      vImg0: im(s.v === 0), vImg1: im(s.v === 1), vImg2: im(s.v === 2),
+      tinW: ws[s.w].tw,
+      wLatin: 'ORIGINAL · ' + ws[s.w].en,
+      tabs: vs.map((x, i) => ({ fa: x.fa, sel: s.v === i, style: tab(s.v === i), pick: () => this.setState({ v: i, added: false }) })),
+      weights: ws.map((x, i) => ({ fa: x.fa, sel: s.w === i, style: wb(s.w === i), pick: () => this.setState({ w: i, added: false }) })),
+      addLabel: s.added ? 'به سبد اضافه شد' : 'افزودن به سبد',
+      add: () => this.setState({ cart: s.cart + 1, added: true }),
+      railRef: el => { this.rail = el; },
+      prev: () => this.slide(1),
+      next: () => this.slide(-1),
+      chips: [{ fa: 'همه ارقام', i: -1 }].concat(vs.map((x, i) => ({ fa: x.fa, i }))).map(c => ({ fa: c.fa, n: fa(c.i < 0 ? 9 : 3), sel: s.f === c.i, style: chip(s.f === c.i), cStyle: cnt(s.f === c.i), pick: () => { this.setState({ f: c.i }); if (this.rail) this.rail.scrollLeft = 0; } })),
+      countFa: fa(prods.length),
+      prods: prods
+    };
+  }
+}
+</script>
+</body>
+</html>

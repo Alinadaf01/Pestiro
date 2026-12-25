@@ -43,9 +43,9 @@ class KavenegarTokenSanitizeTests(TestCase):
 
     def test_build_kavenegar_tokens_maps_and_sanitizes(self):
         token_map = {"token": "orderNumber", "token10": "firstName"}
-        context = {"orderNumber": "ARB-1234 5678", "firstName": "علی رضا محمدی کریمی نژاد یزدی"}
+        context = {"orderNumber": "PST-1234 5678", "firstName": "علی رضا محمدی کریمی نژاد یزدی"}
         tokens = build_kavenegar_tokens(token_map, context)
-        self.assertEqual(tokens["token"], "ARB-1234‌5678")
+        self.assertEqual(tokens["token"], "PST-1234‌5678")
         self.assertEqual(tokens["token10"].count(" "), 5)
 
     def test_build_kavenegar_tokens_missing_context_key_becomes_empty(self):
@@ -95,10 +95,10 @@ class NotificationServiceSendSmsTests(TestCase):
             kavenegar_token_map={"token": "orderNumber", "token10": "firstName"},
         )
         log = NotificationService.send_sms(
-            "09120000000", "order_confirmed_test", {"orderNumber": "ARB-1234 5678", "firstName": "علی"}
+            "09120000000", "order_confirmed_test", {"orderNumber": "PST-1234 5678", "firstName": "علی"}
         )
         self.assertEqual(log.kavenegar_template_name, "pestiroorder")
-        self.assertEqual(log.kavenegar_tokens["token"], "ARB-1234‌5678")
+        self.assertEqual(log.kavenegar_tokens["token"], "PST-1234‌5678")
         self.assertEqual(log.kavenegar_tokens["token10"], "علی")
         # بدون ApiCredential فعال، send_sms_task (Celery eager) باید بی‌صدا
         # به failed برسد -- نه استثنا، نه راه‌اندازی مجدد.
@@ -126,7 +126,7 @@ class NotificationServiceSendSmsTests(TestCase):
             kavenegar_token_map={"token": "orderNumber"},
         )
         try:
-            NotificationService.send_sms("09120000000", "order_shipped_test", {"orderNumber": "ARB-1"})
+            NotificationService.send_sms("09120000000", "order_shipped_test", {"orderNumber": "PST-1"})
         except Exception as exc:  # noqa: BLE001 -- exactly what we're asserting never happens
             self.fail(f"send_sms باید هرگز استثنا نیندازد، ولی انداخت: {exc}")
 

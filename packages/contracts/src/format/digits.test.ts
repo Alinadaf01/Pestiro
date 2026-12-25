@@ -7,7 +7,7 @@ describe("toPersianDigits", () => {
   });
 
   it("leaves non-digit characters untouched", () => {
-    expect(toPersianDigits("ARB-14042738")).toBe("ARB-۱۴۰۴۲۷۳۸");
+    expect(toPersianDigits("PST-14042738")).toBe("PST-۱۴۰۴۲۷۳۸");
   });
 
   it("accepts numbers and bigints", () => {

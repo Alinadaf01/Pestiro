@@ -233,7 +233,7 @@ class FaqView(PublicAPIView):
 
 
 _MOBILE = re.compile(r"^09\d{9}$")
-_CONTACT_TOPICS = {"پیش از خرید", "سفارش و ارسال", "گارانتی و خدمات", "ارتقای رم و SSD", "خرید سازمانی"}
+_CONTACT_TOPICS = {"پرسش درباره‌ی محصول", "پیگیری سفارش", "همکاری عمده", "سایر"}
 
 
 class ContactView(PublicAPIView):
@@ -275,7 +275,9 @@ class WholesaleRequestView(PublicAPIView):
 
     def post(self, request):
         body = request.data if isinstance(request.data, dict) else {}
-        fields = {k: str(body.get(k) or "").strip() for k in ("fullName", "businessName", "phone", "city", "volumeRange", "notes")}
+        # بدنه‌ی camelCase کلاینت را پارسر سراسری به snake_case برمی‌گرداند.
+        keys = {"fullName": "full_name", "businessName": "business_name", "phone": "phone", "city": "city", "volumeRange": "volume_range", "notes": "notes"}
+        fields = {k: str(body.get(snake) or body.get(k) or "").strip() for k, snake in keys.items()}
         errors = {}
         if len(fields["fullName"]) < 2:
             errors["fullName"] = "نام و نام خانوادگی را وارد کنید."

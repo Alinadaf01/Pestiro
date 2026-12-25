@@ -41,7 +41,7 @@ export function Sidebar({
           // admin-template's right-anchored original. translate-x-full still
           // hides it correctly: physical +X always points further right,
           // which is off-canvas from a right-anchored panel regardless of dir.
-          "fixed inset-y-0 start-0 z-40 flex h-screen flex-col border-e border-white/[0.06] bg-ink-900/85 backdrop-blur-2xl transition-all duration-500 ease-spring",
+          "fixed inset-y-0 start-0 z-40 flex h-screen flex-col border-e border-brand-500/25 bg-ink-850/70 backdrop-blur-2xl transition-all duration-500 ease-spring",
           collapsed ? "lg:w-20" : "lg:w-72",
           mobileOpen
             ? "w-72 translate-x-0"
@@ -50,19 +50,17 @@ export function Sidebar({
       >
         <div className="flex items-center gap-3 px-6 pb-6 pt-7">
           {collapsed ? (
-            <img
-              src="/brand/logo-mark.png"
-              alt="پستیرو"
-              className="hidden size-11 shrink-0 object-contain lg:block"
-            />
+            <span
+              className="phx hidden size-11 shrink-0 lg:inline-flex"
+              title="لوگوی PESTIRO"
+            >
+              لوگو
+            </span>
           ) : null}
           <div className={cn("overflow-hidden", collapsed && "lg:hidden")}>
             <h1 className="sr-only">پنل مدیریت پستیرو</h1>
-            <img
-              src="/brand/logo-horizontal-dark.png"
-              alt="پستیرو"
-              className="h-9 w-auto"
-            />
+            {/* Logo files have not been supplied yet; the logo itself must not be redrawn. */}
+            <span className="phx h-9 px-4">لوگوی افقی PESTIRO</span>
             <p className="mt-1.5 truncate text-[11px] text-slate-500">
               پنل مدیریت
             </p>

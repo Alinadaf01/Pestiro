@@ -15,6 +15,7 @@ from django.test.utils import CaptureQueriesContext
 from rest_framework.test import APIClient
 
 from apps.catalog.management.commands.seed_pestiro import FIXTURE_PATH
+from apps.catalog.models import ProductVariant, SpecificationDefinition
 
 from .search import normalize_search_text
 from .variant import build_variant_label, select_card_variant
@@ -162,9 +163,9 @@ class CatalogEndpointSmokeTests(PublicApiSeededTestCase):
         self.assertEqual(response.data["code"], "NOT_FOUND")
 
     def test_default_variant_flagship_matches_fixture_price(self):
-        flagship = next(p for p in self.fixture["products"] if p["slug"] == "msi-titan-18-hx")
+        flagship = next(p for p in self.fixture["products"] if p["slug"] == "akbari")
         default_variant_json = next(v for v in flagship["variants"] if v["isDefault"])
-        response = self.client.get("/api/v1/catalog/products/msi-titan-18-hx")
+        response = self.client.get("/api/v1/catalog/products/akbari")
         self.assertEqual(
             response.data["data"]["variants"][
                 [v["id"] for v in response.data["data"]["variants"]].index(response.data["data"]["defaultVariantId"])
@@ -175,15 +176,17 @@ class CatalogEndpointSmokeTests(PublicApiSeededTestCase):
     def test_spec_filter_overrides_default_variant_on_list(self):
         # Addendum §3 — clicking a spec filter on the list must show the
         # *matching* variant's price, not the product's true default.
-        flagship = next(p for p in self.fixture["products"] if p["slug"] == "msi-titan-18-hx")
+        # The fixture ships with price 0 (no real prices yet), so give each weight its own price here.
+        for i, variant in enumerate(ProductVariant.objects.filter(product__slug="akbari").order_by("sku")):
+            ProductVariant.objects.filter(pk=variant.pk).update(final_price=1_000_000 * (i + 1))
+        flagship = next(p for p in self.fixture["products"] if p["slug"] == "akbari")
         non_default = next(v for v in flagship["variants"] if not v["isDefault"])
-        ram_spec = next(s for s in non_default["specifications"] if s["definitionKey"] == "ram-gaming")
-        # Resolve the Django integer id for this spec definition via the filters endpoint.
-        filters = self.client.get("/api/v1/catalog/filters?category=laptop-new").data["data"]
-        ram_def = next(f for f in filters["specs"] if f["name"] == "حافظه رم")
-        response = self.client.get(f"/api/v1/catalog/products?spec[{ram_def['specDefId']}]={ram_spec['value']}")
-        card = next(c for c in response.data["data"] if c["slug"] == "msi-titan-18-hx")
-        self.assertEqual(card["defaultVariant"]["price"], int(non_default["finalPrice"]))
+        weight = next(s for s in non_default["specifications"] if s["definitionKey"] == "weight")
+        weight_def = SpecificationDefinition.objects.get(key="weight")
+        response = self.client.get(f"/api/v1/catalog/products?spec[{weight_def.pk}]={weight['value']}")
+        card = next(c for c in response.data["data"] if c["slug"] == "akbari")
+        expected = ProductVariant.objects.get(sku=non_default["sku"]).final_price
+        self.assertEqual(card["defaultVariant"]["price"], expected)
 
     def test_filters_without_category_has_no_spec_groups(self):
         response = self.client.get("/api/v1/catalog/filters")
@@ -196,9 +199,9 @@ class CatalogEndpointSmokeTests(PublicApiSeededTestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_search_matches_brand_name(self):
-        response = self.client.get("/api/v1/catalog/search?q=msi")
+        response = self.client.get("/api/v1/catalog/search?q=pestiro")
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(all(c["brand"]["slug"] == "msi" for c in response.data["data"]))
+        self.assertTrue(all(c["brand"]["slug"] == "pestiro" for c in response.data["data"]))
         self.assertGreater(len(response.data["data"]), 0)
 
     def test_search_requires_q(self):
@@ -210,12 +213,8 @@ class CatalogEndpointSmokeTests(PublicApiSeededTestCase):
         response = self.client.get("/api/v1/content/homepage")
         self.assertEqual(response.status_code, 200)
         blocks = response.data["data"]["blocks"]
+        # PESTIRO's home page is the static design, so the fixture seeds no blocks.
         self.assertEqual(len(blocks), len(self.fixture["homepageBlocks"]))
-        flagship_block = next(b for b in blocks if b["type"] == "FLAGSHIP_DUEL")
-        self.assertEqual(len(flagship_block["products"]), 2)
-        self.assertEqual(len(flagship_block["metrics"]), 2)
-        for metric in flagship_block["metrics"]:
-            self.assertTrue(metric["label"])
 
     def test_health(self):
         response = self.client.get("/api/v1/health")
