@@ -1,0 +1,179 @@
+# پستیرو — Compose تولیدی برای سرور ایران (docs/DEPLOY.md).
+#
+# معماری:
+#   api.pestiro.ir   → Django (gunicorn) + /media + فید ترب
+#   admin.pestiro.ir → پنل مدیریت (build ایستا داخل ایمیج nginx) + پراکسی /api
+#   pestiro.ir       → فروشگاه (Next.js standalone، سرویس storefront) —
+#                     فقط وقتی DOMAIN_WEB در .env.production ست باشد؛ روی
+#                     سرور قدیمی که فروشگاه هنوز روی Vercel است، DOMAIN_WEB
+#                     خالی می‌ماند و storefront هرگز `up` نمی‌شود (deploy.sh
+#                     و setup.sh هر دو این سرویس را صریحاً فقط با همین شرط
+#                     می‌آورند بالا، نه با یک `compose up` بی‌قید).
+#
+# ایمیج‌ها بیرون از ایران در GitHub Actions ساخته می‌شوند
+# (.github/workflows/build-images.yml) و این‌جا فقط pull (یا docker load) می‌شوند؛
+# سرور ایران به PyPI/npm/دانلود Chromium دسترسی مطمئن ندارد. حتی postgres/redis
+# رسمی (docker.io/library/...، و mirror.gcr.io) از سرور ایران با ۴۰۳ Forbidden
+# مسدود می‌شوند — build-images.yml همان ایمیج‌های رسمی را زیر ghcr.io/<owner>
+# تگ و push می‌کند؛ پس این‌جا هم از همان مسیر pull می‌کنیم، نه docker.io مستقیم.
+#
+# همیشه با `--env-file .env.production` اجرا کنید (deploy/*.sh همین کار را
+# می‌کنند) — جایگزینی ${...} در همین فایل فقط از آن فایل خوانده می‌شود.
+#
+# ⚠️ volumeها نام‌دار و ماندگارند. هرگز `docker compose down -v` نزنید.
+
+name: pestiro
+
+x-backend: &backend
+  image: ${IMAGE_REGISTRY:?}/pestiro-backend:${IMAGE_TAG:-latest}
+  restart: unless-stopped
+  env_file: .env.production
+  environment:
+    PRIVATE_MEDIA_ROOT: /app/private_media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: ${IMAGE_REGISTRY:?}/postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pestiro}
+      POSTGRES_USER: ${POSTGRES_USER:-pestiro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pestiro} -d ${POSTGRES_DB:-pestiro}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: ${IMAGE_REGISTRY:?}/redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    <<: *backend
+    # migrate/collectstatic جدا در deploy/deploy.sh اجرا می‌شوند (قبل از جایگزینی
+    # کانتینر)، نه در command — تا دو کانتینر هم‌زمان migration نزنند.
+    command: >
+      gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers ${GUNICORN_WORKERS:-3}
+      --timeout 60 --graceful-timeout 30 --access-logfile - --forwarded-allow-ips="*"
+    volumes:
+      - static:/app/staticfiles
+      - media:/app/media
+      - private_media:/app/private_media
+    healthcheck:
+      # Host باید در ALLOWED_HOSTS باشد و X-Forwarded-Proto جلوی ریدایرکت SSL را می‌گیرد.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os,sys,urllib.request as u; r=u.Request('http://localhost:8000/api/v1/health', headers={'Host': os.environ['DOMAIN_API'], 'X-Forwarded-Proto': 'https'}); sys.exit(0 if u.urlopen(r, timeout=4).status == 200 else 1)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  celery-worker:
+    <<: *backend
+    command: celery -A config worker --loglevel=info --concurrency=${CELERY_CONCURRENCY:-2}
+    volumes:
+      - media:/app/media
+      - private_media:/app/private_media
+
+  celery-beat:
+    <<: *backend
+    command: celery -A config beat --loglevel=info --schedule /tmp/celerybeat-schedule
+
+  # فروشگاه خودمیزبان (Next.js standalone). روی سرور قدیمی (فروشگاه هنوز
+  # Vercel) هرگز `up` نمی‌شود چون چیزی صریحاً صدایش نمی‌زند — تعریف‌شدنش این‌جا
+  # بی‌ضرر است.
+  #
+  # ⚠️ عمداً API_INTERNAL_URL ست نمی‌شود (برخلاف یک تلاش قبلی برای میان‌بر زدن
+  # شبکه‌ی داخلی داکر به web:8000): هم ALLOWED_HOSTS جنگو درخواست با Host:
+  # web:8000 را ۴۰۰ می‌کند (آن میزبان در لیست نیست)، هم مسیر /media/ کلاً فقط
+  # در nginx (الگوی alias) سرو می‌شود، نه در خودِ جنگو/gunicorn — میان‌بر زدن
+  # nginx یعنی عکس‌های محصول هم ۴۰۰/۴۰۴ می‌شوند. سمت سرور باید از همان دامنه‌ی
+  # عمومی (NEXT_PUBLIC_API_BASE_URL، build-time) رد شود تا به nginx برسد.
+  storefront:
+    image: ${IMAGE_REGISTRY:?}/pestiro-storefront:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: .env.production
+    healthcheck:
+      # ایمیج node:22-alpine ساده است، curl/wget ندارد — همان ترفند بک‌اند
+      # (python -c) این‌جا با node -e.
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/', r => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    depends_on:
+      web:
+        condition: service_healthy
+
+  nginx:
+    image: ${IMAGE_REGISTRY:?}/pestiro-nginx:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DOMAIN_API: ${DOMAIN_API:?}
+      DOMAIN_ADMIN: ${DOMAIN_ADMIN:?}
+      # خالی روی سرور قدیمی (فروشگاه هنوز Vercel) — envsubst آن را به رشته‌ی
+      # خالی تبدیل می‌کند (نه این‌که نامتعریف بماند)، پس nginx بدون خطای
+      # «unknown variable» بالا می‌آید؛ آن server block هم بی‌اثر می‌ماند چون
+      # server_name خالی هیچ‌وقت match نمی‌شود.
+      DOMAIN_WEB: ${DOMAIN_WEB:-}
+      # bootstrap = فقط HTTP برای گرفتن اولین گواهی (deploy/setup.sh مرحله ۵).
+      NGINX_MODE: ${NGINX_MODE:-ssl}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - static:/var/www/static:ro
+      - media:/var/www/media:ro
+      - ./deploy/certbot/conf:/etc/letsencrypt:ro
+      - ./deploy/certbot/www:/var/www/certbot:ro
+    # storefront به دامنه‌ی عمومی خودش (NEXT_PUBLIC_API_BASE_URL) fetch می‌زند؛
+    # بدون این alias آن درخواست از شبکه‌ی داکر بیرون می‌رفت و با IP عمومی همین
+    # سرور hairpin NAT می‌کرد — برای JSON کوچک کار می‌کرد ولی برای فایل‌های
+    # بزرگ (عکس محصول) گیر می‌کرد (headers می‌آمد، بدنه هیچ‌وقت کامل نمی‌شد).
+    # با این alias، DNS داخلی داکر همین دامنه‌ها را مستقیم به IP داخلی nginx
+    # می‌دهد — هرگز از شبکه‌ی داکر بیرون نمی‌رود.
+    networks:
+      default:
+        aliases:
+          - ${DOMAIN_API:?}
+          - ${DOMAIN_ADMIN:?}
+    depends_on:
+      - web
+
+  certbot:
+    image: ${IMAGE_REGISTRY:?}/certbot:latest
+    profiles: ["tools"]
+    volumes:
+      - ./deploy/certbot/conf:/etc/letsencrypt
+      - ./deploy/certbot/www:/var/www/certbot
+
+volumes:
+  pgdata:
+    name: pestiro_pgdata
+  redisdata:
+    name: pestiro_redisdata
+  static:
+    name: pestiro_static
+  media:
+    name: pestiro_media
+  private_media:
+    name: pestiro_private_media

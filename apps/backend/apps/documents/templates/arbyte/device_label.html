@@ -1,0 +1,74 @@
+{% extends "pestiro/base.html" %}
+{% block extra_style %}
+  .code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 3mm;
+    padding: 4mm 6mm;
+    margin-bottom: 5mm;
+  }
+  .code-box .code { font-size: 26pt; font-weight: 700; direction: ltr; }
+  .code-box .grade { font-size: 12pt; font-weight: 600; }
+  .device-name { font-size: 15pt; font-weight: 700; margin-bottom: 4mm; }
+  .serial-box { display: flex; flex-direction: column; gap: 1.5mm; border: 1.5px dashed var(--brand); border-radius: 2mm; padding: 2.5mm 4mm; margin-bottom: 4mm; }
+  .serial-row { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+  .serial-row .label { color: var(--ink-2); font-size: 9pt; }
+  .serial-row .value { font-weight: 700; font-size: 12pt; direction: ltr; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin-bottom: 4mm; }
+  .spec-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 1.5mm; }
+  .spec-row .label { color: var(--ink-2); font-size: 9pt; }
+  .spec-row .value { font-weight: 600; font-size: 10pt; }
+  .defects-card { border: 1.5px solid var(--brand); background: #fff; }
+  .defects-card .section-title { color: var(--brand-deep); margin-top: 0; }
+{% endblock %}
+{% block content %}
+<div class="code-box">
+  <span class="code">{{ code }}</span>
+  {% if grade %}<span class="grade">درجه {{ grade }}</span>{% endif %}
+</div>
+
+<div class="device-name">{{ device_name }}</div>
+
+{% if serial_number or keyboard_serial_number %}
+<div class="serial-box">
+  {% if serial_number %}
+  <div class="serial-row">
+    <span class="label">سریال دستگاه</span>
+    <span class="value">{{ serial_number }}</span>
+  </div>
+  {% endif %}
+  {% if keyboard_serial_number %}
+  <div class="serial-row">
+    <span class="label">سریال کیبورد</span>
+    <span class="value">{{ keyboard_serial_number }}</span>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if specs %}
+<div class="spec-grid">
+  {% for name, value in specs %}
+  <div class="spec-row">
+    <span class="label">{{ name }}</span>
+    <span class="value">{{ value }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if battery_line or storage_health_line %}
+<div class="card" style="margin-bottom:4mm; display:flex; flex-wrap:wrap; gap:1.5mm 6mm;">
+  {% if battery_line %}<span>{{ battery_line }}</span>{% endif %}
+  {% if storage_health_line %}<span>{{ storage_health_line }}</span>{% endif %}
+</div>
+{% endif %}
+
+{% if defect_notes %}
+<div class="section-title">ایرادها/نکات</div>
+<div class="card defects-card">{{ defect_notes|linebreaksbr }}</div>
+{% endif %}
+{% endblock %}

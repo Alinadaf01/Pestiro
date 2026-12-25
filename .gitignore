@@ -1,0 +1,58 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# env
+.env
+.env.local
+.env.*.local
+# G-04 — secretهای تولید، گواهی‌ها و بک‌آپ‌ها روی سرور.
+.env.production
+deploy/certbot/
+deploy/backups/
+!.env.example
+
+# build outputs
+.next/
+dist/
+build/
+*.tsbuildinfo
+
+# turbo
+.turbo/
+
+# testing
+coverage/
+playwright-report/
+test-results/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editor / os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# fonts (binary, not committed — see apps/web/public/fonts/README.md)
+
+# hero (T-211/E-01/AUDIT-4) — hero:build/hero:frames فریم‌ها را در .hero-work/
+# می‌سازند (کامیت نمی‌شوند)؛ فقط ویدیو/پوستر/manifest در public/hero/ کامیت می‌شود.
+apps/web/.hero-tmp/
+apps/web/.hero-dev-tmp/
+apps/web/.hero-work/
+
+# apps/backend (Django, D-01)
+apps/backend/.venv/
+apps/backend/__pycache__/
+apps/backend/**/__pycache__/
+apps/backend/**/*.pyc
+apps/backend/staticfiles/
+apps/backend/media/
+apps/backend/private_media/
+apps/backend/.pytest_cache/
+.vercel
+.env*

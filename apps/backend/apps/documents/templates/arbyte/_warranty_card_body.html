@@ -1,0 +1,184 @@
+<section class="cert">
+
+  <header class="c-head">
+    <div class="c-brand">
+      <img src="{{ logo_uri }}" alt="پستیرو">
+      <div class="c-brand-tagline">فناوری با ظرافت</div>
+    </div>
+    <dl class="c-ids">
+      <dt>شناسه کارت</dt><dd><span class="c-ltr c-code">{{ card.certificate_id }}</span></dd>
+      <dt>شماره سفارش</dt><dd><span class="c-ltr c-code">{{ card.order_number }}</span></dd>
+      <dt>تاریخ صدور</dt><dd>{{ card.issue_date }}</dd>
+    </dl>
+  </header>
+
+  <div class="c-circuit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div>
+    <div class="c-title-eyebrow">Warranty &amp; Test Period Certificate</div>
+    <h1 class="c-title">کارت گارانتی و مهلت تست محصول</h1>
+  </div>
+
+  {# ---- محصول ---- #}
+  <div class="c-card c-product">
+    <div class="c-product-top">
+      <div>
+        <div class="c-eyebrow">محصول</div>
+        <div class="c-product-name">{{ card.product_name }}</div>
+        {% if card.product_brand or card.product_model %}
+        <div class="c-product-meta">
+          {% if card.product_brand %}<span>{{ card.product_brand }}</span>{% endif %}
+          {% if card.product_brand and card.product_model %}<span class="sep">|</span>{% endif %}
+          {% if card.product_model %}<span>مدل <span class="c-ltr">{{ card.product_model }}</span></span>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% if card.product_condition %}
+      <div class="c-chip"><span class="c-chip-label">وضعیت کالا</span>{{ card.product_condition }}</div>
+      {% endif %}
+    </div>
+
+    <div class="c-specs">
+      {% if card.serial_number %}
+      <div class="c-spec c-spec-serial">
+        <span class="c-spec-label">شماره سریال</span>
+        <span class="c-spec-value c-code">{{ card.serial_number }}</span>
+      </div>
+      {% endif %}
+      {% if card.keyboard_serial_number %}
+      <div class="c-spec c-spec-serial">
+        <span class="c-spec-label">سریال کیبورد</span>
+        <span class="c-spec-value c-code">{{ card.keyboard_serial_number }}</span>
+      </div>
+      {% endif %}
+      {% for spec in card.key_specs %}
+      <div class="c-spec">
+        <span class="c-spec-label">{{ spec.label|default:"مشخصات" }}</span>
+        <span class="c-spec-value"><bdi>{{ spec.value }}</bdi></span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ---- مهلت تست / گارانتی ---- #}
+  <div class="c-periods{% if not card.has_warranty %} is-single{% endif %}">
+    <div class="c-card c-period">
+      <div class="c-period-head">
+        <div class="c-eyebrow">مهلت تست</div>
+        <div class="c-period-provider">خرید: {{ card.purchase_date }}</div>
+      </div>
+      <div class="c-duration">{{ card.test_period_days_fa }}<small>روز</small></div>
+      <div class="c-timeline">
+        <div class="c-tl-point">
+          <span class="c-tl-label">شروع</span>
+          <span class="c-tl-value">{{ card.test_period.start_label }}</span>
+        </div>
+        <div class="c-tl-point c-tl-end">
+          <span class="c-tl-label">پایان مهلت تست</span>
+          <span class="c-tl-value">{{ card.test_period.end_label }}</span>
+        </div>
+      </div>
+      {% if not card.test_period.known %}
+      <div class="c-period-note">شمارش مهلت از روز تحویل کالا به شما آغاز می‌شود.</div>
+      {% endif %}
+    </div>
+
+    {% if card.has_warranty %}
+    <div class="c-card c-period">
+      <div class="c-period-head">
+        <div class="c-eyebrow">گارانتی</div>
+        {% if card.warranty_provider %}<div class="c-period-provider">{{ card.warranty_provider }}</div>{% endif %}
+      </div>
+      <div class="c-duration">{{ card.warranty_months_fa }}<small>ماه</small></div>
+      <div class="c-timeline">
+        <div class="c-tl-point">
+          <span class="c-tl-label">شروع</span>
+          <span class="c-tl-value">{{ card.warranty.start_label }}</span>
+        </div>
+        <div class="c-tl-point c-tl-end">
+          <span class="c-tl-label">پایان گارانتی</span>
+          <span class="c-tl-value">{{ card.warranty.end_label }}</span>
+        </div>
+      </div>
+      {% if not card.warranty.known %}
+      <div class="c-period-note">شمارش گارانتی از روز تحویل کالا به شما آغاز می‌شود.</div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {# ---- مشتری / سفارش / ارسال ---- #}
+  <div class="c-info">
+    <div class="c-card">
+      <div class="c-eyebrow">مشتری</div>
+      <dl class="c-fields">
+        <div class="c-field"><dt>نام</dt><dd>{{ card.customer_name|default:"—" }}</dd></div>
+        {% if card.customer_phone %}<div class="c-field"><dt>شماره تماس</dt><dd><span class="c-ltr">{{ card.customer_phone }}</span></dd></div>{% endif %}
+      </dl>
+    </div>
+
+    <div class="c-card">
+      <div class="c-eyebrow">سفارش</div>
+      <dl class="c-fields">
+        <div class="c-field"><dt>شماره سفارش</dt><dd><span class="c-ltr c-code">{{ card.order_number }}</span></dd></div>
+        <div class="c-field"><dt>تاریخ خرید</dt><dd>{{ card.purchase_date }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="c-card">
+      <div class="c-eyebrow">ارسال</div>
+      {% if card.has_shipping %}
+      <dl class="c-fields">
+        {% if card.shipping_method %}<div class="c-field"><dt>روش ارسال</dt><dd>{{ card.shipping_method }}</dd></div>{% endif %}
+        {% if card.carrier_name %}<div class="c-field"><dt>شرکت حمل</dt><dd>{{ card.carrier_name }}</dd></div>{% endif %}
+        {% if card.tracking_number %}<div class="c-field"><dt>کد رهگیری</dt><dd><span class="c-ltr c-code">{{ card.tracking_number }}</span></dd></div>{% endif %}
+        {% if card.shipped_date %}<div class="c-field"><dt>تاریخ ارسال</dt><dd>{{ card.shipped_date }}</dd></div>{% endif %}
+      </dl>
+      {% else %}
+      {% if card.shipping_method %}
+      <dl class="c-fields">
+        <div class="c-field"><dt>روش ارسال</dt><dd>{{ card.shipping_method }}</dd></div>
+      </dl>
+      {% endif %}
+      {# تحویل‌شده بدون مرسوله (مثلاً تحویل حضوری): فقط روش، بدون «در انتظار ارسال». #}
+      {% if not card.is_delivered %}
+      <span class="c-pill">در انتظار ارسال</span>
+      <div class="c-pill-note">کد رهگیری پس از ارسال پیامک می‌شود.</div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {# ---- شرایط: فقط از SiteSettings.warranty_terms؛ خالی = پنهان ---- #}
+  {% if card.terms %}
+  <div class="c-card c-terms">
+    <div class="c-eyebrow">شرایط گارانتی و مهلت تست</div>
+    <div class="c-terms-body">{{ card.terms|linebreaksbr }}</div>
+  </div>
+  {% endif %}
+
+  {# ---- تأیید + فوتر ---- #}
+  <footer class="c-foot">
+    <div class="c-verify">
+      <div class="c-qr">{{ card.qr_svg }}</div>
+      <div>
+        <div class="c-verify-title">پیگیری وضعیت سفارش</div>
+        <div class="c-verify-text">کد را اسکن کنید یا شماره سفارش را در این نشانی وارد کنید:</div>
+        <div class="c-verify-url"><span class="c-ltr">{{ card.track_url_display }}</span></div>
+      </div>
+      <div class="c-verify-id">
+        شناسه این کارت
+        <strong><span class="c-ltr c-code">{{ card.certificate_id }}</span></strong>
+      </div>
+    </div>
+    <div class="c-contact">
+      <img src="{{ logo_mono_uri }}" alt="پستیرو">
+      <div class="c-contact-items">
+        <span class="c-ltr">PESTIRO.ir</span>
+        {% if seller_phone %}<span><span class="c-ltr">{{ seller_phone }}</span></span>{% endif %}
+        {% if seller_address %}<span>{{ seller_address }}</span>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+</section>

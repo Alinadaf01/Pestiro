@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pestiro-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@pestiro/web", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "pestiro-admin",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@pestiro/admin", "dev"],
+      "port": 3001
+    },
+    {
+      "name": "pestiro-api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@pestiro/api", "dev"],
+      "port": 4000
+    },
+    {
+      "name": "pestiro-backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/backend.mjs",
+        "python",
+        "manage.py",
+        "runserver",
+        "8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

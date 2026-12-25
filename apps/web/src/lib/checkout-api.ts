@@ -1,0 +1,127 @@
+import type {
+  AddressSchema,
+  Order,
+  PaymentPlan,
+  ShippingMethod,
+} from "@pestiro/contracts";
+import { PaymentPlanListResponseSchema } from "@pestiro/contracts";
+import { z } from "zod";
+
+/**
+ * E-02 §۴ — همه از `/api/proxy/*` رد می‌شوند (کوکی httpOnly، ر.ک.
+ * cart-api.ts's توضیح بالای فایل). این‌ها همه نیازمند ورود واقعی‌اند
+ * (آدرس/سفارش)، پس بدون کوکی معتبر همیشه ۴۰۱ می‌گیرند — صفحه‌ی چک‌اوت
+ * خودش سمت سرور (Server Component) قبل از رندر این را چک می‌کند.
+ */
+const PROXY_BASE = "/api/proxy";
+type Address = z.infer<typeof AddressSchema>;
+
+export async function fetchAddresses(): Promise<Address[]> {
+  const res = await fetch(`${PROXY_BASE}/account/addresses`);
+  if (!res.ok) return [];
+  const body = (await res.json()) as { data: Address[] };
+  return body.data;
+}
+
+export interface CreateAddressInput {
+  recipientName: string;
+  mobile: string;
+  province: string;
+  city: string;
+  addressLine: string;
+  postalCode?: string;
+}
+
+export async function createAddress(
+  input: CreateAddressInput,
+): Promise<Address | null> {
+  const res = await fetch(`${PROXY_BASE}/account/addresses`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) return null;
+  const body = (await res.json()) as { data: Address };
+  return body.data;
+}
+
+export async function fetchShippingMethods(): Promise<ShippingMethod[]> {
+  const res = await fetch(`${PROXY_BASE}/shipping-methods`, {
+    cache: "no-store",
+  });
+  if (!res.ok) return [];
+  const body = (await res.json()) as { data: ShippingMethod[] };
+  return body.data;
+}
+
+export type PaymentPlanList = z.infer<
+  typeof PaymentPlanListResponseSchema
+>["data"];
+
+/** AUDIT-3 — سه روش برای جمع سبد (سرور حساب می‌کند، نه کلاینت). */
+export async function fetchPaymentPlans(): Promise<PaymentPlanList | null> {
+  const res = await fetch(`${PROXY_BASE}/payment-plans`, { cache: "no-store" });
+  if (!res.ok) return null;
+  const parsed = PaymentPlanListResponseSchema.safeParse(await res.json());
+  return parsed.success ? parsed.data.data : null;
+}
+
+export interface CreateOrderInput {
+  addressId: string;
+  paymentPlan: PaymentPlan;
+  invoiceType: "PERSONAL" | "CORPORATE";
+  companyName?: string;
+  nationalId?: string;
+  economicCode?: string;
+}
+
+export type CreateOrderResult =
+  | { ok: true; order: Order }
+  | {
+      ok: false;
+      code: "PRICE_CHANGED" | "INSUFFICIENT_STOCK" | string;
+      message: string;
+      fieldErrors?: Record<string, string>;
+    };
+
+/** «ضد دوبار کلیک» (§۴): کلاینت یک UUID می‌سازد و در هدر Idempotency-Key
+ * می‌فرستد؛ اگر همان کلید دوباره برسد (کلیک دوم، ری‌ترای شبکه)، سرور بدون
+ * لمس دوباره‌ی سبد همان سفارش اول را برمی‌گرداند. */
+export async function createOrder(
+  input: CreateOrderInput,
+  idempotencyKey: string,
+): Promise<CreateOrderResult> {
+  let res: Response;
+  try {
+    res = await fetch(`${PROXY_BASE}/orders`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    });
+  } catch {
+    return {
+      ok: false,
+      code: "NETWORK_ERROR",
+      message: "خطا در ارتباط با سرور.",
+    };
+  }
+
+  const body = (await res.json()) as {
+    data?: Order;
+    code?: string;
+    message?: string;
+    fieldErrors?: Record<string, string>;
+  };
+  if (!res.ok) {
+    return {
+      ok: false,
+      code: body.code ?? "UNKNOWN",
+      message: body.message ?? "ثبت سفارش ناموفق بود.",
+      fieldErrors: body.fieldErrors,
+    };
+  }
+  return { ok: true, order: body.data! };
+}
