@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteImg } from "@/components/shell/SiteImg";
 import { css, slot } from "@/lib/css";
 
 export function HomeView({ v }: { v: any }) {
@@ -118,8 +119,8 @@ export function HomeView({ v }: { v: any }) {
                   animationDelay: ".2s",
                 }}
               >
-                <img
-                  src="/design/nut-macro.jpg"
+                <SiteImg
+                  name="nut-macro"
                   alt="یک دانه پسته خندان روی زمینه تیره"
                   style={{
                     width: "100%",
@@ -511,9 +512,9 @@ export function HomeView({ v }: { v: any }) {
             color: "#F8F7F1",
           }}
         >
-          <img
+          <SiteImg
             className="kb"
-            src="/design/orchard-rows.jpg"
+            name="orchard-rows"
             alt="ردیف درختان باغ پسته زیر آفتاب"
             style={{
               position: "absolute",
@@ -833,18 +834,18 @@ export function HomeView({ v }: { v: any }) {
                     background: "#141410",
                   }}
                 >
-                  <img
-                    src="/design/variety-akbari.jpg"
+                  <SiteImg
+                    name="variety-akbari"
                     alt="پسته با پوست اکبری"
                     style={css(v.vImg0)}
                   />
-                  <img
-                    src="/design/variety-ahmad-aghaei.jpg"
+                  <SiteImg
+                    name="variety-ahmad-aghaei"
                     alt="پسته با پوست احمدآقایی"
                     style={css(v.vImg1)}
                   />
-                  <img
-                    src="/design/variety-kalleh-ghouchi.jpg"
+                  <SiteImg
+                    name="variety-kalleh-ghouchi"
                     alt="پسته با پوست کله‌قوچی"
                     style={css(v.vImg2)}
                   />
@@ -1964,9 +1965,9 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
+                  <SiteImg
                     className="zi"
-                    src="/design/orchard-hill.jpg"
+                    name="orchard-hill"
                     alt="باغ پسته در دامنه‌ی تپه‌های سنگی"
                     style={{
                       display: "block",
@@ -2018,9 +2019,9 @@ export function HomeView({ v }: { v: any }) {
                     background: "#D5DEC2",
                   }}
                 >
-                  <img
+                  <SiteImg
                     className="zi"
-                    src="/design/pistachio-cluster.jpg"
+                    name="pistachio-cluster"
                     alt="خوشه‌های پسته‌ی رسیده روی درخت"
                     style={{
                       display: "block",
@@ -2072,9 +2073,9 @@ export function HomeView({ v }: { v: any }) {
                     background: "#E5DCC7",
                   }}
                 >
-                  <img
+                  <SiteImg
                     className="zi"
-                    src="/design/pistachio-pour.jpg"
+                    name="pistachio-pour"
                     alt="ریختن پسته‌ی تازه روی تل محصول"
                     style={{
                       display: "block",
@@ -2360,369 +2361,69 @@ export function HomeView({ v }: { v: any }) {
             <div
               style={{ display: "flex", flexDirection: "column", gap: "12px" }}
             >
-              <details
-                className="faq rv"
-                open
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
+              {(v.faq ?? []).map((f: any, i: number) => (
+                <details
+                  key={f.key}
+                  className="faq rv"
+                  open={i === 0}
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
+                    borderRadius: "22px",
+                    background: "rgba(255,255,255,.4)",
+                    border: "1px solid #DCC9A6",
                   }}
                 >
-                  پسته‌های PESTIRO از کجا می‌آیند؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
+                  <summary
                     style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
                       display: "flex",
+                      justifyContent: "space-between",
                       alignItems: "center",
-                      justifyContent: "center",
+                      gap: "16px",
+                      padding: "22px 26px",
+                      fontSize: "17px",
+                      fontWeight: "700",
+                      minHeight: "44px",
                     }}
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
+                    {f.q}
+                    <span
+                      className="chev"
+                      aria-hidden="true"
+                      style={{
+                        flex: "0 0 auto",
+                        width: "36px",
+                        height: "36px",
+                        borderRadius: "50%",
+                        border: "1px solid #B99756",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
                     >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  از باغ‌های خانوادگی امیری در منطقه قم. زمین‌ها حدود ۵۰ سال در
-                  خانواده بوده‌اند و امروز حدود ۱۰۰ هکتار از آن‌ها زیر کشت پسته
-                  است.
-                </div>
-              </details>
-              <details
-                className="faq rv"
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
-                  }}
-                >
-                  چه رقم‌ها و وزن‌هایی عرضه می‌شود؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#8A6E35"
+                        strokeWidth="2"
+                      >
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div
+                    className="ans"
                     style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
+                      padding: "0 26px 24px",
+                      fontSize: "15px",
+                      lineHeight: "2",
+                      color: "#4F5840",
                     }}
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  در حال حاضر پسته با پوست در سه رقم اکبری، احمدآقایی و
-                  کله‌قوچی، در وزن‌های ۲۵۰، ۵۰۰ و ۱۰۰۰ گرم عرضه می‌شود.
-                </div>
-              </details>
-              <details
-                className="faq rv"
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
-                  }}
-                >
-                  فرآوری محصول کجا انجام می‌شود؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
-                    style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  پس از برداشت و تفکیک رقم در باغ، شست‌وشو، جداسازی و فرآوری
-                  محصول در مجموعه همکار انجام می‌شود.
-                </div>
-              </details>
-              <details
-                className="faq rv"
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
-                  }}
-                >
-                  آیا محصول گواهی ارگانیک دارد؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
-                    style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  ادعای گواهی ارگانیک نداریم. طبق روش تولید اعلام‌شده، در باغ از
-                  کود و سم شیمیایی استفاده نمی‌شود.
-                </div>
-              </details>
-              <details
-                className="faq rv"
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
-                  }}
-                >
-                  سفارشم را چطور پیگیری کنم؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
-                    style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  پس از ثبت سفارش، وضعیت آن را از بخش پیگیری سفارش در حساب
-                  کاربری خود ببینید.
-                </div>
-              </details>
-              <details
-                className="faq rv"
-                style={{
-                  borderRadius: "22px",
-                  background: "rgba(255,255,255,.4)",
-                  border: "1px solid #DCC9A6",
-                }}
-              >
-                <summary
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "16px",
-                    padding: "22px 26px",
-                    fontSize: "17px",
-                    fontWeight: "700",
-                    minHeight: "44px",
-                  }}
-                >
-                  برای خرید عمده چه کنم؟
-                  <span
-                    className="chev"
-                    aria-hidden="true"
-                    style={{
-                      flex: "0 0 auto",
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "50%",
-                      border: "1px solid #B99756",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#8A6E35"
-                      strokeWidth="2"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <div
-                  className="ans"
-                  style={{
-                    padding: "0 26px 24px",
-                    fontSize: "15px",
-                    lineHeight: "2",
-                    color: "#4F5840",
-                  }}
-                >
-                  فرم درخواست همکاری را پر کنید تا تیم فروش شرایط را بررسی کند و
-                  با شما تماس بگیرد. قیمت عمده در سایت به‌صورت عمومی نمایش داده
-                  نمی‌شود.
-                </div>
-              </details>
+                    {f.a}
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -2955,8 +2656,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/orchard-hill.jpg"
+                <SiteImg
+                  name="orchard-hill"
                   alt="باغ پسته در دامنه‌ی تپه‌های سنگی"
                   style={{
                     width: "100%",
@@ -2977,8 +2678,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-akbari.jpg"
+                <SiteImg
+                  name="variety-akbari"
                   alt="پسته با پوست اکبری"
                   style={{
                     width: "100%",
@@ -2999,8 +2700,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/pistachio-cluster.jpg"
+                <SiteImg
+                  name="pistachio-cluster"
                   alt="خوشه‌های پسته‌ی رسیده روی درخت"
                   style={{
                     width: "100%",
@@ -3021,8 +2722,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-ahmad-aghaei.jpg"
+                <SiteImg
+                  name="variety-ahmad-aghaei"
                   alt="پسته با پوست احمدآقایی"
                   style={{
                     width: "100%",
@@ -3043,8 +2744,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/orchard-rows.jpg"
+                <SiteImg
+                  name="orchard-rows"
                   alt="ردیف درختان باغ پسته زیر آفتاب"
                   style={{
                     width: "100%",
@@ -3065,8 +2766,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-kalleh-ghouchi.jpg"
+                <SiteImg
+                  name="variety-kalleh-ghouchi"
                   alt="پسته با پوست کله‌قوچی"
                   style={{
                     width: "100%",
@@ -3087,8 +2788,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/pistachio-pour.jpg"
+                <SiteImg
+                  name="pistachio-pour"
                   alt="ریختن پسته‌ی تازه روی تل محصول"
                   style={{
                     width: "100%",
@@ -3109,8 +2810,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/nut-macro.jpg"
+                <SiteImg
+                  name="nut-macro"
                   alt="یک دانه پسته خندان روی زمینه تیره"
                   style={{
                     width: "100%",
@@ -3132,8 +2833,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/orchard-hill.jpg"
+                  <SiteImg
+                    name="orchard-hill"
                     alt=""
                     style={{
                       width: "100%",
@@ -3154,8 +2855,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-akbari.jpg"
+                  <SiteImg
+                    name="variety-akbari"
                     alt=""
                     style={{
                       width: "100%",
@@ -3176,8 +2877,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/pistachio-cluster.jpg"
+                  <SiteImg
+                    name="pistachio-cluster"
                     alt=""
                     style={{
                       width: "100%",
@@ -3198,8 +2899,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-ahmad-aghaei.jpg"
+                  <SiteImg
+                    name="variety-ahmad-aghaei"
                     alt=""
                     style={{
                       width: "100%",
@@ -3220,8 +2921,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/orchard-rows.jpg"
+                  <SiteImg
+                    name="orchard-rows"
                     alt=""
                     style={{
                       width: "100%",
@@ -3242,8 +2943,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-kalleh-ghouchi.jpg"
+                  <SiteImg
+                    name="variety-kalleh-ghouchi"
                     alt=""
                     style={{
                       width: "100%",
@@ -3264,8 +2965,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/pistachio-pour.jpg"
+                  <SiteImg
+                    name="pistachio-pour"
                     alt=""
                     style={{
                       width: "100%",
@@ -3286,8 +2987,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/nut-macro.jpg"
+                  <SiteImg
+                    name="nut-macro"
                     alt=""
                     style={{
                       width: "100%",
@@ -3314,8 +3015,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/orchard-rows.jpg"
+                <SiteImg
+                  name="orchard-rows"
                   alt=""
                   style={{
                     width: "100%",
@@ -3336,8 +3037,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-kalleh-ghouchi.jpg"
+                <SiteImg
+                  name="variety-kalleh-ghouchi"
                   alt=""
                   style={{
                     width: "100%",
@@ -3358,8 +3059,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/pistachio-pour.jpg"
+                <SiteImg
+                  name="pistachio-pour"
                   alt=""
                   style={{
                     width: "100%",
@@ -3380,8 +3081,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/nut-macro.jpg"
+                <SiteImg
+                  name="nut-macro"
                   alt=""
                   style={{
                     width: "100%",
@@ -3402,8 +3103,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/orchard-hill.jpg"
+                <SiteImg
+                  name="orchard-hill"
                   alt=""
                   style={{
                     width: "100%",
@@ -3424,8 +3125,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-akbari.jpg"
+                <SiteImg
+                  name="variety-akbari"
                   alt=""
                   style={{
                     width: "100%",
@@ -3446,8 +3147,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/pistachio-cluster.jpg"
+                <SiteImg
+                  name="pistachio-cluster"
                   alt=""
                   style={{
                     width: "100%",
@@ -3468,8 +3169,8 @@ export function HomeView({ v }: { v: any }) {
                   background: "#DDE4CC",
                 }}
               >
-                <img
-                  src="/design/variety-ahmad-aghaei.jpg"
+                <SiteImg
+                  name="variety-ahmad-aghaei"
                   alt=""
                   style={{
                     width: "100%",
@@ -3491,8 +3192,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/orchard-rows.jpg"
+                  <SiteImg
+                    name="orchard-rows"
                     alt=""
                     style={{
                       width: "100%",
@@ -3513,8 +3214,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-kalleh-ghouchi.jpg"
+                  <SiteImg
+                    name="variety-kalleh-ghouchi"
                     alt=""
                     style={{
                       width: "100%",
@@ -3535,8 +3236,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/pistachio-pour.jpg"
+                  <SiteImg
+                    name="pistachio-pour"
                     alt=""
                     style={{
                       width: "100%",
@@ -3557,8 +3258,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/nut-macro.jpg"
+                  <SiteImg
+                    name="nut-macro"
                     alt=""
                     style={{
                       width: "100%",
@@ -3579,8 +3280,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/orchard-hill.jpg"
+                  <SiteImg
+                    name="orchard-hill"
                     alt=""
                     style={{
                       width: "100%",
@@ -3601,8 +3302,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-akbari.jpg"
+                  <SiteImg
+                    name="variety-akbari"
                     alt=""
                     style={{
                       width: "100%",
@@ -3623,8 +3324,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/pistachio-cluster.jpg"
+                  <SiteImg
+                    name="pistachio-cluster"
                     alt=""
                     style={{
                       width: "100%",
@@ -3645,8 +3346,8 @@ export function HomeView({ v }: { v: any }) {
                     background: "#DDE4CC",
                   }}
                 >
-                  <img
-                    src="/design/variety-ahmad-aghaei.jpg"
+                  <SiteImg
+                    name="variety-ahmad-aghaei"
                     alt=""
                     style={{
                       width: "100%",

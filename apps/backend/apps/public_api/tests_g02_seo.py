@@ -130,6 +130,25 @@ class SitemapAndPageViewTests(APITestCase):
         )
 
 
+class TorobFeedTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_one_item_per_variant_with_store_price_and_stock(self):
+        product, v1 = _product("torob-1", stock=3, price=20_000_000)
+        v2 = ProductVariant.objects.create(product=product, sku="torob-1-2", final_price=25_000_000)
+        Inventory.objects.create(variant=v2)
+        feed = self.client.get("/feeds/torob").json()
+        by_sku = {p["page_unique"]: p for p in feed["products"]}
+        self.assertEqual(set(by_sku), {"torob-1-1", "torob-1-2"})
+        a, b = by_sku["torob-1-1"], by_sku["torob-1-2"]
+        self.assertEqual((a["availability"], a["current_price"]), ("instock", 20_000_000))
+        self.assertEqual((b["availability"], b["current_price"]), ("outofstock", 0))
+        self.assertTrue(a["page_url"].endswith(f"/products/torob-1?v={v1.pk}"))
+        self.assertIn("استوک", a["title"])
+        self.assertEqual(a["product_group_id"], b["product_group_id"])
+
+
 class HttpCacheTests(APITestCase):
     def test_etag_304_for_anonymous_public_get_and_private_otherwise(self):
         first = self.client.get("/api/v1/blog")

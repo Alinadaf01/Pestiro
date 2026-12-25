@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/containers/LegalPage";
-import { LEGAL_DOCS } from "@/lib/static-content";
+import { getLegalDocuments } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "قوانین و شرایط",
@@ -12,7 +12,12 @@ export default async function Page({
 }: {
   searchParams: Promise<{ tab?: string }>;
 }) {
-  const { tab } = await searchParams;
-  const i = LEGAL_DOCS.findIndex((d) => d.key === tab);
-  return <LegalPage key={tab ?? "terms"} initialTab={i < 0 ? 0 : i} />;
+  const [{ tab }, docs] = await Promise.all([
+    searchParams,
+    getLegalDocuments(),
+  ]);
+  const i = docs.findIndex((d) => d.key === tab);
+  return (
+    <LegalPage key={tab ?? "terms"} docs={docs} initialTab={i < 0 ? 0 : i} />
+  );
 }

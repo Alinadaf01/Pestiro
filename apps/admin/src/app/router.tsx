@@ -29,6 +29,8 @@ import RolesPage from "@/pages/RolesPage";
 import ActivityLogPage from "@/pages/ActivityLogPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import WholesalePage from "@/pages/WholesalePage";
+import AccountingPage from "@/pages/AccountingPage";
+import TorobPage from "@/pages/TorobPage";
 import CampaignsPage from "@/pages/CampaignsPage";
 import MarketingPage from "@/pages/MarketingPage";
 import BasalamPage from "@/pages/BasalamPage";
@@ -61,6 +63,8 @@ export const router = createBrowserRouter([
           { path: "messages", element: <MessagesPage /> },
           { path: "messages/:id", element: <MessageDetailPage /> },
           { path: "wholesale", element: <WholesalePage /> },
+          { path: "accounting", element: <AccountingPage /> },
+          { path: "torob", element: <TorobPage /> },
           { path: "reports", element: <ReportsPage /> },
           { path: "settings", element: <SettingsPage /> },
           { path: "reviews", element: <ReviewsPage /> },

@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteImg } from "@/components/shell/SiteImg";
 import { css, slot } from "@/lib/css";
 
 export function LoginView({ v }: { v: any }) {
@@ -563,9 +564,9 @@ export function LoginView({ v }: { v: any }) {
                 justifyContent: "flex-end",
               }}
             >
-              <img
+              <SiteImg
                 className="kb"
-                src="/design/orchard-rows.jpg"
+                name="orchard-rows"
                 alt=""
                 style={{
                   position: "absolute",

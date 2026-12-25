@@ -275,6 +275,11 @@ export default function ProductFormPage() {
               onChange={(v) => set("isVisibleInCategory", v)}
               label="نمایش در دسته"
             />
+            <Switch
+              checked={form.isPresale}
+              onChange={(v) => set("isPresale", v)}
+              label="پیش‌فروش (ارسال پس از برداشت یا آماده‌سازی)"
+            />
           </div>
           <Field label="توضیح کوتاه" htmlFor="p-short" hint="حداکثر ۱۶۰ نویسه.">
             <Input

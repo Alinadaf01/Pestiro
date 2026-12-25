@@ -6,12 +6,20 @@ import { useDC } from "@/hooks/useDC";
 import { addLabelFor, useAddToCart } from "@/hooks/useAddToCart";
 import { useSiteInfo } from "@/components/shell/SiteInfoProvider";
 import { siteLinks } from "@/lib/site-links";
+import type { FaqItem } from "@pestiro/contracts";
 import { fa, type Variety } from "@/lib/pestiro";
+import { richPh } from "@/lib/css";
 
 const TINW = ["170px", "200px", "230px"];
 const CARD_TIN = ["44px", "52px", "60px"];
 
-export function HomePage({ varieties }: { varieties: Variety[] }) {
+export function HomePage({
+  varieties,
+  faq = [],
+}: {
+  varieties: Variety[];
+  faq?: FaqItem[];
+}) {
   const [s, setState] = useDC({ v: 0, w: 1, f: -1 as number });
   const rail = useRef<HTMLDivElement | null>(null);
   const { info } = useSiteInfo();
@@ -91,6 +99,9 @@ export function HomePage({ varieties }: { varieties: Variety[] }) {
 
   const v = {
     links,
+    faq: (faq.some((f) => f.onHome) ? faq.filter((f) => f.onHome) : faq)
+      .slice(0, 6)
+      .map((f) => ({ key: f.id, q: f.question, a: richPh(f.answer) })),
     slots: { قیمت: curW?.priceFa, "@pestiro": links.instagramHandle },
     cur: cur ? { fa: cur.fa, en: cur.en } : { fa: "", en: "" },
     vImg0: im(s.v === 0),

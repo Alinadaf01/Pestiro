@@ -28,6 +28,9 @@ class SiteSettings(models.Model):
     # این‌ها دوباره ساخته نشدند، فقط کد پستی که واقعاً جا افتاده بود اضافه شد.
     postal_code = models.CharField(max_length=10, blank=True, help_text="کد پستی ۱۰ رقمی برای فاکتور/کارت گارانتی")
     business_hours = models.JSONField(default=list, help_text="[{day, time}, ...]")
+    # PESTIRO — تصاویر قابل تنظیم صفحه‌های فروشگاه: {«کلید جایگاه»: «آدرس تصویر»}.
+    # جایگاه خالی = تصویر پیش‌فرض طراحی (apps/web/public/design/<کلید>.jpg).
+    site_images = models.JSONField(default=dict, blank=True)
 
     # E-03 §۳ — مهلت تست/شروع گارانتی، از تاریخ DELIVERED (docs/QUESTIONS.md).
     test_period_days = models.PositiveIntegerField(default=7, help_text="storeFacts.policies.returnDays پیش‌فرض")

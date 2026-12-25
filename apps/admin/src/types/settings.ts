@@ -17,6 +17,8 @@ export interface AdminSiteSettings {
   email: string;
   addresses: SiteAddress[];
   businessHours: BusinessHour[];
+  /** PESTIRO — storefront image slots, keyed by the design file name. */
+  siteImages: Record<string, string>;
   instagramUrl: string;
   telegramUrl: string;
   whatsappUrl: string;

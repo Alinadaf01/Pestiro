@@ -8,16 +8,17 @@ import { TrackTimeline } from "@/components/order/TrackTimeline";
 import { trackOrder } from "@/lib/track-api";
 import { field, MOBILE_RE, normalizeMobile, toEnDigits } from "@/lib/forms";
 import { fa } from "@/lib/css";
+import { useSiteImage } from "@/components/shell/SiteImg";
 import { formatJalaliLong } from "@/lib/jalali";
 
-const imgFor = (name: string) =>
-  name.includes("احمد")
-    ? "/design/variety-ahmad-aghaei.jpg"
-    : name.includes("کله")
-      ? "/design/variety-kalleh-ghouchi.jpg"
-      : "/design/variety-akbari.jpg";
-
 export function TrackOrderPage() {
+  const imgs = {
+    a: useSiteImage("variety-akbari"),
+    h: useSiteImage("variety-ahmad-aghaei"),
+    k: useSiteImage("variety-kalleh-ghouchi"),
+  };
+  const imgFor = (name: string) =>
+    name.includes("احمد") ? imgs.h : name.includes("کله") ? imgs.k : imgs.a;
   const root = useRef<HTMLDivElement>(null);
   const [order, setOrder] = useState<GuestOrder | null>(null);
   const [busy, setBusy] = useState(false);

@@ -196,8 +196,8 @@ function AboutEditor() {
         label="خط زمانی"
         rows={draft.timeline}
         fields={[
-          { key: "year", label: "سال" },
-          { key: "note", label: "رویداد", wide: true },
+          { key: "year", label: "زمان (مثلاً امروز)" },
+          { key: "note", label: "رویداد — «عنوان — توضیح»", wide: true },
         ]}
         onChange={(v) => set("timeline", v)}
       />
@@ -375,9 +375,9 @@ function FaqEditor() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="m-0 text-xs leading-6 text-slate-400">
-          در صفحه‌ی «قوانین و سوالات»، پشتیبانی و جستجوی فروشگاه به همین ترتیب
-          نمایش داده می‌شوند. {HOME_LIMIT} سوال اولِ تیک‌خورده در صفحه‌ی اصلی
-          می‌آیند (الان {onHome}).
+          در صفحه‌ی «پرسش‌های متداول» فروشگاه به همین ترتیب نمایش داده می‌شوند.{" "}
+          {HOME_LIMIT} سوال اولِ تیک‌خورده در صفحه‌ی اصلی می‌آیند (الان {onHome}
+          ).
         </p>
         <Button
           type="button"
@@ -386,7 +386,7 @@ function FaqEditor() {
           onClick={() =>
             setItems((rows) => [
               ...rows,
-              { question: "", answer: "", showOnHome: false },
+              { question: "", answer: "", category: "", showOnHome: false },
             ])
           }
         >
@@ -454,6 +454,16 @@ function FaqEditor() {
               onChange={(e) => update(i, { answer: e.target.value })}
             />
           </Field>
+          <Field label="دسته (برای فیلتر صفحه‌ی سوالات)" htmlFor={`faq-c-${i}`}>
+            <Input
+              id={`faq-c-${i}`}
+              maxLength={60}
+              list="faq-categories"
+              placeholder="مثلاً: ارسال و پیگیری"
+              value={row.category}
+              onChange={(e) => update(i, { category: e.target.value })}
+            />
+          </Field>
           <Switch
             checked={row.showOnHome}
             onChange={(v) => update(i, { showOnHome: v })}
@@ -461,6 +471,11 @@ function FaqEditor() {
           />
         </div>
       ))}
+      <datalist id="faq-categories">
+        {[...new Set(items.map((r) => r.category).filter(Boolean))].map((c) => (
+          <option key={c} value={c} />
+        ))}
+      </datalist>
       {items.length === 0 && (
         <p className="m-0 text-xs text-slate-500">
           خالی — بخش سوالات متداول در فروشگاه نمایش داده نمی‌شود.

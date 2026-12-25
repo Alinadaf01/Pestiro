@@ -226,7 +226,7 @@ class FaqView(PublicAPIView):
         from apps.content.models import FaqItem
 
         items = [
-            {"id": str(f.pk), "question": f.question, "answer": f.answer, "onHome": f.show_on_home}
+            {"id": str(f.pk), "question": f.question, "answer": f.answer, "category": f.category, "onHome": f.show_on_home}
             for f in FaqItem.objects.all()
         ]
         return Response(success_response(items, request.request_id))
@@ -428,6 +428,12 @@ class SiteInfoView(PublicAPIView):
                     "youtube": s.youtube_url,
                 }.items()
                 if url
+            },
+            # کلیدها عیناً همان نام فایل‌های طراحی‌اند؛ تبدیل camelCase نباید رویشان اثر کند.
+            "images": {
+                str(k): str(v).strip()
+                for k, v in (s.site_images or {}).items()
+                if isinstance(v, str) and v.strip()
             },
             "trustBadge": {
                 "imageUrl": trust_image,

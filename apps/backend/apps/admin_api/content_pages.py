@@ -96,6 +96,7 @@ class AdminLegalDocumentDetailView(AdminActivityLogMixin, RetrieveUpdateAPIView)
 class FaqItemSerializer(serializers.Serializer):
     question = serializers.CharField(max_length=300, trim_whitespace=True)
     answer = serializers.CharField(max_length=4000, trim_whitespace=True)
+    category = serializers.CharField(max_length=60, trim_whitespace=True, required=False, allow_blank=True, default="")
     show_on_home = serializers.BooleanField(default=False)
 
 
@@ -129,9 +130,9 @@ class AdminFaqView(APIView):
             user=request.user, action="faq_update", model_name="FaqItem", object_id="all",
             changes={"count": len(serializer.validated_data["items"])},
         )
-        revalidate_storefront("/", "/legal", "/support", "/search")
+        revalidate_storefront("/", "/faq", "/legal", "/search")
         return self.get(request)
 
 
 def _faq_payload(item: FaqItem) -> dict:
-    return {"id": str(item.pk), "question": item.question, "answer": item.answer, "show_on_home": item.show_on_home}
+    return {"id": str(item.pk), "question": item.question, "answer": item.answer, "category": item.category, "show_on_home": item.show_on_home}

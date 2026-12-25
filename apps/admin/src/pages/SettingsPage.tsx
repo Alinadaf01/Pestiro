@@ -5,9 +5,11 @@ import { SiteInfoTab } from "@/pages/settings/SiteInfoTab";
 import { ApiCredentialsTab } from "@/pages/settings/ApiCredentialsTab";
 import { ShippingMethodsTab } from "@/pages/settings/ShippingMethodsTab";
 import { SmsTab } from "@/pages/settings/SmsTab";
+import { SiteImagesTab } from "@/pages/settings/SiteImagesTab";
 
 const TABS = [
   { key: "site", label: "اطلاعات سایت" },
+  { key: "images", label: "تصاویر سایت" },
   { key: "credentials", label: "کلیدهای API" },
   { key: "shipping", label: "روش‌های ارسال" },
   { key: "sms", label: "پیامک" },
@@ -47,6 +49,7 @@ export default function SettingsPage() {
       </div>
 
       {tab === "site" && <SiteInfoTab />}
+      {tab === "images" && <SiteImagesTab />}
       {tab === "credentials" && <ApiCredentialsTab />}
       {tab === "shipping" && <ShippingMethodsTab />}
       {tab === "sms" && <SmsTab />}

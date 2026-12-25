@@ -4,6 +4,7 @@ import { ProductView } from "@/views/ProductView";
 import { useDC } from "@/hooks/useDC";
 import { addLabelFor, useAddToCart } from "@/hooks/useAddToCart";
 import { fa, type Variety } from "@/lib/pestiro";
+import { useSiteImage } from "@/components/shell/SiteImg";
 
 const TW = ["170px", "200px", "230px"];
 const MINI = ["16px", "19px", "22px"];
@@ -19,11 +20,21 @@ export function ProductPage({
   const cart = useAddToCart();
   const w = variety.weights[s.w] ?? variety.weights[0];
 
-  const gal = [
+  const cluster = useSiteImage("pistachio-cluster");
+  const orchard = useSiteImage("orchard-hill");
+  // The design's gallery has four fixed layers: the product's photo (from the admin), the packaging,
+  // and two brand photos the admin sets under Settings → Site images (the product's second photo wins).
+  const gal: { label: string; src?: string; tin?: boolean }[] = [
     { label: "عکس محصول", src: variety.img },
     { label: "بسته‌بندی", tin: true },
-    { label: "خوشه‌های پسته", src: "/design/pistachio-cluster.jpg" },
-    { label: "باغ PESTIRO", src: "/design/orchard-hill.jpg" },
+    {
+      label: variety.more[0] ? "عکس دوم محصول" : "خوشه‌های پسته",
+      src: variety.more[0]?.src ?? cluster,
+    },
+    {
+      label: variety.more[1] ? "عکس سوم محصول" : "باغ PESTIRO",
+      src: variety.more[1]?.src ?? orchard,
+    },
   ];
   const layer = (on: boolean) =>
     "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,transform 1.4s cubic-bezier(.22,1,.36,1);" +

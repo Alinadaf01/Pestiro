@@ -49,6 +49,9 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.public_api",
     "apps.basalam",
+    "apps.torob",
+    "apps.emalls",
+    "apps.accounting",
     "apps.wholesale",
 ]
 

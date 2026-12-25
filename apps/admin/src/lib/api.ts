@@ -13,6 +13,8 @@ import type {
 import type { AdminLoginResponse } from "@/types/adminAuth";
 import type { PaginatedResponse } from "@/types/api";
 import type { AdminWholesaleRequest, WholesaleStatus } from "@/types/wholesale";
+import type { MonthlyProfitRow } from "@/types/accounting";
+import type { TorobStatus, TorobValidation } from "@/types/torob";
 import type { AdminOrder } from "@/types/order";
 import type {
   AdminSiteSettings,
@@ -1362,4 +1364,47 @@ export async function updateWholesaleRequest(
     body: JSON.stringify(data),
   });
   return parseOrThrow(res, "ذخیره‌ی درخواست ناموفق بود.");
+}
+
+// ---------------------------------------------------------------------------
+// Accounting (toman only) and Torob
+// ---------------------------------------------------------------------------
+
+export async function getMonthlyProfitReport(): Promise<{
+  months: MonthlyProfitRow[];
+}> {
+  return parseOrThrow(
+    await authorizedFetch("/accounting/monthly-report/"),
+    "دریافت گزارش ماهانه ناموفق بود.",
+  );
+}
+
+/** بهای تمام‌شده‌ی یک قلم سفارش (تومانی) برای محاسبه‌ی سود. */
+export async function setOrderItemCost(
+  orderId: string,
+  itemId: number,
+  body: { currency: "TOMAN"; costToman?: number; supplierNote?: string },
+): Promise<AdminOrder> {
+  const res = await authorizedFetch(
+    `/orders/${orderId}/items/${itemId}/cost/`,
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    },
+  );
+  return parseOrThrow(res, "ثبت بهای تمام‌شده ناموفق بود.");
+}
+
+export async function getTorobStatus(): Promise<TorobStatus> {
+  return parseOrThrow(
+    await authorizedFetch("/torob/status/"),
+    "دریافت وضعیت ترب ناموفق بود.",
+  );
+}
+
+export async function validateTorobFeed(): Promise<TorobValidation> {
+  return parseOrThrow(
+    await authorizedFetch("/torob/validate/", { method: "POST" }),
+    "اعتبارسنجی فید ترب ناموفق بود.",
+  );
 }

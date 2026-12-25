@@ -24,6 +24,7 @@ import {
   reviewReceipt,
   saveOrderSerials,
   searchOrderVariants,
+  setOrderItemCost,
   updateOrderAddress,
   type OrderDocumentKind,
   type OrderVariantSearchRow,
@@ -1091,6 +1092,129 @@ function AddItemPanel({
 /** درخواست مدیر (اصلاح حسابداری) — این قلم یا کالای تومانی (همکار داخلی،
  * سود تومانی وارد گزارش ماهانه می‌شود) است یا کالای دلاری (دبی، سود هرگز
  * تومانی گزارش نمی‌شود — سه عدد دستی، سیستم بین سه کیف پول دلاری می‌پاشد). */
+function ItemCostPanel({
+  order,
+  item,
+  colSpan,
+  onDone,
+}: {
+  order: AdminOrder;
+  item: OrderItem;
+  colSpan: number;
+  onDone: () => void;
+}) {
+  return (
+    <tr>
+      <td colSpan={colSpan} className="bg-ink-800/40 px-6 py-4">
+        <div className="flex flex-col gap-3">
+          <p className="m-0 text-xs text-slate-400">
+            بهای تمام‌شده‌ی «{item.productName}» — برای محاسبه‌ی سود این قلم در
+            حسابداری.
+          </p>
+          <ItemTomanCostForm order={order} item={item} onDone={onDone} />
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+/** کالای تومانی — خرید و فروش هر دو تومانی، سود مستقیم وارد گزارش ماهانه. */
+function ItemTomanCostForm({
+  order,
+  item,
+  onDone,
+}: {
+  order: AdminOrder;
+  item: OrderItem;
+  onDone: () => void;
+}) {
+  const toast = useToast();
+  const invalidate = useInvalidateOrder(order.id);
+  const existing = item.cost;
+  const [costToman, setCostToman] = useState(
+    existing?.currency === "TOMAN" && existing.costToman != null
+      ? String(existing.costToman)
+      : "",
+  );
+  const [supplierNote, setSupplierNote] = useState(
+    existing?.supplierNote ?? "",
+  );
+
+  const mutation = useMutation({
+    mutationFn: () =>
+      setOrderItemCost(order.id, item.id, {
+        currency: "TOMAN",
+        costToman: Number(costToman),
+        supplierNote: supplierNote || undefined,
+      }),
+    onSuccess: () => {
+      invalidate();
+      toast.showSuccess("بهای تمام‌شده ثبت شد.");
+      onDone();
+    },
+    onError: (error: unknown) =>
+      toast.showError(
+        error instanceof Error
+          ? error.message
+          : "ثبت بهای تمام‌شده ناموفق بود.",
+      ),
+  });
+
+  const canSave = Number(costToman) > 0;
+  const previewTotalToman = Number(costToman) || 0;
+  const previewProfit = item.finalPrice - previewTotalToman;
+
+  return (
+    <>
+      <Input
+        type="number"
+        min={1}
+        dir="ltr"
+        placeholder="هزینه‌ی خرید (تومان)"
+        value={costToman}
+        onChange={(e) => setCostToman(e.target.value)}
+      />
+      <Input
+        placeholder="تأمین‌کننده — نام همکار داخلی (اختیاری)"
+        value={supplierNote}
+        onChange={(e) => setSupplierNote(e.target.value)}
+      />
+      {previewTotalToman > 0 && (
+        <div className="flex justify-between border-t border-white/[0.06] pt-2 text-xs">
+          <span className="text-slate-400">
+            بهای تمام‌شده / سود تومانی پیش‌بینی‌شده
+          </span>
+          <span className="font-bold text-white">
+            {formatPrice(previewTotalToman)} /{" "}
+            <span
+              className={previewProfit >= 0 ? "text-success" : "text-danger"}
+            >
+              {formatPrice(previewProfit)}
+            </span>
+          </span>
+        </div>
+      )}
+      <div className="flex justify-end gap-2">
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={mutation.isPending}
+          onClick={onDone}
+        >
+          انصراف
+        </Button>
+        <Button
+          size="sm"
+          disabled={!canSave || mutation.isPending}
+          onClick={() => mutation.mutate()}
+        >
+          {mutation.isPending ? "در حال ذخیره…" : "ذخیره‌ی بهای تمام‌شده"}
+        </Button>
+      </div>
+    </>
+  );
+}
+
 function DiscountLinesSection({ order }: { order: AdminOrder }) {
   const toast = useToast();
   const invalidate = useInvalidateOrder(order.id);
@@ -1256,6 +1380,7 @@ export default function OrderDetailPage() {
     order ?? { id: id!, orderNumber: "", paidAt: null },
   );
   const [replacingItemId, setReplacingItemId] = useState<number | null>(null);
+  const [costItemId, setCostItemId] = useState<number | null>(null);
   const [addingItem, setAddingItem] = useState(false);
 
   if (isError)
@@ -1347,6 +1472,7 @@ export default function OrderDetailPage() {
                     : null,
                 ].filter(Boolean);
                 const replacing = replacingItemId === item.id;
+                const costEditing = costItemId === item.id;
                 return (
                   <Fragment key={item.id}>
                     <tr>
@@ -1396,6 +1522,15 @@ export default function OrderDetailPage() {
                               {replacing ? "بستن" : "تغییر محصول"}
                             </Button>
                           )}
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() =>
+                              setCostItemId(costEditing ? null : item.id)
+                            }
+                          >
+                            {costEditing ? "بستن" : "بهای تمام‌شده"}
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -1405,6 +1540,14 @@ export default function OrderDetailPage() {
                         item={item}
                         colSpan={7}
                         onDone={() => setReplacingItemId(null)}
+                      />
+                    )}
+                    {costEditing && (
+                      <ItemCostPanel
+                        order={order}
+                        item={item}
+                        colSpan={7}
+                        onDone={() => setCostItemId(null)}
                       />
                     )}
                   </Fragment>

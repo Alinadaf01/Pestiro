@@ -42,7 +42,7 @@ class AdminSiteSettingsSerializer(serializers.ModelSerializer):
         model = SiteSettings
         fields = [
             "business_name", "economic_code", "national_id",
-            "phone_display", "phone_href", "email", "addresses", "business_hours",
+            "phone_display", "phone_href", "email", "addresses", "business_hours", "site_images",
             "instagram_url", "telegram_url", "whatsapp_url", "linkedin_url", "youtube_url", "pinterest_url",
             "google_maps_embed", "latitude", "longitude",
             "trust_badge_label", "trust_badge_image", "trust_badge_image_url", "trust_badge_url",

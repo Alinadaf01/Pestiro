@@ -432,6 +432,7 @@ class FaqItem(models.Model):
 
     question = models.CharField(max_length=300)
     answer = models.TextField()
+    category = models.CharField(max_length=60, blank=True, help_text="دسته‌ی نمایش در صفحه‌ی سوالات (مثلاً «ارسال و پیگیری»)")
     show_on_home = models.BooleanField(default=False)
     sort_order = models.PositiveIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)

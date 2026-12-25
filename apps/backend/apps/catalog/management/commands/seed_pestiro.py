@@ -1,10 +1,12 @@
 """PESTIRO — کاتالوگ اولیه را idempotent seed می‌کند: سه رقم پسته با پوست
 (اکبری، احمدآقایی، کله‌قوچی) و برای هر کدام سه وزن ۲۵۰/۵۰۰/۱۰۰۰ گرم.
 
-منبع: fixtures/pestiro-catalog.json. قیمت‌ها عمداً صفرند: تا مدیر از پنل
-قیمت نگذارد، فروشگاه به‌جای قیمت برچسب «قیمت» (Placeholder) نشان می‌دهد و
-دکمه‌ی خرید غیرفعال است. هیچ عدد ساختگی‌ای seed نمی‌شود. موجودی اولیه‌ی ۱۰۰
-فقط برای دمو است و از پنل (موجودی) اصلاح می‌شود.
+منبع: fixtures/pestiro-catalog.json و fixtures/pestiro-content.json.
+قیمت‌ها و موجودی ۱۰۰ «نمونه»ی دمو هستند و مدیر از پنل اصلاحشان می‌کند.
+عکس‌ها (fixtures/media) عکس‌های رایگان Unsplash‌اند، نه عکس محصول خود
+پستیرو؛ در default_storage کپی می‌شوند تا از /media سرو شوند و مدیر از پنل
+عوضشان کند. محتوای قوانین/سوالات/درباره‌ما و تصاویر سایت فقط وقتی خالی‌اند
+پر می‌شوند؛ ویرایش مدیر با seed دوباره پاک نمی‌شود.
 """
 
 import json
@@ -30,7 +32,12 @@ from apps.content.models import HomepageBlock
 from apps.inventory.models import Inventory
 from apps.users.models import User
 
-FIXTURE_PATH = Path(settings.BASE_DIR) / "fixtures" / "pestiro-catalog.json"
+FIXTURE_DIR = Path(settings.BASE_DIR) / "fixtures"
+FIXTURE_PATH = FIXTURE_DIR / "pestiro-catalog.json"
+CONTENT_PATH = FIXTURE_DIR / "pestiro-content.json"
+MEDIA_DIR = FIXTURE_DIR / "media"
+MEDIA_PREFIX = "pestiro-seed"
+SITE_IMAGE_SLOTS = ["pistachio-cluster", "orchard-hill", "orchard-rows", "nut-macro", "pistachio-pour"]
 
 
 class Command(BaseCommand):
@@ -60,6 +67,9 @@ class Command(BaseCommand):
         blocks_count = self._seed_homepage_blocks(data["homepageBlocks"], defs_by_key)
         self._seed_superuser()
         self._seed_site_settings_from_env()
+        self._seed_site_images()
+        if CONTENT_PATH.exists():
+            self._seed_content(json.loads(CONTENT_PATH.read_text(encoding="utf-8")))
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -208,7 +218,7 @@ class Command(BaseCommand):
             for img in row["images"]:
                 ProductImage.objects.create(
                     product=product,
-                    url=img["url"],
+                    url=img.get("url") or self._media_url(img["file"]),
                     alt_text=img["altText"],
                     sort_order=img["sortOrder"],
                     is_primary=img["isPrimary"],
@@ -248,6 +258,69 @@ class Command(BaseCommand):
                 self._seed_product_specs(v["specifications"], defs_by_key, values_by_key_value, variant=variant)
 
         return products_count, variants_count
+
+    def _media_url(self, rel: str) -> str:
+        """فایل fixtures/media/<rel> را (اگر نبود) در default_storage می‌گذارد و
+        URL عمومی‌اش را برمی‌گرداند — روی دیسک /media/...، روی Blob/S3 آدرس همان."""
+        from django.core.files.base import ContentFile
+        from django.core.files.storage import default_storage
+
+        name = f"{MEDIA_PREFIX}/{rel}"
+        if not default_storage.exists(name):
+            name = default_storage.save(name, ContentFile((MEDIA_DIR / rel).read_bytes()))
+        return default_storage.url(name)
+
+    def _seed_site_images(self) -> None:
+        from apps.settings.models import SiteSettings
+
+        site_settings = SiteSettings.load()
+        images = dict(site_settings.site_images or {})
+        changed = False
+        for slot in SITE_IMAGE_SLOTS:
+            if not images.get(slot) and (MEDIA_DIR / "site" / f"{slot}.jpg").exists():
+                images[slot] = self._media_url(f"site/{slot}.jpg")
+                changed = True
+        for slug in ("akbari", "ahmad-aghaei", "kalleh-ghouchi"):
+            key = f"variety-{slug}"
+            if not images.get(key) and (MEDIA_DIR / "products" / f"{slug}-1.jpg").exists():
+                images[key] = self._media_url(f"products/{slug}-1.jpg")
+                changed = True
+        if changed:
+            site_settings.site_images = images
+            site_settings.save(update_fields=["site_images"])
+
+    def _seed_content(self, data: dict) -> None:
+        from apps.content.models import AboutPage, FaqItem, LegalDocument
+
+        for row in data.get("legal", []):
+            doc, _ = LegalDocument.objects.get_or_create(key=row["key"])
+            if not doc.body.strip():
+                doc.title = row["title"]
+                doc.body = row["body"]
+                doc.save()
+        if not FaqItem.objects.exists():
+            FaqItem.objects.bulk_create(
+                FaqItem(
+                    question=r["question"],
+                    answer=r["answer"],
+                    category=r.get("category", ""),
+                    show_on_home=r.get("showOnHome", False),
+                    sort_order=i,
+                )
+                for i, r in enumerate(data.get("faq", []))
+            )
+        about = AboutPage.load()
+        a = data.get("about") or {}
+        if a and not about.hero_title:
+            about.hero_title = a["heroTitle"]
+            about.hero_body = a.get("heroBody", "")
+            about.story_title = a["storyTitle"]
+            about.story_body = a["storyBody"]
+            about.timeline_title = a["timelineTitle"]
+            about.timeline = a["timeline"]
+            about.principles_title = a["principlesTitle"]
+            about.principles = a["principles"]
+            about.save()
 
     def _seed_homepage_blocks(self, rows: list[dict], defs_by_key: dict) -> int:
         # No natural key on HomepageBlock either — same replace-in-full

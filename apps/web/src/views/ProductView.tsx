@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteImg } from "@/components/shell/SiteImg";
 import { css, slot } from "@/lib/css";
 
 export function ProductView({ v }: { v: any }) {
@@ -193,12 +194,12 @@ export function ProductView({ v }: { v: any }) {
                     </div>
                   </div>
                   <img
-                    src="/design/pistachio-cluster.jpg"
+                    src={v.thumbs?.[2]?.src}
                     alt="خوشه‌های پسته‌ی رسیده روی درخت"
                     style={css(v.g2)}
                   />
                   <img
-                    src="/design/orchard-hill.jpg"
+                    src={v.thumbs?.[3]?.src}
                     alt="باغ پسته در دامنه‌ی تپه‌های سنگی"
                     style={css(v.g3)}
                   />
@@ -945,9 +946,9 @@ export function ProductView({ v }: { v: any }) {
                 background: "#141410",
               }}
             >
-              <img
+              <SiteImg
                 className="zi"
-                src="/design/pistachio-pour.jpg"
+                name="pistachio-pour"
                 alt="ریختن پسته‌ی تازه روی تل محصول"
                 style={{
                   width: "100%",
@@ -998,9 +999,9 @@ export function ProductView({ v }: { v: any }) {
             color: "#F8F7F1",
           }}
         >
-          <img
+          <SiteImg
             className="kb"
-            src="/design/orchard-rows.jpg"
+            name="orchard-rows"
             alt=""
             style={{
               position: "absolute",

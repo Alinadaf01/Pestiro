@@ -9,10 +9,11 @@ from .base import AdminApiTestMixin
 
 class FaqAdminTests(AdminApiTestMixin, APITestCase):
     def test_seeded_defaults_and_public_shape(self):
-        self.assertGreaterEqual(FaqItem.objects.count(), 4)
+        FaqItem.objects.create(question="سوال؟", answer="پاسخ", category="محصول", show_on_home=True)
         data = self.client.get("/api/v1/content/faq").data["data"]
-        self.assertEqual(len([f for f in data if f["onHome"]]), 4)
-        self.assertEqual(set(data[0]), {"id", "question", "answer", "onHome"})
+        self.assertEqual(len([f for f in data if f["onHome"]]), 1)
+        self.assertEqual(set(data[0]), {"id", "question", "answer", "category", "onHome"})
+        self.assertEqual(data[0]["category"], "محصول")
 
     def test_put_replaces_list_in_order(self):
         self.client.force_authenticate(user=self.make_staff())
@@ -27,6 +28,7 @@ class FaqAdminTests(AdminApiTestMixin, APITestCase):
         self.assertEqual([f["onHome"] for f in public], [False, True])
 
     def test_validation_and_permissions(self):
+        FaqItem.objects.bulk_create(FaqItem(question=f"س{i}؟", answer="پ", sort_order=i) for i in range(4))
         self.assertIn(self.client.put("/api/admin/pages/faq/", {"items": []}, format="json").status_code, (401, 403))
         self.client.force_authenticate(user=self.make_staff())
         bad = self.client.put("/api/admin/pages/faq/", {"items": [{"question": "", "answer": "x"}]}, format="json")

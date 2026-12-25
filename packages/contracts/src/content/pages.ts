@@ -104,17 +104,17 @@ export const FaqItemSchema = z.object({
   id: z.string(),
   question: z.string(),
   answer: z.string(),
+  category: z.string().optional(),
   onHome: z.boolean(),
 });
 export type FaqItem = z.infer<typeof FaqItemSchema>;
 export const FaqResponseSchema = successResponseSchema(z.array(FaqItemSchema));
 
 export const CONTACT_TOPICS = [
-  "پیش از خرید",
-  "سفارش و ارسال",
-  "گارانتی و خدمات",
-  "ارتقای رم و SSD",
-  "خرید سازمانی",
+  "پرسش درباره‌ی محصول",
+  "پیگیری سفارش",
+  "همکاری عمده",
+  "سایر",
 ] as const;
 export const ContactRequestSchema = z.object({
   name: z.string().min(2),
@@ -174,6 +174,8 @@ export const SiteInfoSchema = z.object({
     linkedin: z.string().optional(),
     youtube: z.string().optional(),
   }),
+  /** PESTIRO — تصاویر جایگاه‌های فروشگاه که مدیر از تنظیمات عوض کرده؛ کلید = نام فایل طراحی. */
+  images: z.record(z.string(), z.string()).optional(),
   trustBadge: z
     .object({
       imageUrl: z.string(),

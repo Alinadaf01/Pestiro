@@ -26,6 +26,7 @@ from .permissions import require_section
 # provider/gateway، ref_id->provider_ref. tax حذف شد (نه در Prisma، پیکربندی
 # نرخ مالیات هیچ‌وقت نبود).
 ORDER_PREFETCH = (
+    "items__cost",
     "items__units",
     "payments__receipts",
     "status_history",
@@ -57,6 +58,17 @@ class AdminOrderUnitSerializer(serializers.Serializer):
     test_period_days_override = serializers.IntegerField(allow_null=True)
 
 
+class AdminOrderItemCostSerializer(serializers.Serializer):
+    currency = serializers.CharField()
+    cost_usd = serializers.DecimalField(max_digits=10, decimal_places=2, allow_null=True)
+    shipping_cost_usd = serializers.DecimalField(max_digits=10, decimal_places=2, allow_null=True)
+    fx_rate_toman = serializers.IntegerField(allow_null=True)
+    cost_toman = serializers.IntegerField(allow_null=True)
+    total_cost_toman = serializers.IntegerField()
+    profit_toman = serializers.IntegerField()
+    supplier_note = serializers.CharField()
+
+
 class AdminOrderItemSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     units = AdminOrderUnitSerializer(many=True, read_only=True)
@@ -73,7 +85,11 @@ class AdminOrderItemSerializer(serializers.Serializer):
     battery_health_percent = serializers.IntegerField(allow_null=True)
     battery_cycle_count = serializers.IntegerField(allow_null=True)
     storage_health_percent = serializers.IntegerField(allow_null=True)
+    cost = serializers.SerializerMethodField()
 
+    def get_cost(self, obj) -> dict | None:
+        cost = getattr(obj, "cost", None)
+        return AdminOrderItemCostSerializer(cost).data if cost else None
 
 
 class AdminOrderReceiptSerializer(serializers.Serializer):
@@ -880,3 +896,58 @@ class AdminManualOrderCreateView(APIView):
         log_admin_action(user=request.user, action="create_manual_order", model_name="Order", object_id=order.pk)
         order = Order.objects.select_related("user", "shipment").prefetch_related(*ORDER_PREFETCH).get(pk=order.pk)
         return Response(AdminOrderSerializer(order).data, status=status.HTTP_201_CREATED)
+
+
+class AdminOrderItemCostView(APIView):
+    """درخواست مدیر — بهای تمام‌شده‌ی این قلم (دلاری از دبی یا تومانی از
+    همکار داخلی) برای محاسبه‌ی دقیق سود؛ مستقیم روی صفحه‌ی سفارش، سینک با
+    مدیریت فروش (apps.accounting.services.monthly_profit_report)."""
+
+    permission_classes = [require_section("orders", action="edit")]
+
+    def post(self, request, pk, item_id):
+        from decimal import Decimal, InvalidOperation
+
+        from apps.accounting import services as accounting_services
+        from apps.accounting.services import AccountingError
+
+        order = get_object_or_404(Order, pk=pk)
+        item = get_object_or_404(OrderItem, pk=item_id, order=order)
+        data = request.data
+        currency = str(data.get("currency", "") or "").upper()
+
+        def _decimal(key):
+            value = data.get(key)
+            if value in (None, ""):
+                return None
+            try:
+                return Decimal(str(value))
+            except InvalidOperation:
+                raise AccountingError(f"{key} نامعتبر است.") from None
+
+        def _int(key):
+            value = data.get(key)
+            if value in (None, ""):
+                return None
+            try:
+                return int(value)
+            except (TypeError, ValueError):
+                raise AccountingError(f"{key} نامعتبر است.") from None
+
+        try:
+            accounting_services.set_order_item_cost(
+                staff_user=request.user,
+                order_item=item,
+                currency=currency,
+                cost_usd=_decimal("cost_usd"),
+                shipping_cost_usd=_decimal("shipping_cost_usd"),
+                fx_rate_toman=_int("fx_rate_toman"),
+                cost_toman=_int("cost_toman"),
+                supplier_note=str(data.get("supplier_note", "") or ""),
+            )
+        except AccountingError as exc:
+            return Response({"detail": exc.message}, status=status.HTTP_400_BAD_REQUEST)
+
+        log_admin_action(user=request.user, action="set_order_item_cost", model_name="OrderItem", object_id=item.pk)
+        order = Order.objects.select_related("user", "shipment").prefetch_related(*ORDER_PREFETCH).get(pk=order.pk)
+        return Response(AdminOrderSerializer(order).data)

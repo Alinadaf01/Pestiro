@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteImg } from "@/components/shell/SiteImg";
 import { css, slot } from "@/lib/css";
 
 export function WholesaleView({ v }: { v: any }) {
@@ -26,9 +27,9 @@ export function WholesaleView({ v }: { v: any }) {
             color: "#F8F7F1",
           }}
         >
-          <img
+          <SiteImg
             className="kb"
-            src="/design/pistachio-pour.jpg"
+            name="pistachio-pour"
             alt=""
             style={{
               position: "absolute",
@@ -749,9 +750,9 @@ export function WholesaleView({ v }: { v: any }) {
                   background: "#141410",
                 }}
               >
-                <img
+                <SiteImg
                   className="zi"
-                  src="/design/pistachio-cluster.jpg"
+                  name="pistachio-cluster"
                   alt="خوشه‌های پسته‌ی رسیده روی درخت"
                   style={{
                     width: "100%",

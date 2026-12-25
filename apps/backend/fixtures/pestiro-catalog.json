@@ -127,10 +127,22 @@
       "priority": 100,
       "images": [
         {
-          "url": "/design/variety-akbari.jpg",
-          "altText": "پسته با پوست اکبری",
+          "file": "products/akbari-1.jpg",
+          "altText": "پسته اکبری — عکس نمونه",
           "sortOrder": 0,
           "isPrimary": true
+        },
+        {
+          "file": "products/akbari-2.jpg",
+          "altText": "پسته اکبری — عکس نمونه",
+          "sortOrder": 1,
+          "isPrimary": false
+        },
+        {
+          "file": "products/akbari-3.jpg",
+          "altText": "پسته اکبری — عکس نمونه",
+          "sortOrder": 2,
+          "isPrimary": false
         }
       ],
       "specifications": [
@@ -169,7 +181,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "480000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -195,7 +207,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "920000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -221,7 +233,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "1790000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -261,10 +273,22 @@
       "priority": 90,
       "images": [
         {
-          "url": "/design/variety-ahmad-aghaei.jpg",
-          "altText": "پسته با پوست احمدآقایی",
+          "file": "products/ahmad-aghaei-1.jpg",
+          "altText": "پسته احمدآقایی — عکس نمونه",
           "sortOrder": 0,
           "isPrimary": true
+        },
+        {
+          "file": "products/ahmad-aghaei-2.jpg",
+          "altText": "پسته احمدآقایی — عکس نمونه",
+          "sortOrder": 1,
+          "isPrimary": false
+        },
+        {
+          "file": "products/ahmad-aghaei-3.jpg",
+          "altText": "پسته احمدآقایی — عکس نمونه",
+          "sortOrder": 2,
+          "isPrimary": false
         }
       ],
       "specifications": [
@@ -303,7 +327,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "450000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -329,7 +353,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "860000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -355,7 +379,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "1680000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -395,10 +419,22 @@
       "priority": 80,
       "images": [
         {
-          "url": "/design/variety-kalleh-ghouchi.jpg",
-          "altText": "پسته با پوست کله‌قوچی",
+          "file": "products/kalleh-ghouchi-1.jpg",
+          "altText": "پسته کله‌قوچی — عکس نمونه",
           "sortOrder": 0,
           "isPrimary": true
+        },
+        {
+          "file": "products/kalleh-ghouchi-2.jpg",
+          "altText": "پسته کله‌قوچی — عکس نمونه",
+          "sortOrder": 1,
+          "isPrimary": false
+        },
+        {
+          "file": "products/kalleh-ghouchi-3.jpg",
+          "altText": "پسته کله‌قوچی — عکس نمونه",
+          "sortOrder": 2,
+          "isPrimary": false
         }
       ],
       "specifications": [
@@ -437,7 +473,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "420000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -463,7 +499,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "800000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {
@@ -489,7 +525,7 @@
           "profitType": null,
           "profitAmountToman": null,
           "profitPercentBasisPoints": null,
-          "finalPrice": "0",
+          "finalPrice": "1560000",
           "compareAtPrice": null,
           "isPreorder": false,
           "inventory": {

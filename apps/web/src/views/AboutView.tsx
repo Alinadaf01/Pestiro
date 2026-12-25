@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteImg } from "@/components/shell/SiteImg";
 import { css, slot } from "@/lib/css";
 
 export function AboutView({ v }: { v: any }) {
@@ -124,7 +125,12 @@ export function AboutView({ v }: { v: any }) {
                 animationDelay: ".1s",
               }}
             >
-              داستان PESTIRO؛ <span className="shine">ریشه‌دار در اصالت</span>
+              {v.heroTitle ?? (
+                <>
+                  داستان PESTIRO؛{" "}
+                  <span className="shine">ریشه‌دار در اصالت</span>
+                </>
+              )}
             </h1>
             <div
               className="up"
@@ -153,9 +159,9 @@ export function AboutView({ v }: { v: any }) {
                 background: "#141410",
               }}
             >
-              <img
+              <SiteImg
                 className="kb"
-                src="/design/orchard-hill.jpg"
+                name="orchard-hill"
                 alt="باغ پسته در دامنه‌ی تپه‌های سنگی"
                 style={{
                   position: "absolute",
@@ -203,7 +209,7 @@ export function AboutView({ v }: { v: any }) {
                   <path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
                   <circle cx="12" cy="9" r="2.5" />
                 </svg>
-                باغ‌های خانواده امیری · منطقه قم
+                {v.heroBody ?? "باغ‌های خانواده امیری · منطقه قم"}
               </div>
             </div>
           </div>
@@ -227,9 +233,13 @@ export function AboutView({ v }: { v: any }) {
                   fontWeight: "900",
                 }}
               >
-                از زمین‌هایی که نزدیک به{" "}
-                <span style={{ color: "#8A6E35" }}>نیم قرن</span> در خانواده
-                بوده‌اند
+                {v.storyTitle ?? (
+                  <>
+                    از زمین‌هایی که نزدیک به{" "}
+                    <span style={{ color: "#8A6E35" }}>نیم قرن</span> در خانواده
+                    بوده‌اند
+                  </>
+                )}
               </h2>
               <div
                 className="rv"
@@ -242,22 +252,18 @@ export function AboutView({ v }: { v: any }) {
                   color: "#4F5840",
                 }}
               >
-                <p style={{ margin: "0" }}>
-                  داستان ما از زمین‌هایی آغاز می‌شود که نزدیک به نیم قرن در
-                  خانواده امیری بوده‌اند. پیوندی قدیمی با زمین و طبیعت که حدود
-                  ۱۵ سال پیش با آغاز فعالیت تولیدی باغ پسته، مسیر تازه‌ای پیدا
-                  کرد.
-                </p>
-                <p style={{ margin: "0" }}>
-                  امروز حدود ۱۰۰ هکتار از زمین‌های خانوادگی به کشت پسته اختصاص
-                  یافته است. در این باغ سه رقم اکبری، احمدآقایی و کله‌قوچی پرورش
-                  داده می‌شوند و هر رقم هنگام برداشت به‌صورت جداگانه تفکیک
-                  می‌شود.
-                </p>
-                <p style={{ margin: "0", color: "#2B3122", fontWeight: "700" }}>
-                  ما در PESTIRO تلاش می‌کنیم این مسیر خانوادگی را با توجه به
-                  کیفیت، صداقت و احترام به طبیعت ادامه دهیم.
-                </p>
+                {(v.story ?? []).map((t: string, i: number, all: string[]) => (
+                  <p
+                    key={i}
+                    style={
+                      i === all.length - 1 && all.length > 1
+                        ? { margin: "0", color: "#2B3122", fontWeight: "700" }
+                        : { margin: "0" }
+                    }
+                  >
+                    {t}
+                  </p>
+                ))}
               </div>
             </div>
           </div>
@@ -486,7 +492,12 @@ export function AboutView({ v }: { v: any }) {
                   fontWeight: "900",
                 }}
               >
-                مسیر ما، <span style={{ color: "#8A6E35" }}>قدم به قدم</span>
+                {v.timelineTitle ?? (
+                  <>
+                    مسیر ما،{" "}
+                    <span style={{ color: "#8A6E35" }}>قدم به قدم</span>
+                  </>
+                )}
               </h2>
             </div>
             <ol
@@ -577,7 +588,7 @@ export function AboutView({ v }: { v: any }) {
                         color: "#8A6E35",
                       }}
                     >
-                      حدود ۵۰ سال پیش
+                      {v.tl?.[0]?.year ?? "حدود ۵۰ سال پیش"}
                     </span>
                     <h3
                       style={{
@@ -586,7 +597,7 @@ export function AboutView({ v }: { v: any }) {
                         fontWeight: "900",
                       }}
                     >
-                      زمین
+                      {v.tl?.[0]?.title ?? "زمین"}
                     </h3>
                     <p
                       style={{
@@ -596,8 +607,8 @@ export function AboutView({ v }: { v: any }) {
                         color: "#4F5840",
                       }}
                     >
-                      زمین‌هایی که پیوند خانواده امیری با طبیعت و سرزمین را شکل
-                      دادند.
+                      {v.tl?.[0]?.body ??
+                        "زمین‌هایی که پیوند خانواده امیری با طبیعت و سرزمین را شکل دادند."}
                     </p>
                   </div>
                   <div
@@ -608,9 +619,9 @@ export function AboutView({ v }: { v: any }) {
                       background: "#141410",
                     }}
                   >
-                    <img
+                    <SiteImg
                       className="zi"
-                      src="/design/orchard-hill.jpg"
+                      name="orchard-hill"
                       alt=""
                       style={{
                         width: "100%",
@@ -687,7 +698,7 @@ export function AboutView({ v }: { v: any }) {
                         color: "#8A6E35",
                       }}
                     >
-                      حدود ۱۵ سال پیش
+                      {v.tl?.[1]?.year ?? "حدود ۱۵ سال پیش"}
                     </span>
                     <h3
                       style={{
@@ -696,7 +707,7 @@ export function AboutView({ v }: { v: any }) {
                         fontWeight: "900",
                       }}
                     >
-                      آغاز باغ پسته
+                      {v.tl?.[1]?.title ?? "آغاز باغ پسته"}
                     </h3>
                     <p
                       style={{
@@ -706,8 +717,8 @@ export function AboutView({ v }: { v: any }) {
                         color: "#4F5840",
                       }}
                     >
-                      آغاز فعالیت تولیدی باغ پسته و اختصاص تدریجی بخش بزرگی از
-                      اراضی خانوادگی به کشت پسته.
+                      {v.tl?.[1]?.body ??
+                        "آغاز فعالیت تولیدی باغ پسته و اختصاص تدریجی بخش بزرگی از اراضی خانوادگی به کشت پسته."}
                     </p>
                   </div>
                   <div
@@ -718,9 +729,9 @@ export function AboutView({ v }: { v: any }) {
                       background: "#141410",
                     }}
                   >
-                    <img
+                    <SiteImg
                       className="zi"
-                      src="/design/pistachio-cluster.jpg"
+                      name="pistachio-cluster"
                       alt=""
                       style={{
                         width: "100%",
@@ -797,7 +808,7 @@ export function AboutView({ v }: { v: any }) {
                         color: "#8A6E35",
                       }}
                     >
-                      امروز
+                      {v.tl?.[2]?.year ?? "امروز"}
                     </span>
                     <h3
                       style={{
@@ -806,7 +817,7 @@ export function AboutView({ v }: { v: any }) {
                         fontWeight: "900",
                       }}
                     >
-                      ۱۰۰ هکتار و سه رقم
+                      {v.tl?.[2]?.title ?? "۱۰۰ هکتار و سه رقم"}
                     </h3>
                     <p
                       style={{
@@ -816,8 +827,8 @@ export function AboutView({ v }: { v: any }) {
                         color: "#4F5840",
                       }}
                     >
-                      پرورش اکبری، احمدآقایی و کله‌قوچی؛ هر رقم هنگام برداشت
-                      جداگانه تفکیک می‌شود.
+                      {v.tl?.[2]?.body ??
+                        "پرورش اکبری، احمدآقایی و کله‌قوچی؛ هر رقم هنگام برداشت جداگانه تفکیک می‌شود."}
                     </p>
                   </div>
                   <div
@@ -828,9 +839,9 @@ export function AboutView({ v }: { v: any }) {
                       background: "#141410",
                     }}
                   >
-                    <img
+                    <SiteImg
                       className="zi"
-                      src="/design/orchard-rows.jpg"
+                      name="orchard-rows"
                       alt=""
                       style={{
                         width: "100%",
@@ -907,7 +918,7 @@ export function AboutView({ v }: { v: any }) {
                         color: "#8A6E35",
                       }}
                     >
-                      PESTIRO
+                      {v.tl?.[3]?.year ?? "PESTIRO"}
                     </span>
                     <h3
                       style={{
@@ -916,7 +927,7 @@ export function AboutView({ v }: { v: any }) {
                         fontWeight: "900",
                       }}
                     >
-                      هویتی مستقل
+                      {v.tl?.[3]?.title ?? "هویتی مستقل"}
                     </h3>
                     <p
                       style={{
@@ -926,8 +937,8 @@ export function AboutView({ v }: { v: any }) {
                         color: "#4F5840",
                       }}
                     >
-                      ارائه‌ی حاصل این مسیر خانوادگی با هویتی مستقل و تجربه‌ی
-                      خریدی شایسته.
+                      {v.tl?.[3]?.body ??
+                        "ارائه‌ی حاصل این مسیر خانوادگی با هویتی مستقل و تجربه‌ی خریدی شایسته."}
                     </p>
                   </div>
                   <div
@@ -938,9 +949,9 @@ export function AboutView({ v }: { v: any }) {
                       background: "#141410",
                     }}
                   >
-                    <img
+                    <SiteImg
                       className="zi"
-                      src="/design/pistachio-pour.jpg"
+                      name="pistachio-pour"
                       alt=""
                       style={{
                         width: "100%",
@@ -964,9 +975,9 @@ export function AboutView({ v }: { v: any }) {
             color: "#F8F7F1",
           }}
         >
-          <img
+          <SiteImg
             className="kb"
-            src="/design/pistachio-cluster.jpg"
+            name="pistachio-cluster"
             alt=""
             style={{
               position: "absolute",
@@ -1024,7 +1035,7 @@ export function AboutView({ v }: { v: any }) {
                   fontWeight: "900",
                 }}
               >
-                آنچه به آن پایبندیم
+                {v.principlesTitle ?? "آنچه به آن پایبندیم"}
               </h2>
             </div>
             <div className="c3">
@@ -1084,7 +1095,7 @@ export function AboutView({ v }: { v: any }) {
                     color: "#D3D8C6",
                   }}
                 >
-                  اصالت و پیشینه‌ی خانوادگی
+                  {v.values?.[0] ?? "اصالت و پیشینه‌ی خانوادگی"}
                 </div>
               </div>
               <div
@@ -1144,7 +1155,7 @@ export function AboutView({ v }: { v: any }) {
                     color: "#D3D8C6",
                   }}
                 >
-                  ارتباط با طبیعت و باغ
+                  {v.values?.[1] ?? "ارتباط با طبیعت و باغ"}
                 </div>
               </div>
               <div
@@ -1204,7 +1215,7 @@ export function AboutView({ v }: { v: any }) {
                     color: "#D3D8C6",
                   }}
                 >
-                  توجه به کیفیت محصول
+                  {v.values?.[2] ?? "توجه به کیفیت محصول"}
                 </div>
               </div>
             </div>

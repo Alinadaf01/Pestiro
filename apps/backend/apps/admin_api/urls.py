@@ -1,8 +1,11 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from apps.torob import admin_views as torob_admin
+
 from . import (
     account_admin,
+    accounting,
     activity_log_views,
     auth,
     balepay_admin,
@@ -155,6 +158,10 @@ urlpatterns = [
     path("admin/pages/legal/", content_pages.AdminLegalDocumentListView.as_view(), name="admin-page-legal-list"),
     path("admin/pages/faq/", content_pages.AdminFaqView.as_view(), name="admin-page-faq"),
     path("admin/pages/legal/<str:key>/", content_pages.AdminLegalDocumentDetailView.as_view(), name="admin-page-legal-detail"),
+    path("admin/orders/<int:pk>/items/<int:item_id>/cost/", orders.AdminOrderItemCostView.as_view(), name="admin-order-item-cost"),
+    path("admin/accounting/monthly-report/", accounting.AdminMonthlyProfitReportView.as_view(), name="admin-accounting-monthly-report"),
+    path("admin/torob/status/", torob_admin.AdminTorobStatusView.as_view(), name="admin-torob-status"),
+    path("admin/torob/validate/", torob_admin.AdminTorobValidateView.as_view(), name="admin-torob-validate"),
     path("admin/wholesale/", wholesale.AdminWholesaleListView.as_view(), name="admin-wholesale-list"),
     path("admin/wholesale/<int:pk>/", wholesale.AdminWholesaleDetailView.as_view(), name="admin-wholesale-detail"),
     path("admin/messages/", contact_messages.AdminMessageListView.as_view(), name="admin-message-list"),
