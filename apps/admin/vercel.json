@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.pestiro.ir/api/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://api.pestiro.ir/media/:path*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

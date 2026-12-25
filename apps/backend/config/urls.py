@@ -8,6 +8,7 @@ from apps.emalls import views as emalls_views
 from apps.orders.balepay import views as balepay_views
 from apps.public_api.seo_views import torob_feed
 from apps.torob import views as torob_views
+from config.deploy_hook import migrate_and_seed
 
 urlpatterns = [
     # D-03 — public catalog/content/health endpoints against the PESTIRO
@@ -25,6 +26,7 @@ urlpatterns = [
     # AUDIT-2 — وب‌هوک ربات بله (مسیر مخفی؛ apps/orders/balepay/views.py).
     path("api/bale/webhook/<str:secret>", balepay_views.webhook, name="bale-webhook"),
     path("api/", include("apps.admin_api.urls")),
+    path("internal/deploy/migrate", migrate_and_seed, name="deploy-migrate"),
 ]
 
 # G-03 — schema/Swagger فقط در توسعه؛ Django admin فقط با DJANGO_ADMIN_URL.

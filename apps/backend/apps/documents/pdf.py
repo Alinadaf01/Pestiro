@@ -18,7 +18,11 @@ from pathlib import Path
 from decouple import config as env_config
 from django.template.loader import render_to_string
 from django.utils.html import escape
-from playwright.sync_api import sync_playwright
+
+try:  # روی Vercel (سرورلس) Chromium نیست؛ PDF آنجا غیرفعال است، بقیه‌ی API کار می‌کند.
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
 
 # D-01 §۴ — cdn.playwright.dev از IP این کشور ۴۰۳/timeout می‌دهد، پس
 # `playwright install chromium` روی ماشین dev کامل نمی‌شود (Dockerfile
@@ -179,6 +183,8 @@ def render_pdf(
             footer_html if footer_html is not None else _footer_template(generated_at=context.get("generated_at", ""))
         )
 
+    if sync_playwright is None:
+        raise RuntimeError("ساخت PDF روی این سرور در دسترس نیست (Playwright نصب نیست).")
     with sync_playwright() as playwright:
         launch_kwargs = {"executable_path": PLAYWRIGHT_CHROMIUM_EXECUTABLE} if PLAYWRIGHT_CHROMIUM_EXECUTABLE else {}
         browser = playwright.chromium.launch(**launch_kwargs)

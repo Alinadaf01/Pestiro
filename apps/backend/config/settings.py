@@ -133,6 +133,17 @@ MEDIA_ROOT = BASE_DIR / "media"
 # rewrite `/media` فروشگاه هرگز مستقیم سروشان نکند؛ فقط endpoint ادمین.
 PRIVATE_MEDIA_ROOT = config("PRIVATE_MEDIA_ROOT", default=str(BASE_DIR / "private_media"))
 
+# استقرار سرورلس (Vercel): فایل‌های عمومی روی Vercel Blob (config/blob_storage.py).
+BLOB_READ_WRITE_TOKEN = config("BLOB_READ_WRITE_TOKEN", default="")
+if BLOB_READ_WRITE_TOKEN and "test" not in sys.argv:
+    STORAGES = {
+        "default": {"BACKEND": "config.blob_storage.VercelBlobStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+
+# راه‌اندازی دیتابیس پس از استقرار سرورلس (config/deploy_hook.py)؛ خالی = غیرفعال.
+DEPLOY_HOOK_SECRET = config("DEPLOY_HOOK_SECRET", default="")
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
@@ -349,7 +360,9 @@ ORDER_AUTO_CANCEL_AFTER_HOURS = config("ORDER_AUTO_CANCEL_AFTER_HOURS", default=
 # configured rate. Shares the same Redis instance Celery already uses.
 # Same "test in sys.argv" carve-out as CELERY_TASK_ALWAYS_EAGER above — the
 # test suite shouldn't need a running Redis to exercise throttled views.
-if "test" in sys.argv:
+# CACHE_LOCMEM=True برای استقرار بدون Redis (دموی سرورلس) — شمارنده‌ی throttle
+# در هر نمونه جداست؛ برای تولید واقعی Redis بگذارید.
+if "test" in sys.argv or config("CACHE_LOCMEM", default=False, cast=bool):
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 else:
     CACHES = {
