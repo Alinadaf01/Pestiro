@@ -296,9 +296,13 @@ OTP_DEV_MODE = config("OTP_DEV_MODE", default=DEBUG, cast=bool)
 # «پرداخت آنلاین» سفارش را بدون درگاه پرداخت‌شده ثبت می‌کند. فقط با DEBUG=True.
 # Never during the test suite: the payment tests exercise the real gateway rules.
 PAYMENT_DEMO_MODE = config("PAYMENT_DEMO_MODE", default=False, cast=bool) and "test" not in sys.argv
-if not DEBUG and PAYMENT_DEMO_MODE:
+# DEMO_SITE=True — دموی خصوصی با داده‌ی نمونه (بدون پیامک و درگاه واقعی):
+# اجازه می‌دهد دو فلگ بالا روی سرور HTTPS (DEBUG=False) روشن باشند. ورود
+# مدیر با کد ثابت بسته است (public_api/otp.py). پیش از فروش واقعی خاموش شود.
+DEMO_SITE = config("DEMO_SITE", default=False, cast=bool)
+if not DEBUG and PAYMENT_DEMO_MODE and not DEMO_SITE:
     raise RuntimeError("PAYMENT_DEMO_MODE=True با DEBUG=False مجاز نیست — سفارش بدون پرداخت واقعی تأیید می‌شود.")
-if not DEBUG and OTP_DEV_MODE:
+if not DEBUG and OTP_DEV_MODE and not DEMO_SITE:
     raise RuntimeError(
         "OTP_DEV_MODE=True با DEBUG=False مجاز نیست — کد OTP در لاگ سرور واقعی نوشته می‌شود."
     )

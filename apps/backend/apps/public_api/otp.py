@@ -70,6 +70,9 @@ def verify_otp(mobile: str, code: str) -> User:
         raise ApiError("OTP_INVALID", status=400)
 
     user = User.objects.filter(phone=mobile).first()
+    # کد ثابت دمو (OTP_DEV_MODE) هرگز توکن حساب کارمند/مدیر نمی‌دهد؛ پنل فقط با رمز خودش.
+    if user and (user.is_staff or user.is_superuser) and settings.OTP_DEV_MODE and settings.OTP_DEV_FIXED_CODE:
+        raise ApiError("OTP_INVALID", status=400)
     if not user:
         user = User.objects.create_user(phone=mobile, is_verified=True)
     elif not user.is_verified:
