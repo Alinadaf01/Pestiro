@@ -6,5 +6,11 @@
       "includeFiles": "{apps,config,fixtures,public}/**"
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "regions": ["fra1"]
 }

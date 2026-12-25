@@ -1,0 +1,11 @@
+**/node_modules
+**/.venv
+**/.next
+**/dist
+**/__pycache__
+**/media
+**/private_media
+**/receipts
+**/.env
+**/.env.local
+.git
